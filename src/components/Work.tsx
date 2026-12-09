@@ -20,10 +20,10 @@ export default function Work() {
         {featured.map((b, i) => (
           <CaseSpread key={b.slug} b={b} flip={i % 2 === 1} />
         ))}
-      </div>
 
-      {/* Every client, as a wall of logos (oldest first) */}
-      <div className={s.wallBand}>
+        {/* Every client, as a wall of logos (oldest first). It sits inside the
+            stack, so it slides over the last brand like the next card would. */}
+        <div className={s.wallBand}>
       <div className={`wrap ${s.wallWrap}`}>
         <div className={s.wallHead}>
           <h2 id="clients-title">كل عملائنا</h2>
@@ -58,6 +58,7 @@ export default function Work() {
             );
           })}
         </ul>
+      </div>
       </div>
       </div>
     </section>

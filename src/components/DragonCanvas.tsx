@@ -22,7 +22,7 @@ function hasHardwareGPU(): boolean {
  * comes down the page with the visitor (the layer around it is sticky), and
  * the brand panels slide over it.
  * - On scroll it drifts down a little and turns; the 3D only re-renders while moving.
- * - three.js loads on the first interaction (move, touch, scroll, key).
+ * - three.js loads right after the first paint.
  * - Geometry is built in a worker. The flat emblem shows first and stays on
  *   weak devices or without WebGL. Everything is disposed on unmount.
  */
@@ -79,21 +79,18 @@ export default function DragonCanvas({ className }: { className?: string }) {
           /* keep the flat emblem */
         });
 
-    // Wakes on the visitor's first move, touch, scroll or key press, so the
-    // page's first seconds stay light on phones.
-    const events = ["pointermove", "pointerdown", "touchstart", "wheel", "scroll", "keydown"] as const;
+    // Starts right after the page shows (effects run after the first paint,
+    // and the flat emblem is already on screen), so there's no wait.
     let started = false;
-    const wake = () => {
-      if (started) return;
+    const go = () => {
+      if (started || cancelled) return;
       started = true;
-      events.forEach((ev) => window.removeEventListener(ev, wake));
       void start();
     };
-    events.forEach((ev) => window.addEventListener(ev, wake, { passive: true, once: true }));
-
+    const timer = setTimeout(go, 0);
     return () => {
       cancelled = true;
-      events.forEach((ev) => window.removeEventListener(ev, wake));
+      clearTimeout(timer);
       teardown?.();
     };
   }, []);
