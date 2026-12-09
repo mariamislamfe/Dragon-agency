@@ -9,10 +9,10 @@
   flex-wrap: wrap;
   gap: 12px 40px;
   padding-bottom: clamp(20px, 3svh, 32px);
-  border-bottom: 1px solid rgb(12 20 38 / 0.16);
+  border-bottom: 1px solid rgb(17 17 17 / 0.16);
 }
 .head h2 { font-size: clamp(40px, min(5.4vw, 9svh), 88px); line-height: 1; }
-.own { color: rgb(12 20 38 / 0.66); font-size: 15px; max-width: 52ch; }
+.own { color: rgb(17 17 17 / 0.66); font-size: 15px; max-width: 52ch; }
 .own q { color: var(--night); font-weight: 600; }
 
 .list {
@@ -28,13 +28,13 @@
   flex-direction: column;
   gap: 10px;
   padding: clamp(20px, 3svh, 32px) clamp(14px, 1.4vw, 24px);
-  border-inline-start: 1px solid rgb(12 20 38 / 0.16);
+  border-inline-start: 1px solid rgb(17 17 17 / 0.16);
 }
 .item:first-child { border-inline-start: 0; padding-inline-start: 0; }
 
 .title { font-size: clamp(24px, 2.2vw, 34px); line-height: 1.1; }
-.text { font-size: 15px; line-height: 1.65; color: rgb(12 20 38 / 0.74); }
-.quote { display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: rgb(12 20 38 / 0.62); }
+.text { font-size: 15px; line-height: 1.65; color: rgb(17 17 17 / 0.74); }
+.quote { display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: rgb(17 17 17 / 0.62); }
 .quote q { color: var(--night); font-weight: 600; }
 .quote span { font-size: 12px; }
 
@@ -42,11 +42,11 @@
 .proof { margin-top: auto; padding-top: 14px; display: flex; flex-direction: column; gap: 2px; }
 .proof b { font-family: var(--f-display); font-weight: 800; font-size: clamp(30px, 2.8vw, 46px); line-height: 1.05; color: var(--red); }
 .proof span { font-weight: 600; font-size: 15px; }
-.proof small { font-size: 13px; color: rgb(12 20 38 / 0.62); }
+.proof small { font-size: 13px; color: rgb(17 17 17 / 0.62); }
 
 @media (max-width: 960px) {
   .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .item, .item:first-child { border-inline-start: 0; padding-inline: 0 24px; border-bottom: 1px solid rgb(12 20 38 / 0.16); }
+  .item, .item:first-child { border-inline-start: 0; padding-inline: 0 24px; border-bottom: 1px solid rgb(17 17 17 / 0.16); }
 }
 /* Phones: the five services slide sideways instead of stacking */
 @media (max-width: 620px) {
@@ -66,7 +66,7 @@
   .item, .item:first-child {
     scroll-snap-align: center;
     padding: 20px 18px;
-    border: 1px solid rgb(12 20 38 / 0.16);
+    border: 1px solid rgb(17 17 17 / 0.16);
     border-radius: 18px;
   }
 }

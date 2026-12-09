@@ -68,8 +68,8 @@ export async function mountDragon(el: HTMLElement, opts: { reduce: boolean; isCa
   geo.setAttribute("normal", new BufferAttribute(built.normal, 3));
   for (const g of built.groups) geo.addGroup(g.start, g.count, g.materialIndex);
 
-  const face = new MeshStandardMaterial({ color: 0xfbf7ef, roughness: 0.3, metalness: 0.05, emissive: 0x2a2622, emissiveIntensity: 0.35 });
-  const side = new MeshStandardMaterial({ color: 0x1a2440, roughness: 0.35, metalness: 0.5 });
+  const face = new MeshStandardMaterial({ color: 0x151515, roughness: 0.28, metalness: 0.35 });
+  const side = new MeshStandardMaterial({ color: 0xd31821, roughness: 0.4, metalness: 0.2 });
   const mesh = new Mesh(geo, [face, side]);
   const k = 3.6 / built.size;
   mesh.scale.set(k, -k, k); // SVG y points down
@@ -79,14 +79,14 @@ export async function mountDragon(el: HTMLElement, opts: { reduce: boolean; isCa
   scene.add(pivot);
 
   // Warm key from the front, red from behind for the rim, soft fill
-  scene.add(new HemisphereLight(0xfff6ea, 0x16203a, 1.1));
+  scene.add(new HemisphereLight(0xffffff, 0x777777, 1.2));
   const key = new DirectionalLight(0xfff4e6, 3.2);
   key.position.set(3, 4, 6);
   scene.add(key);
-  const rim = new PointLight(0xffb877, 60, 20);
+  const rim = new PointLight(0xff3b3b, 40, 20);
   rim.position.set(-4, -1, -3);
   scene.add(rim);
-  const fill = new DirectionalLight(0x9fb4ff, 0.4);
+  const fill = new DirectionalLight(0xffffff, 0.5);
   fill.position.set(-5, 2, 3);
   scene.add(fill);
 

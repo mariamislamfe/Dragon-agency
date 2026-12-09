@@ -1,64 +1,69 @@
-/* Night navy. The promise and what Dragon does on the right; on the left the
-   3D dragon (DragonStage's sticky layer) with three real reels fanned in
-   front of it, their numbers popping off like notifications. */
+/* A magazine cover on white: the promise as a masthead across the top, the
+   black 3D dragon standing in the middle and overlapping it, what Dragon does
+   on the right, two real reels on the left. */
 .hero {
   position: relative;
   min-height: 100svh;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 2vw;
-  padding: calc(var(--header) + 2svh) var(--gutter) 4svh;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 2vw;
+  padding: calc(var(--header) + 1svh) var(--gutter) 4svh;
   overflow: clip;
-  background:
-    radial-gradient(55% 60% at 22% 58%, rgb(211 24 33 / 0.28), transparent 70%),
-    radial-gradient(40% 40% at 90% 10%, rgb(255 184 119 / 0.1), transparent 70%),
-    var(--bg);
-  color: #fff;
+  background: radial-gradient(28% 38% at 50% 66%, rgb(211 24 33 / 0.1), transparent 75%), var(--bg);
+  color: var(--ink);
 }
 
-/* The words */
-.copy { position: relative; z-index: 2; display: flex; flex-direction: column; gap: clamp(14px, 2.4svh, 26px); max-width: 640px; }
-.where { color: var(--sun); font-weight: 600; font-size: clamp(14px, 1.1vw, 16px); }
+/* Masthead: one line edge to edge, behind the dragon */
 .title {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  position: relative;
+  z-index: 0;
+  text-align: center;
+  white-space: nowrap;
   font-weight: 900;
-  font-size: clamp(60px, min(8.4vw, 17svh), 168px);
-  line-height: 0.95;
-  letter-spacing: -0.015em;
+  font-size: clamp(64px, min(13.4vw, 25svh), 236px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
 }
 .title > span { display: inline-block; }
-.l2 { color: var(--sun); }
-.lead { font-size: clamp(17px, 1.35vw, 20px); line-height: 1.65; color: rgb(255 255 255 / 0.82); max-width: 38ch; }
+.l2 { color: var(--red); }
 
-/* What Dragon does, each with its proof */
-.does { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.does a {
+/* Right: what we do */
+.side {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 2px;
-  min-height: 64px;
-  height: 100%;
-  padding: 10px 16px;
-  border-radius: 16px;
-  background: rgb(255 255 255 / 0.05);
-  border: 1px solid var(--line);
-  line-height: 1.3;
-  transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease);
+  gap: clamp(14px, 2.4svh, 24px);
+  max-width: 420px;
 }
-.does a:hover { background: rgb(255 255 255 / 0.09); border-color: rgb(255 184 119 / 0.6); }
-.does b { font-size: 16px; font-weight: 700; }
-.does span { font-size: 13px; color: var(--mute); }
+.lead { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.7; color: var(--mute); }
+.does { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.does li { border-bottom: 1px solid var(--line); }
+.does a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding-block: 10px;
+  transition: color 0.25s var(--ease), padding 0.3s var(--ease);
+}
+.does a:hover { color: var(--red); padding-inline-start: 8px; }
+.does b { font-size: 17px; font-weight: 700; white-space: nowrap; }
+.does span { font-size: 14px; color: var(--mute); text-align: end; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-.actions { display: flex; flex-wrap: wrap; gap: 12px; }
-
-/* The reels, fanned in front of the dragon */
-.shots { list-style: none; margin: 0; padding: 0; position: relative; z-index: 2; align-self: stretch; }
-/* A hand of cards at the dragon's feet: its head and wings stay in view */
+/* Left: two reels, one in front of the other */
+.shots { grid-column: 3; grid-row: 2; position: relative; z-index: 2; list-style: none; margin: 0; padding: 0; min-height: 300px; }
 .shot { position: absolute; inset-block-end: 0; animation: rise 0.8s var(--ease) both; }
-.front { --ph: min(40svh, 340px); inset-inline-start: 50%; translate: 50% 0; z-index: 3; }
-.back1 { --ph: min(31svh, 262px); inset-block-end: 2svh; inset-inline-start: 13%; rotate: 9deg; z-index: 2; }
-.back2 { --ph: min(31svh, 262px); inset-block-end: 2svh; inset-inline-end: 13%; rotate: -9deg; z-index: 1; }
+.front { --ph: min(46svh, 390px); inset-inline-end: 12%; rotate: -4deg; z-index: 2; }
+.back { --ph: min(36svh, 300px); inset-block-end: 9svh; inset-inline-start: 4%; rotate: 6deg; z-index: 1; }
 
 .phone {
   position: relative;
@@ -66,13 +71,12 @@
   height: var(--ph);
   aspect-ratio: 9 / 16;
   border-radius: calc(var(--ph) * 0.07);
-  border: calc(var(--ph) * 0.018) solid #05080f;
-  background: #05080f;
+  border: calc(var(--ph) * 0.02) solid #111;
+  background: #111;
   overflow: hidden;
-  box-shadow: 0 30px 70px rgb(3 6 14 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.08);
+  box-shadow: 0 30px 60px rgb(17 17 17 / 0.22);
 }
 .phone img, .phone video { width: 100%; height: 100%; object-fit: cover; }
-.back1 .phone, .back2 .phone { filter: saturate(0.9) brightness(0.85); }
 .who {
   position: absolute;
   inset-block-end: 10px;
@@ -82,13 +86,12 @@
   gap: 6px;
   padding: 4px 10px 4px 4px;
   border-radius: 999px;
-  background: rgb(5 8 15 / 0.6);
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
   font-size: 12px;
   font-weight: 600;
 }
 .who img { width: 24px; height: 24px; border-radius: 50%; }
-
-/* Play/pause on the front phone */
 .phone button {
   position: absolute;
   inset-block-end: 10px;
@@ -99,16 +102,15 @@
   place-items: center;
   border: 0;
   border-radius: 50%;
-  background: rgb(5 8 15 / 0.55);
+  background: rgb(0 0 0 / 0.55);
   color: #fff;
   cursor: pointer;
 }
 .phone button svg { width: 18px; height: 18px; }
 
-/* The number, popping off the phone */
 .pop {
   position: absolute;
-  z-index: 4;
+  z-index: 3;
   display: grid;
   grid-template-columns: auto auto;
   align-items: center;
@@ -118,74 +120,57 @@
   border-radius: 22px;
   line-height: 1.15;
   background: #fff;
-  color: var(--night);
-  white-space: nowrap;
-  box-shadow: 0 14px 34px rgb(3 6 14 / 0.45);
-  font-size: 13px;
-  font-weight: 600;
+  color: var(--ink);
+  box-shadow: 0 12px 30px rgb(17 17 17 / 0.18), 0 0 0 1px rgb(17 17 17 / 0.06);
   animation: pop 0.6s var(--ease) both;
   transition: transform 0.3s var(--ease);
 }
 .pop:hover { transform: scale(1.05); }
 .pop b { font-size: 18px; font-weight: 800; }
-.pop > span:last-child { grid-column: 2; font-size: 12px; color: #46506a; }
-.ic { grid-row: span 2; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--red); color: #fff; flex: none; }
+.pop > span:last-child { grid-column: 2; font-size: 12px; color: var(--mute); }
+.ic { grid-row: span 2; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--red); color: #fff; }
 .ic svg { width: 16px; height: 16px; }
-.front .pop { inset-block-start: -28px; inset-inline-start: 50%; translate: 50% 0; }
-.back1 .pop { inset-block-start: -30px; inset-inline-start: -26%; rotate: -6deg; }
-.back2 .pop { inset-block-start: -30px; inset-inline-end: -26%; rotate: 6deg; }
+.front .pop { inset-block-start: 14%; inset-inline-end: -24%; rotate: 5deg; }
+.back .pop { inset-block-start: -26px; inset-inline-start: -8%; rotate: -6deg; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
 @keyframes pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .shot, .pop { animation: none; } }
 
-@media (prefers-reduced-motion: reduce) {
-  .shot, .pop { animation: none; }
-}
-
-/* Phones: the words, then the reels in a fan over the dragon, then the rest */
+/* Phones: masthead in two lines, the dragon between two reels, then the rest */
 @media (max-width: 860px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-    gap: 0;
-    padding: calc(var(--header) + 8px) var(--gutter) 24px;
-    background:
-      radial-gradient(90% 40% at 50% 52%, rgb(211 24 33 / 0.3), transparent 70%),
-      var(--bg);
+    grid-template-rows: none;
+    padding: calc(var(--header) + 6px) var(--gutter) 20px;
+    background: radial-gradient(60% 26% at 50% 50%, rgb(211 24 33 / 0.1), transparent 75%), var(--bg);
   }
-  .copy { display: contents; }
-  .where { order: 1; font-size: 13px; }
-  .title { order: 2; font-size: clamp(50px, 15vw, 96px); margin-top: 4px; }
-  .lead { order: 3; font-size: 15px; margin-top: 10px; }
-  .shots { order: 4; height: min(30svh, 240px); margin-block: 26px 36px; }
-  .does { order: 5; position: relative; z-index: 2; }
-  .does a { background: var(--bg-2); }
-  .actions { order: 6; margin-top: 12px; position: relative; z-index: 2; }
+  .title { grid-column: auto; grid-row: auto; white-space: normal; font-size: clamp(54px, 17.5vw, 110px); line-height: 0.98; }
+  .title > span { display: block; }
+  .side { display: contents; }
+  .lead { display: none; }
+  .shots { order: 3; grid-column: auto; grid-row: auto; height: min(30svh, 250px); min-height: 0; margin-block: 30px 12px; }
+  .does { order: 4; position: relative; z-index: 2; background: var(--bg); }
+  .actions { order: 5; position: relative; z-index: 2; margin-top: 14px; }
   .actions :global(.btn) { flex: 1 1 140px; }
 
-  .front { --ph: min(28svh, 220px); inset-block-end: 0; inset-inline-start: 50%; translate: 50% 0; rotate: -3deg; }
-  .back1 { --ph: min(20svh, 160px); inset-block-start: auto; inset-inline-start: 14%; }
-  .back2 { --ph: min(20svh, 160px); inset-block-start: auto; inset-inline-end: 14%; }
-  .pop { padding: 5px 10px 5px 5px; gap: 6px; font-size: 11px; }
+  /* the dragon shows in the gap between the two phones */
+  .front { --ph: min(28svh, 230px); inset-inline-end: 0; inset-block-end: 0; rotate: -5deg; }
+  .back { --ph: min(24svh, 196px); inset-inline-start: 0; inset-inline-end: auto; inset-block-end: 8px; rotate: 6deg; }
+  .front .pop { inset-block-start: -18px; inset-inline-end: auto; inset-inline-start: -30%; rotate: -4deg; }
+  .back .pop { inset-block-start: -22px; inset-inline-start: auto; inset-inline-end: -30%; rotate: 4deg; }
+  .pop { padding: 5px 10px 5px 5px; column-gap: 6px; }
   .pop b { font-size: 14px; }
+  .pop > span:last-child { font-size: 11px; }
   .ic { width: 24px; height: 24px; }
   .ic svg { width: 13px; height: 13px; }
-  .front .pop { inset-block-start: -18px; }
-  .back1 .pop { inset-block-start: auto; inset-block-end: -34px; inset-inline-start: -42%; rotate: none; }
-  .back2 .pop { inset-block-start: auto; inset-block-end: -34px; inset-inline-end: -42%; rotate: none; }
   .who { font-size: 0; padding: 3px; }
   .who img { width: 20px; height: 20px; }
-  .back1 .pop > span:last-child, .back2 .pop > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .does a { min-height: 52px; padding: 6px 12px; border-radius: 12px; }
-  .does b { font-size: 14px; }
-  .does span { font-size: 11.5px; }
+  .does a { min-height: 44px; padding-block: 8px; }
+  .does b { font-size: 15px; }
+  .does span { font-size: 12.5px; }
 }
-
-/* Short phones: the proofs under each service move to screen readers only */
 @media (max-width: 860px) and (max-height: 700px) {
-  .lead { font-size: 14px; margin-top: 6px; }
-  .shots { margin-block: 22px 32px; }
-  .does a { min-height: 44px; }
+  .does { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
   .does span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .actions { margin-top: 10px; }
 }

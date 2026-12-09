@@ -1,30 +1,30 @@
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
   gap: clamp(32px, 5vw, 96px);
   align-items: center;
 }
 
-/* Never taller than the screen: the map is ~0.77 as wide as it is tall */
-.figure { position: relative; width: min(100%, calc((100svh - 232px) * 0.77)); justify-self: center; }
-.figure { overflow: hidden; border-radius: 8px; background: #091022; }
+/* As big as the screen under the header allows: the map is ~0.77 as wide as it is tall */
+.figure { position: relative; width: min(100%, calc((100svh - var(--header) - 24px) * 0.77)); justify-self: center; }
+.figure { overflow: hidden; border-radius: 8px; background: var(--bg-2); }
 .svg { width: 100%; height: auto; }
 
-.fan { fill: #142039; stroke: rgb(255 184 119 / 0.3); stroke-width: 1.5; }
+.fan { fill: #ffffff; stroke: rgb(17 17 17 / 0.18); stroke-width: 1.5; }
 .river { fill: none; stroke: rgb(211 24 33 / 0.5); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 
 .dot, .halo { transition: r 0.6s var(--ease), opacity 0.6s var(--ease), fill 0.6s var(--ease); }
 .on .dot { fill: var(--red); }
 .on .halo { fill: var(--red); opacity: 0.16; }
-.off .dot { fill: #4a5674; }
+.off .dot { fill: #bdbdb8; }
 
 .label {
   position: absolute;
   translate: 0 -50%;
   white-space: nowrap;
-  font-size: clamp(13px, 1.4vw, 18px);
+  font-size: clamp(13px, 1.5vw, 20px);
   font-weight: 400;
-  color: #8590ab;
+  color: #6b6b66;
   pointer-events: none;
   display: flex;
   align-items: center;
@@ -37,7 +37,7 @@
 .start { margin-left: clamp(18px, 3vw, 40px); }
 .end { translate: calc(-100% - clamp(18px, 3vw, 40px)) -50%; }
 .up { translate: -50% calc(-100% - clamp(28px, 5vw, 64px)); }
-.cairo { translate: 10px 0; color: #8590ab; }
+.cairo { translate: 10px 0; color: #6b6b66; }
 
 .panel { display: flex; flex-direction: column; gap: clamp(14px, 2.4svh, 24px); }
 
@@ -53,7 +53,7 @@
   transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 }
 .years button:hover { border-color: var(--ink); }
-.years button[aria-pressed="true"] { background: var(--paper); color: var(--night); border-color: var(--paper); }
+.years button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
 
 .count { display: flex; gap: clamp(24px, 4vw, 56px); margin: 0; }
 .count > div { display: flex; flex-direction: column-reverse; }

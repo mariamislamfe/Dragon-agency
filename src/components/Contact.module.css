@@ -1,8 +1,5 @@
 .contact {
-  background:
-    radial-gradient(70% 90% at 85% 100%, rgb(211 24 33 / 0.45), transparent 70%),
-    var(--bg-3);
-  color: var(--paper);
+  color: var(--ink);
   padding-block: clamp(64px, 9vw, 128px);
 }
 
@@ -24,13 +21,13 @@
 
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .actions :global(.btn:not(.btn-paper)) { border-color: rgb(255 255 255 / 0.5); }
-.actions :global(.btn:not(.btn-paper):hover) { border-color: var(--paper); background: rgb(0 0 0 / 0.12); }
+.actions :global(.btn:not(.btn-paper):hover) { border-color: #fff; background: rgb(0 0 0 / 0.12); }
 
 .socials { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 6px 24px; }
 .socials a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; border-bottom: 1px solid rgb(255 255 255 / 0.4); }
 .socials svg { width: 16px; height: 16px; }
 
-.contact :global(.dev-note) { margin-top: 24px; border-color: var(--paper); color: var(--paper); }
+.contact :global(.dev-note) { margin-top: 24px; border-color: #fff; color: #fff; }
 
 @media (max-width: 860px) {
   .inner { grid-template-columns: minmax(0, 1fr); }

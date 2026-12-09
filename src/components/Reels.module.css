@@ -3,7 +3,7 @@
 .section {
   position: relative;
   z-index: 2;
-  background: var(--bg-2);
+  background: var(--bg);
   padding-block: clamp(48px, 7svh, 88px) clamp(32px, 5svh, 64px);
   --vh: clamp(320px, calc(100svh - 330px), 560px); /* video height */
 }

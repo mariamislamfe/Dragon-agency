@@ -27,7 +27,7 @@ export default function Reels() {
   const scroll = (dir: 1 | -1) => row.current?.scrollBy({ left: -dir * row.current.clientWidth * 0.8, behavior: "smooth" });
 
   return (
-    <section id="videos" className={s.section} aria-labelledby="videos-title">
+    <section id="videos" className={`dark ${s.section}`} aria-labelledby="videos-title">
       <div className={`wrap ${s.head}`}>
         <div>
           <h2 id="videos-title">

@@ -6,7 +6,7 @@ import s from "./Footer.module.css";
 
 export default function Footer() {
   return (
-    <footer className={s.footer}>
+    <footer className={`dark ${s.footer}`}>
       <div className={`wrap ${s.top}`}>
         <div className={s.brand}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -23,7 +23,7 @@ export default function Footer() {
       </div>
 
       <div className="wrap">
-        <Wordmark className={s.word} />
+        <Wordmark className={s.word} onDark />
       </div>
 
       <div className={`wrap ${s.bottom}`}>

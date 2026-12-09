@@ -33,10 +33,10 @@
 .dragon[data-ready] img { opacity: 0; }
 .dragon[data-ready] canvas { opacity: 1; }
 
-/* Wide screens: the dragon stands on the left, the words on the right */
 @media (min-width: 861px) {
-  .dragon { --h: min(70svh, 40vw * 987 / 871); justify-self: end; margin-inline-end: max(var(--gutter), 25vw - var(--h) * 871 / 987 / 2); margin-top: calc(var(--header) * 0.2 - 10svh); }
+  /* centred, standing in front of the masthead */
+  .dragon { --h: min(76svh, 40vw * 987 / 871); margin-top: 24svh; }
 }
 @media (max-width: 860px) {
-  .dragon { --h: min(44svh, 86vw * 987 / 871); margin-top: 5svh; }
+  .dragon { --h: min(34svh, 60vw * 987 / 871); margin-top: 8svh; }
 }

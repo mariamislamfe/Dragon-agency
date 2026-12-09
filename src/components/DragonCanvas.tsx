@@ -99,7 +99,7 @@ export default function DragonCanvas({ className }: { className?: string }) {
     <div ref={host} className={className} data-ready={ready || undefined} aria-hidden="true">
       {/* Flat emblem: shows first, and stays if 3D can't run */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/dragon-emblem-3d.svg" alt="" width={871} height={987} fetchPriority="high" />
+      <img src="/brand/dragon-emblem-ink.svg" alt="" width={871} height={987} fetchPriority="high" />
     </div>
   );
 }

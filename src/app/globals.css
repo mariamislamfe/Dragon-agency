@@ -1,29 +1,29 @@
 /*
-  Dragon — visual system
-  - Night navy instead of black: food is warm (bread, fries, sauce), so a cool
-    dark stage makes every frame of it glow, and the logo's red sits on it
-    without shouting.
-  - Dragon red: buttons and the numbers that matter. Never a whole field.
-  - Apricot: the warm light of a kitchen at night, for highlights and stickers.
-  - White for type, and a pale apricot "daylight" section for contrast.
+  Dragon — visual system: the logo's own three colours.
+  - White: the page. The logo's white turns into the paper everything sits on.
+  - Ink black: type, the dragon itself, and the dark stages (videos, footer).
+  - Dragon red: what matters (the promise's second word, key numbers, buttons)
+    and one red field to close the page.
+  Sections that sit on black or red use .dark / .red-field, which swap the
+  same tokens, so components never hard-code a colour.
   Rubik throughout (the client's pick).
 */
 
 :root {
-  --bg: #0c1426;
-  --bg-2: #131d33;
-  --bg-3: #1b2742;
-  --day: #fbeee2;
-  --night: #0c1426;
-  --ink: #ffffff;
+  --bg: #ffffff;
+  --bg-2: #f4f4f2;
+  --bg-3: #ebebe8;
+  --ink: #111111;
   --paper: #ffffff;
   --red: #d31821;
   --red-deep: #9c0e15;
-  --sun: #ffb877;
-  /* small red text on black needs a lighter red to pass AA contrast */
-  --red-text: #ff5a60;
-  --mute: rgb(255 255 255 / 0.7);
-  --line: rgb(255 255 255 / 0.15);
+  /* "highlight": red on white, a lighter red on black, white on red */
+  --sun: #d31821;
+  --day: #f4f4f2;
+  --night: #111111;
+  --red-text: #b3111a;
+  --mute: rgb(17 17 17 / 0.64);
+  --line: rgb(17 17 17 / 0.13);
 
   --f-sans: var(--font-rubik), "Segoe UI", Tahoma, system-ui, sans-serif;
   --f-display: var(--font-rubik), "Segoe UI", Tahoma, sans-serif;
@@ -34,7 +34,33 @@
   --header: 72px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0b0b0b;
+  --bg-2: #151515;
+  --bg-3: #1e1e1e;
+  --ink: #ffffff;
+  --sun: #ff4d55;
+  --night: #0b0b0b;
+  --red-text: #ff5a60;
+  --mute: rgb(255 255 255 / 0.7);
+  --line: rgb(255 255 255 / 0.16);
+  background: var(--bg);
+  color: var(--ink);
   color-scheme: dark;
+}
+.red-field {
+  --bg: var(--red);
+  --ink: #ffffff;
+  --sun: #ffffff;
+  --night: var(--red);
+  --red-text: #ffffff;
+  --mute: rgb(255 255 255 / 0.86);
+  --line: rgb(255 255 255 / 0.32);
+  background: var(--bg);
+  color: var(--ink);
 }
 
 * { box-sizing: border-box; min-width: 0; }
@@ -115,12 +141,12 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--f-display); font-weight: 800; lin
 .btn:active { transform: scale(0.97); }
 .btn-red { background: var(--red); border-color: var(--red); color: #fff; }
 .btn-red:hover { background: #e9262f; border-color: #e9262f; }
-.btn-paper { background: var(--paper); border-color: var(--paper); color: var(--night); }
-.btn-paper:hover { background: var(--sun); border-color: var(--sun); }
+.btn-paper { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.btn-paper:hover { background: var(--red); border-color: var(--red); color: #fff; }
 .btn-ink { background: var(--night); border-color: var(--night); color: #fff; }
 .btn-ink:hover { background: var(--bg-3); border-color: var(--bg-3); }
-.btn-sun { background: var(--sun); border-color: var(--sun); color: var(--night); }
-.btn-sun:hover { background: #fff; border-color: #fff; }
+.btn-sun { background: var(--red); border-color: var(--red); color: #fff; }
+.btn-sun:hover { background: var(--ink); border-color: var(--ink); }
 .btn svg { width: 18px; height: 18px; flex: none; }
 
 /* Section heads */
@@ -140,13 +166,13 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--f-display); font-weight: 800; lin
 
 .dev-note {
   border: 1.5px dashed var(--red);
-  color: #ffb8b3;
+  color: var(--red-text);
   border-radius: 14px;
   padding: 16px 20px;
   font-size: 14px;
   line-height: 1.7;
 }
-.dev-note b { color: #fff; }
+.dev-note b { color: var(--ink); }
 
 /* Directional icons flip in Arabic; others don't. */
 .flip { transform: scaleX(-1); }
