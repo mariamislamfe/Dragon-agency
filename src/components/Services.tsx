@@ -37,12 +37,6 @@ const services: Service[] = [
     quote: { t: "علشان احنا اللي عاملين افتتاح بن اسطنبول ينجم", en: false },
     proof: { n: arCount(334_000), label: "مشاهدة لافتتاح الفرع الخامس", who: "بن اسطنبول، نوفمبر ٢٠٢٦" },
   },
-  {
-    title: "الترندات",
-    text: "نركب الترند وهو لسه سخن، بلغة البراند.",
-    quote: { t: "we turned the GTA trend into a marketing game!", en: true },
-    proof: { n: "١٨ ألف", label: "شير لفيديو ترند", who: "تومة، #الشعب_الصيني_ماله_حل" },
-  },
 ];
 
 /**

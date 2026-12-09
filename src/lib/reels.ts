@@ -24,7 +24,6 @@ export type Reel = {
   /** Their caption's first line, quoted */
   caption: string;
   /** A trend or sound the video rode, if the caption names one */
-  trend?: string;
   /**
    * top: the most-watched; offer: a deal that asked people to comment
    * ("كومنت ونبعتلك التفاصيل"); opening: a new branch.
@@ -68,7 +67,6 @@ export const reels: Reel[] = [
     shares: 18_000,
     title: "عرض الدويتو: ٢ كشري بأقل من ١٠٠ جنيه",
     caption: "باقل من ١٠٠ج بس 😱🔥",
-    trend: "#الشعب_الصيني_ماله_حل",
     kind: "top",
   },
   {

@@ -164,7 +164,6 @@ export default function ReelCard({ r, brand, logo, auto }: { r: Reel; brand: str
             {r.title}
           </a>
         </h3>
-        {r.trend && <p className={s.trend}>ركب ترند <span dir="rtl">{r.trend}</span></p>}
       </div>
     </article>
   );

@@ -14,8 +14,9 @@ const ROSETTA: [number, number][] = [[31.13, 30.19], [30.95, 30.4], [30.8, 30.62
 const DAMIETTA: [number, number][] = [[31.13, 30.19], [31.19, 30.47], [31.25, 30.7], [31.3, 30.95], [31.38, 31.04], [31.62, 31.25], [31.84, 31.52]];
 const NILE: [number, number][] = [[31.23, 29.9], [31.13, 30.19]];
 
-// Framed on the client cities; the Delta's edges run off the frame.
-const X0 = 30.62, X1 = 31.78, Y0 = 29.93, Y1 = 31.22, W = 1000;
+// Framed on the client cities, wide enough to fill the space beside the text;
+// the Delta's edges run off the frame.
+const X0 = 30.34, X1 = 32.07, Y0 = 29.93, Y1 = 31.22, W = 1000;
 const H = Math.round((W * (Y1 - Y0)) / ((X1 - X0) * Math.cos((31 * Math.PI) / 180)));
 const px = ([lon, lat]: [number, number]) => [((lon - X0) / (X1 - X0)) * W, ((Y1 - lat) / (Y1 - Y0)) * H] as const;
 const path = (pts: [number, number][], close = false) =>
@@ -36,15 +37,7 @@ export default function DeltaMap() {
   const ranked = (Object.keys(cities) as CityKey[]).filter((k) => per[k]).sort((a, b) => per[b] - per[a]);
 
   return (
-    <section id="map" className="section" aria-labelledby="map-title">
-      <div className="wrap">
-        <div className="kicker">
-          <h2 id="map-title">فين شغلنا</h2>
-          <p>
-            {ar(stats.brands)} براند بـ{ar(totalBranches)} فرع وأكتر، في {ar(stats.cities)} مدن.
-          </p>
-        </div>
-
+    <section id="map" className={s.map} aria-labelledby="map-title">
         <div className={s.grid}>
           <div className={s.figure}>
             <svg viewBox={`0 0 ${W} ${H}`} className={s.svg} role="img" aria-label={`خريطة الدلتا: فروع عملاء Dragon لحد سنة ${upTo}`}>
@@ -86,6 +79,12 @@ export default function DeltaMap() {
           </div>
 
           <div className={s.panel}>
+            <div className={s.title}>
+              <h2 id="map-title">فين شغلنا</h2>
+              <p>
+                {ar(stats.brands)} براند بـ{ar(totalBranches)} فرع وأكتر، في {ar(stats.cities)} مدن.
+              </p>
+            </div>
             <div className={s.years} role="group" aria-label="اختار السنة">
               {YEARS.map((y) => (
                 <button key={y} type="button" aria-pressed={upTo === y} onClick={() => setUpTo(y)}>
@@ -120,7 +119,6 @@ export default function DeltaMap() {
             <p className={s.note}>الرقم جنب كل مدينة = عدد الفروع، من العناوين المكتوبة على صفحات العملاء. فروع تومة وكونو مش مكتوبة، فمش محسوبة (عشان كده «+»). موڤا أونلاين.</p>
           </div>
         </div>
-      </div>
     </section>
   );
 }
