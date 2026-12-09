@@ -1,0 +1,28 @@
+.band { position: relative; z-index: 2; background: #000; padding-block: clamp(28px, 4vw, 56px); }
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 auto;
+}
+.numbers > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.numbers > div + div { padding-inline-start: clamp(14px, 2vw, 28px); border-inline-start: 1px solid var(--line); }
+.numbers dt { color: var(--mute); font-size: 14px; }
+.numbers dd {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: clamp(40px, 5.6vw, 88px);
+  line-height: 1;
+}
+.numbers > div:nth-child(2) dd { color: var(--red); }
+
+@media (max-width: 860px) {
+  .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
+  .numbers > div:nth-child(3) { padding-inline-start: 0; border-inline-start: 0; }
+}

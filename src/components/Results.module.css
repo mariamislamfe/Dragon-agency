@@ -1,0 +1,11 @@
+.results { border-top: 1px solid var(--line); }
+.grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  border-top: 1px solid var(--line);
+}
+.cell { padding: 28px 0 28px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.cell dt { color: var(--mute); font-size: 15px; }
+.cell dd { margin: 0; font-size: clamp(48px, 6vw, 96px); font-weight: 800; line-height: 1; }
+.period { font-size: 13px; color: var(--mute); }
