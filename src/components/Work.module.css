@@ -4,7 +4,7 @@
 
 /* flow-root keeps the last panel's margin inside the stack, so no stuck
    panel gets pushed up early by the end of the stack */
-.stack { position: relative; z-index: 2; display: flow-root; background: #000; border-radius: clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px) 0 0; }
+.stack { position: relative; z-index: 2; display: flow-root; background: var(--bg); border-radius: clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px) 0 0; }
 /* Each panel stays put for about half a screen of scrolling before the next
    one slides over it: time to read the numbers and see the button. */
 .stack > article { margin-bottom: 50svh; }
@@ -12,7 +12,7 @@
 .wallBand {
   position: relative;
   z-index: 2;
-  background: #000;
+  background: var(--bg-2);
   border-radius: clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px) 0 0;
   box-shadow: 0 -30px 60px rgb(0 0 0 / 0.35);
 }

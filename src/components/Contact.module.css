@@ -1,5 +1,7 @@
 .contact {
-  background: var(--red);
+  background:
+    radial-gradient(70% 90% at 85% 100%, rgb(211 24 33 / 0.45), transparent 70%),
+    var(--bg-3);
   color: var(--paper);
   padding-block: clamp(64px, 9vw, 128px);
 }

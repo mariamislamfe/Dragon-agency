@@ -28,7 +28,7 @@ export default function Contact() {
 
           <div className={s.actions}>
             {wa && (
-              <TrackedLink href={wa} event="whatsapp" className="btn btn-paper" external>
+              <TrackedLink href={wa} event="whatsapp" className="btn btn-red" external>
                 <WhatsApp />
                 بكام الباقة؟
               </TrackedLink>

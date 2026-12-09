@@ -6,7 +6,7 @@
   border-bottom: 1px solid transparent;
 }
 .solid {
-  background: rgb(0 0 0 / 0.82);
+  background: rgb(12 20 38 / 0.86);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom-color: var(--line);
@@ -23,7 +23,6 @@
 .mark { width: 30px; height: auto; }
 .word { width: 108px; height: auto; color: var(--ink); transition: filter 0.4s var(--ease); }
 /* Over the red hero the logo's red DR would vanish: all white until the bar turns black */
-.header:not(.solid) .word { filter: brightness(0) invert(1); }
 
 .nav { display: flex; gap: 6px; margin-inline-start: auto; }
 .link {
@@ -64,7 +63,7 @@
 .menu {
   position: fixed;
   inset: var(--header) 0 0;
-  background: #000;
+  background: var(--bg);
   padding-top: 40px;
 }
 .menu nav { display: flex; flex-direction: column; }

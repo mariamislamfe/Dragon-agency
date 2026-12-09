@@ -35,8 +35,8 @@
 
 /* Wide screens: the dragon stands on the left, the words on the right */
 @media (min-width: 861px) {
-  .dragon { --h: min(82svh, 46vw * 987 / 871); justify-self: end; margin-inline-end: 3vw; }
+  .dragon { --h: min(70svh, 40vw * 987 / 871); justify-self: end; margin-inline-end: max(var(--gutter), 25vw - var(--h) * 871 / 987 / 2); margin-top: calc(var(--header) * 0.2 - 10svh); }
 }
 @media (max-width: 860px) {
-  .dragon { --h: min(70svh, 100vw * 987 / 871); margin-top: 0; }
+  .dragon { --h: min(44svh, 86vw * 987 / 871); margin-top: 5svh; }
 }

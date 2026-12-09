@@ -1,4 +1,4 @@
-.footer { padding-top: clamp(64px, 8vw, 120px); background: #000; }
+.footer { padding-top: clamp(64px, 8vw, 120px); background: #080e1c; }
 
 .top {
   display: flex;

@@ -1,4 +1,4 @@
-.band { position: relative; z-index: 2; background: #000; padding-block: clamp(28px, 4vw, 56px); }
+.band { position: relative; z-index: 2; background: var(--bg); padding-block: clamp(28px, 4vw, 56px); }
 .numbers {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

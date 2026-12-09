@@ -1,23 +1,28 @@
 /*
   Dragon — visual system
-  The logo's three colours, used as whole fields, not as accents:
-  - Dragon red: the hero and the contact section, the first and last thing you see.
-  - Black: the stage for the work and the videos.
-  - Pure white: the logo's own white, for type.
-  Plus one appetite colour from Egyptian street-food signs: saffron yellow, for
-  stickers and the numbers that matter. Rubik throughout (the client's pick).
+  - Night navy instead of black: food is warm (bread, fries, sauce), so a cool
+    dark stage makes every frame of it glow, and the logo's red sits on it
+    without shouting.
+  - Dragon red: buttons and the numbers that matter. Never a whole field.
+  - Apricot: the warm light of a kitchen at night, for highlights and stickers.
+  - White for type, and a pale apricot "daylight" section for contrast.
+  Rubik throughout (the client's pick).
 */
 
 :root {
-  --bg: #000;
+  --bg: #0c1426;
+  --bg-2: #131d33;
+  --bg-3: #1b2742;
+  --day: #fbeee2;
+  --night: #0c1426;
   --ink: #ffffff;
   --paper: #ffffff;
   --red: #d31821;
   --red-deep: #9c0e15;
-  --sun: #ffc21a;
+  --sun: #ffb877;
   /* small red text on black needs a lighter red to pass AA contrast */
   --red-text: #ff5a60;
-  --mute: rgb(255 255 255 / 0.66);
+  --mute: rgb(255 255 255 / 0.7);
   --line: rgb(255 255 255 / 0.15);
 
   --f-sans: var(--font-rubik), "Segoe UI", Tahoma, system-ui, sans-serif;
@@ -110,11 +115,11 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--f-display); font-weight: 800; lin
 .btn:active { transform: scale(0.97); }
 .btn-red { background: var(--red); border-color: var(--red); color: #fff; }
 .btn-red:hover { background: #e9262f; border-color: #e9262f; }
-.btn-paper { background: var(--paper); border-color: var(--paper); color: #000; }
+.btn-paper { background: var(--paper); border-color: var(--paper); color: var(--night); }
 .btn-paper:hover { background: var(--sun); border-color: var(--sun); }
-.btn-ink { background: #000; border-color: #000; color: #fff; }
-.btn-ink:hover { background: #1c1c1c; border-color: #1c1c1c; }
-.btn-sun { background: var(--sun); border-color: var(--sun); color: #000; }
+.btn-ink { background: var(--night); border-color: var(--night); color: #fff; }
+.btn-ink:hover { background: var(--bg-3); border-color: var(--bg-3); }
+.btn-sun { background: var(--sun); border-color: var(--sun); color: var(--night); }
 .btn-sun:hover { background: #fff; border-color: #fff; }
 .btn svg { width: 18px; height: 18px; flex: none; }
 

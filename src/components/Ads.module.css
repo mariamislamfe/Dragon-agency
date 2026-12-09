@@ -1,6 +1,6 @@
 /* Media buying: a stream that narrows from the money spent to the orders.
    Fits one laptop screen. */
-.ads { padding-block: clamp(56px, 8svh, 104px); background: #000; }
+.ads { padding-block: clamp(56px, 8svh, 104px); background: var(--bg); }
 
 .head {
   display: flex;
