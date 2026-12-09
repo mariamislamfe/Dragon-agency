@@ -45,38 +45,39 @@ const services: Service[] = [
   },
 ];
 
+/**
+ * Set like the menu board in any Egyptian restaurant: the dish, a line of
+ * dots, and where the price would be, a real result.
+ */
 export default function Services() {
   return (
     <section id="services" className={s.services} aria-labelledby="services-title">
-      <div className="wrap">
+      <div className={`wrap ${s.board}`}>
         <div className={s.head}>
-          <h2 id="services-title">بنعمل إيه</h2>
-          <p className={s.own}>
-            زي ما Dragon بتقول عن نفسها:{" "}
-            <q dir="ltr" lang="en">
-              upgrade your business with our creative ideas in social media and digital marketing
-            </q>
-          </p>
+          <h2 id="services-title">المنيو بتاعنا</h2>
+          <p className={s.own}>وبدل الأسعار، حطينا النتايج. كل رقم من بوست حقيقي لعميل.</p>
         </div>
 
         <ol className={s.list}>
           {services.map((sv) => (
             <li key={sv.title} className={s.item}>
-              <h3 className={s.title}>{sv.title}</h3>
-              <p className={s.text}>{sv.text}</p>
+              <div className={s.line}>
+                <h3 className={s.title}>{sv.title}</h3>
+                <span className={s.dots} aria-hidden="true" />
+                <p className={s.proof}>
+                  <b>{sv.proof.n}</b> <span>{sv.proof.label}</span>
+                </p>
+              </div>
+              <p className={s.text}>
+                {sv.text} <small>{sv.proof.who}</small>
+              </p>
               {sv.quote && (
                 <p className={s.quote}>
                   <q dir={sv.quote.en ? "ltr" : "rtl"} lang={sv.quote.en ? "en" : "ar"}>
                     {sv.quote.t}
                   </q>
-                  <span>Dragon على صفحتها</span>
                 </p>
               )}
-              <p className={s.proof}>
-                <b>{sv.proof.n}</b>
-                <span>{sv.proof.label}</span>
-                <small>{sv.proof.who}</small>
-              </p>
             </li>
           ))}
         </ol>

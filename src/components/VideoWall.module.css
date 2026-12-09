@@ -1,0 +1,23 @@
+.wall {
+  position: absolute;
+  inset: -30% -20%;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(10px, 1.3vw, 18px);
+  transform: perspective(1600px) rotateX(24deg) rotateZ(-9deg);
+  pointer-events: none;
+}
+.col { overflow: hidden; }
+.track { display: flex; flex-direction: column; gap: clamp(10px, 1.3vw, 18px); animation: drift 80s linear infinite; will-change: transform; }
+.down .track { animation-direction: reverse; animation-duration: 100s; }
+.wall[data-paused] .track { animation-play-state: paused; }
+.track img { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: clamp(10px, 1.2vw, 18px); background: #161616; }
+@keyframes drift { to { transform: translateY(-50%); } }
+
+@media (max-width: 760px) {
+  .wall { grid-template-columns: repeat(5, minmax(0, 1fr)); inset: -20% -45%; }
+  .col:nth-child(n + 7) { display: none; } /* first child is the motion helper */
+}
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; }
+}

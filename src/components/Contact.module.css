@@ -1,7 +1,17 @@
 .contact {
-  color: var(--ink);
-  padding-block: clamp(64px, 9vw, 128px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: min(100svh, 860px);
+  display: grid;
+  align-items: center;
+  padding-block: clamp(80px, 12svh, 140px);
+  background: var(--bg);
 }
+/* The same wall as the top of the page, dimmer: the page ends where it began */
+.wall { opacity: 0.55; }
+.shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(7 7 7 / 0.35), rgb(7 7 7 / 0.92) 60%), linear-gradient(var(--bg), transparent 25%, transparent 75%, var(--bg)); }
+.inner { position: relative; z-index: 2; }
 
 .inner {
   display: grid;
@@ -20,16 +30,17 @@
 .text { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.8; max-width: 36ch; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.actions :global(.btn:not(.btn-paper)) { border-color: rgb(255 255 255 / 0.5); }
-.actions :global(.btn:not(.btn-paper):hover) { border-color: #fff; background: rgb(0 0 0 / 0.12); }
+.actions :global(.btn:not(.btn-red)) { border-color: rgb(255 255 255 / 0.5); }
+.actions :global(.btn:not(.btn-red):hover) { border-color: #fff; background: rgb(255 255 255 / 0.08); }
 
 .socials { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 6px 24px; }
 .socials a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; border-bottom: 1px solid rgb(255 255 255 / 0.4); }
 .socials svg { width: 16px; height: 16px; }
 
-.contact :global(.dev-note) { margin-top: 24px; border-color: #fff; color: #fff; }
+.contact :global(.dev-note) { margin-top: 24px; }
 
 @media (max-width: 860px) {
+  .shade { background: linear-gradient(rgb(7 7 7 / 0.7), rgb(7 7 7 / 0.92)); }
   .inner { grid-template-columns: minmax(0, 1fr); }
   .actions :global(.btn) { flex: 1 1 100%; }
 }

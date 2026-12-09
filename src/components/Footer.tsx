@@ -23,7 +23,7 @@ export default function Footer() {
       </div>
 
       <div className="wrap">
-        <Wordmark className={s.word} onDark />
+        <Wordmark className={s.word} />
       </div>
 
       <div className={`wrap ${s.bottom}`}>

@@ -35,7 +35,7 @@ export default function Header() {
         <Link href="/" className={s.brand} aria-label="Dragon، الرئيسية">
           {/* Same file as the hero dragon (the home page's largest image), so it loads first */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/dragon-emblem-ink.svg" alt="" width={30} height={34} className={s.mark} fetchPriority="high" />
+          <img src="/brand/dragon-emblem-3d.svg" alt="" width={30} height={34} className={s.mark} fetchPriority="high" />
           <Wordmark className={s.word} eager />
         </Link>
 

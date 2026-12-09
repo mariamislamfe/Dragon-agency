@@ -1,6 +1,7 @@
 import { site, whatsappLink, hasAnyContact } from "@/lib/site";
 import { ArrowOut, Phone, WhatsApp } from "./Icons";
 import TrackedLink from "./TrackedLink";
+import VideoWall from "./VideoWall";
 import s from "./Contact.module.css";
 
 export default function Contact() {
@@ -13,7 +14,9 @@ export default function Contact() {
   ].filter((x) => x.href);
 
   return (
-    <section id="contact" className={`red-field ${s.contact}`} aria-labelledby="contact-title">
+    <section id="contact" className={s.contact} aria-labelledby="contact-title">
+      <VideoWall seed={31} className={s.wall} />
+      <div className={s.shade} />
       <div className={`wrap ${s.inner}`}>
         <h2 id="contact-title" className={s.title}>
           يلا نفتح نفس الناس
@@ -28,7 +31,7 @@ export default function Contact() {
 
           <div className={s.actions}>
             {wa && (
-              <TrackedLink href={wa} event="whatsapp" className="btn btn-paper" external>
+              <TrackedLink href={wa} event="whatsapp" className="btn btn-red" external>
                 <WhatsApp />
                 بكام الباقة؟
               </TrackedLink>

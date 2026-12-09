@@ -1,176 +1,68 @@
-/* A magazine cover on white: the promise as a masthead across the top, the
-   black 3D dragon standing in the middle and overlapping it, what Dragon does
-   on the right, two real reels on the left. */
+/* The screening room: the wall of real videos, a dark vignette so the words
+   read, the promise in the middle, the clients along the bottom. */
 .hero {
   position: relative;
-  min-height: 100svh;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  column-gap: 2vw;
-  padding: calc(var(--header) + 1svh) var(--gutter) 4svh;
-  overflow: clip;
-  background: radial-gradient(28% 38% at 50% 66%, rgb(211 24 33 / 0.1), transparent 75%), var(--bg);
-  color: var(--ink);
-}
-
-/* Masthead: one line edge to edge, behind the dragon */
-.title {
-  grid-column: 1 / -1;
-  grid-row: 1;
-  position: relative;
-  z-index: 0;
-  text-align: center;
-  white-space: nowrap;
-  font-weight: 900;
-  font-size: clamp(64px, min(13.4vw, 25svh), 236px);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-}
-.title > span { display: inline-block; }
-.l2 { color: var(--red); }
-
-/* Right: what we do */
-.side {
-  grid-column: 1;
-  grid-row: 2;
-  align-self: end;
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(14px, 2.4svh, 24px);
-  max-width: 420px;
-}
-.lead { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.7; color: var(--mute); }
-.does { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.does li { border-bottom: 1px solid var(--line); }
-.does a {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 48px;
-  padding-block: 10px;
-  transition: color 0.25s var(--ease), padding 0.3s var(--ease);
-}
-.does a:hover { color: var(--red); padding-inline-start: 8px; }
-.does b { font-size: 17px; font-weight: 700; white-space: nowrap; }
-.does span { font-size: 14px; color: var(--mute); text-align: end; }
-.actions { display: flex; flex-wrap: wrap; gap: 10px; }
-
-/* Left: two reels, one in front of the other */
-.shots { grid-column: 3; grid-row: 2; position: relative; z-index: 2; list-style: none; margin: 0; padding: 0; min-height: 300px; }
-.shot { position: absolute; inset-block-end: 0; animation: rise 0.8s var(--ease) both; }
-.front { --ph: min(46svh, 390px); inset-inline-end: 12%; rotate: -4deg; z-index: 2; }
-.back { --ph: min(36svh, 300px); inset-block-end: 9svh; inset-inline-start: 4%; rotate: 6deg; z-index: 1; }
-
-.phone {
-  position: relative;
-  margin: 0;
-  height: var(--ph);
-  aspect-ratio: 9 / 16;
-  border-radius: calc(var(--ph) * 0.07);
-  border: calc(var(--ph) * 0.02) solid #111;
-  background: #111;
-  overflow: hidden;
-  box-shadow: 0 30px 60px rgb(17 17 17 / 0.22);
-}
-.phone img, .phone video { width: 100%; height: 100%; object-fit: cover; }
-.who {
-  position: absolute;
-  inset-block-end: 10px;
-  inset-inline-end: 10px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px 4px 4px;
-  border-radius: 999px;
-  background: rgb(0 0 0 / 0.6);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 600;
-}
-.who img { width: 24px; height: 24px; border-radius: 50%; }
-.phone button {
-  position: absolute;
-  inset-block-end: 10px;
-  inset-inline-start: 10px;
-  width: 44px;
-  height: 44px;
+  height: 100svh;
+  min-height: 620px;
   display: grid;
   place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: rgb(0 0 0 / 0.55);
-  color: #fff;
-  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--bg);
+  text-align: center;
 }
-.phone button svg { width: 18px; height: 18px; }
-
-.pop {
+.shade {
   position: absolute;
-  z-index: 3;
-  display: grid;
-  grid-template-columns: auto auto;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 48% 54% at 50% 52%, rgb(7 7 7 / 0.96) 0%, rgb(7 7 7 / 0.86) 48%, rgb(7 7 7 / 0.3) 85%),
+    linear-gradient(var(--bg) 0, transparent 20%, transparent 68%, var(--bg) 100%);
+}
+
+.in { position: relative; z-index: 2; max-width: 920px; padding: var(--header) 20px 0; }
+.mark { width: 60px; height: auto; margin: 0 auto 20px; }
+.title {
+  font-size: clamp(64px, min(10.5vw, 20svh), 176px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.l2 { color: var(--red); }
+.lead { margin: 26px auto 0; max-width: 40ch; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.7; color: rgb(255 255 255 / 0.82); }
+.lead b { color: #fff; font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: clamp(24px, 4svh, 36px); }
+.ghost { border-color: rgb(255 255 255 / 0.4); }
+
+.strip {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  display: flex;
   align-items: center;
-  column-gap: 8px;
-  width: max-content;
-  padding: 7px 14px 7px 7px;
-  border-radius: 22px;
-  line-height: 1.15;
-  background: #fff;
-  color: var(--ink);
-  box-shadow: 0 12px 30px rgb(17 17 17 / 0.18), 0 0 0 1px rgb(17 17 17 / 0.06);
-  animation: pop 0.6s var(--ease) both;
-  transition: transform 0.3s var(--ease);
+  justify-content: center;
+  gap: 12px 22px;
+  flex-wrap: wrap;
+  padding: 0 var(--gutter) clamp(18px, 3svh, 28px);
+  font-size: 14px;
+  color: var(--mute);
 }
-.pop:hover { transform: scale(1.05); }
-.pop b { font-size: 18px; font-weight: 800; }
-.pop > span:last-child { grid-column: 2; font-size: 12px; color: var(--mute); }
-.ic { grid-row: span 2; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--red); color: #fff; }
-.ic svg { width: 16px; height: 16px; }
-.front .pop { inset-block-start: 14%; inset-inline-end: -24%; rotate: 5deg; }
-.back .pop { inset-block-start: -26px; inset-inline-start: -8%; rotate: -6deg; }
+.strip ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; }
+.strip a { display: grid; place-items: center; width: 44px; height: 44px; }
+.strip img { width: 38px; height: 38px; border-radius: 50%; filter: grayscale(1) brightness(1.3); opacity: 0.75; transition: filter 0.3s, opacity 0.3s; }
+.strip a:hover img { filter: none; opacity: 1; }
 
-@keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
-@keyframes pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .shot, .pop { animation: none; } }
-
-/* Phones: masthead in two lines, the dragon between two reels, then the rest */
-@media (max-width: 860px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    padding: calc(var(--header) + 6px) var(--gutter) 20px;
-    background: radial-gradient(60% 26% at 50% 50%, rgb(211 24 33 / 0.1), transparent 75%), var(--bg);
-  }
-  .title { grid-column: auto; grid-row: auto; white-space: normal; font-size: clamp(54px, 17.5vw, 110px); line-height: 0.98; }
-  .title > span { display: block; }
-  .side { display: contents; }
-  .lead { display: none; }
-  .shots { order: 3; grid-column: auto; grid-row: auto; height: min(30svh, 250px); min-height: 0; margin-block: 30px 12px; }
-  .does { order: 4; position: relative; z-index: 2; background: var(--bg); }
-  .actions { order: 5; position: relative; z-index: 2; margin-top: 14px; }
-  .actions :global(.btn) { flex: 1 1 140px; }
-
-  /* the dragon shows in the gap between the two phones */
-  .front { --ph: min(28svh, 230px); inset-inline-end: 0; inset-block-end: 0; rotate: -5deg; }
-  .back { --ph: min(24svh, 196px); inset-inline-start: 0; inset-inline-end: auto; inset-block-end: 8px; rotate: 6deg; }
-  .front .pop { inset-block-start: -18px; inset-inline-end: auto; inset-inline-start: -30%; rotate: -4deg; }
-  .back .pop { inset-block-start: -22px; inset-inline-start: auto; inset-inline-end: -30%; rotate: 4deg; }
-  .pop { padding: 5px 10px 5px 5px; column-gap: 6px; }
-  .pop b { font-size: 14px; }
-  .pop > span:last-child { font-size: 11px; }
-  .ic { width: 24px; height: 24px; }
-  .ic svg { width: 13px; height: 13px; }
-  .who { font-size: 0; padding: 3px; }
-  .who img { width: 20px; height: 20px; }
-  .does a { min-height: 44px; padding-block: 8px; }
-  .does b { font-size: 15px; }
-  .does span { font-size: 12.5px; }
+@media (max-width: 760px) {
+  .in { padding-top: calc(var(--header) - 10px); }
+  .mark { width: 48px; margin-bottom: 14px; }
+  .title { font-size: clamp(64px, 21vw, 110px); }
+  .lead { font-size: 16px; }
+  .actions .btn, .actions :global(.btn) { flex: 1 1 140px; }
+  .strip { flex-direction: column; gap: 6px; }
+  .strip li:nth-child(n + 7) { display: none; }
 }
-@media (max-width: 860px) and (max-height: 700px) {
-  .does { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
-  .does span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Short phones: drop the emblem (the header already carries it) so the
+   clients line clears the buttons */
+@media (max-width: 760px) and (max-height: 700px) {
+  .mark { display: none; }
+  .lead { margin-top: 16px; }
 }

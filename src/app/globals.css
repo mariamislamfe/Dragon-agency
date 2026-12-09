@@ -1,29 +1,26 @@
 /*
-  Dragon — visual system: the logo's own three colours.
-  - White: the page. The logo's white turns into the paper everything sits on.
-  - Ink black: type, the dragon itself, and the dark stages (videos, footer).
-  - Dragon red: what matters (the promise's second word, key numbers, buttons)
-    and one red field to close the page.
-  Sections that sit on black or red use .dark / .red-field, which swap the
-  same tokens, so components never hard-code a colour.
-  Rubik throughout (the client's pick).
+  Dragon — visual system: a screening room.
+  The clients' food videos are the colour; everything around them stays out of
+  the way. Near-black stage, white type, Dragon red only where the eye should
+  land (the promise's second word, results, the main button). One red field
+  closes the page. Rubik throughout (the client's pick).
 */
 
 :root {
-  --bg: #ffffff;
-  --bg-2: #f4f4f2;
-  --bg-3: #ebebe8;
-  --ink: #111111;
+  --bg: #070707;
+  --bg-2: #101010;
+  --bg-3: #191919;
+  --ink: #ffffff;
   --paper: #ffffff;
   --red: #d31821;
   --red-deep: #9c0e15;
-  /* "highlight": red on white, a lighter red on black, white on red */
-  --sun: #d31821;
-  --day: #f4f4f2;
-  --night: #111111;
-  --red-text: #b3111a;
-  --mute: rgb(17 17 17 / 0.64);
-  --line: rgb(17 17 17 / 0.13);
+  /* results and highlights: a brighter red that reads on black */
+  --sun: #ff3b44;
+  --day: #101010;
+  --night: #070707;
+  --red-text: #ff5a60;
+  --mute: rgb(255 255 255 / 0.68);
+  --line: rgb(255 255 255 / 0.14);
 
   --f-sans: var(--font-rubik), "Segoe UI", Tahoma, system-ui, sans-serif;
   --f-display: var(--font-rubik), "Segoe UI", Tahoma, sans-serif;
@@ -34,7 +31,7 @@
   --header: 72px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 .dark {

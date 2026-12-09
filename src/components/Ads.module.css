@@ -54,7 +54,7 @@
   border-radius: 10px;
   background: linear-gradient(180deg, var(--red), var(--red-deep));
 }
-.spend .bar { background: var(--ink); }
+.spend .bar { background: #fff; }
 
 .n {
   font-family: var(--f-display);

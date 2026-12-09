@@ -1,72 +1,30 @@
-/* Five services side by side, each with one real number at its foot.
-   The whole section fits one screen on a laptop. */
-.services { background: var(--day); color: var(--night); padding-block: clamp(56px, 9svh, 104px); }
+/* The menu board: dish, dotted leader, result where the price would be. */
+.services { background: var(--bg-2); padding-block: clamp(56px, 9svh, 104px); }
+.board { max-width: 1080px; }
 
-.head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px 40px;
-  padding-bottom: clamp(20px, 3svh, 32px);
-  border-bottom: 1px solid rgb(17 17 17 / 0.16);
-}
+.head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 10px 40px; padding-bottom: clamp(18px, 3svh, 30px); border-bottom: 3px double var(--line); }
 .head h2 { font-size: clamp(40px, min(5.4vw, 9svh), 88px); line-height: 1; }
-.own { color: rgb(17 17 17 / 0.66); font-size: 15px; max-width: 52ch; }
-.own q { color: var(--night); font-weight: 600; }
+.own { color: var(--mute); font-size: 16px; max-width: 34ch; }
 
-.list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
+.list { list-style: none; margin: 0; padding: 0; }
+.item { padding-block: clamp(14px, 2.2svh, 22px); border-bottom: 1px solid var(--line); }
 
-.item {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: clamp(20px, 3svh, 32px) clamp(14px, 1.4vw, 24px);
-  border-inline-start: 1px solid rgb(17 17 17 / 0.16);
-}
-.item:first-child { border-inline-start: 0; padding-inline-start: 0; }
+.line { display: flex; align-items: baseline; gap: 14px; }
+.title { font-size: clamp(22px, 2.3vw, 34px); line-height: 1.15; white-space: nowrap; }
+.dots { flex: 1; min-width: 24px; border-bottom: 3px dotted rgb(255 255 255 / 0.28); transform: translateY(-6px); }
+.proof { white-space: nowrap; color: var(--sun); }
+.proof b { font-weight: 800; font-size: clamp(24px, 2.6vw, 40px); }
+.proof span { font-weight: 600; font-size: clamp(14px, 1.2vw, 17px); }
 
-.title { font-size: clamp(24px, 2.2vw, 34px); line-height: 1.1; }
-.text { font-size: 15px; line-height: 1.65; color: rgb(17 17 17 / 0.74); }
-.quote { display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: rgb(17 17 17 / 0.62); }
-.quote q { color: var(--night); font-weight: 600; }
-.quote span { font-size: 12px; }
+.text { margin-top: 4px; font-size: 15px; line-height: 1.6; color: var(--mute); max-width: 70ch; }
+.text small { font-size: 13px; color: rgb(255 255 255 / 0.5); white-space: nowrap; }
+.text small::before { content: "· "; }
+.quote { margin-top: 2px; font-size: 14px; color: rgb(255 255 255 / 0.78); font-weight: 600; }
 
-/* The number sits at the bottom of every column, so they line up */
-.proof { margin-top: auto; padding-top: 14px; display: flex; flex-direction: column; gap: 2px; }
-.proof b { font-family: var(--f-display); font-weight: 800; font-size: clamp(30px, 2.8vw, 46px); line-height: 1.05; color: var(--red); }
-.proof span { font-weight: 600; font-size: 15px; }
-.proof small { font-size: 13px; color: rgb(17 17 17 / 0.62); }
-
-@media (max-width: 960px) {
-  .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .item, .item:first-child { border-inline-start: 0; padding-inline: 0 24px; border-bottom: 1px solid rgb(17 17 17 / 0.16); }
-}
-/* Phones: the five services slide sideways instead of stacking */
+/* Phones: the result drops under the dish, still red, still big */
 @media (max-width: 620px) {
-  .list {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 78vw;
-    gap: 12px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    margin-inline: calc(var(--gutter, 16px) * -1);
-    padding-inline: var(--gutter, 16px);
-    padding-top: 20px;
-  }
-  .list::-webkit-scrollbar { display: none; }
-  .item, .item:first-child {
-    scroll-snap-align: center;
-    padding: 20px 18px;
-    border: 1px solid rgb(17 17 17 / 0.16);
-    border-radius: 18px;
-  }
+  .line { flex-wrap: wrap; row-gap: 0; }
+  .title { white-space: normal; }
+  .dots { display: none; }
+  .proof { flex-basis: 100%; white-space: normal; }
 }
