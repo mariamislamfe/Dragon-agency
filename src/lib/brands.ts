@@ -122,7 +122,7 @@ export const brands: Brand[] = [
     journey: { then: { label: "عملناله", value: "البراندنج" }, now: { label: "النهارده", value: "٧ فروع في ٥ مدن" } },
     logo: "/clients/crepe-and-waffle.webp",
     audience: { n: 265787, platform: "Facebook", asOf: "2026-12" },
-    color: { bg: "#00a87f", fg: "#ffffff", accent: "#013b2c" },
+    color: { bg: "#007a5c", fg: "#ffffff", accent: "#ffe27a" },
     thenLogo: { src: "/clients/then/crepe-and-waffle-2023.webp", date: "2022-12" },
     reelStats: { n: 30, views: 8_000_000, over100k: 11, over1m: 2, top: 1_400_000 },
     ar: "كريب أند وافل",

@@ -1,21 +1,24 @@
 /*
   Dragon — visual system
-  Ground: true black, like the logo plate. Ink: warm paper white.
-  One accent: the logo's DR red, used for the word that matters and the call to action.
-  Type: Rubik for everything — 800 for headlines and numbers, 400 for reading.
-        Few words, big numbers.
+  The logo's three colours, used as whole fields, not as accents:
+  - Dragon red: the hero and the contact section, the first and last thing you see.
+  - Black: the stage for the work and the videos.
+  - Pure white: the logo's own white, for type.
+  Plus one appetite colour from Egyptian street-food signs: saffron yellow, for
+  stickers and the numbers that matter. Rubik throughout (the client's pick).
 */
 
 :root {
   --bg: #000;
-  --ink: #f2eee6;
-  --paper: #f2eee6;
+  --ink: #ffffff;
+  --paper: #ffffff;
   --red: #d31821;
-  --red-deep: #8f0f15;
+  --red-deep: #9c0e15;
+  --sun: #ffc21a;
   /* small red text on black needs a lighter red to pass AA contrast */
   --red-text: #ff5a60;
-  --mute: rgb(242 238 230 / 0.62);
-  --line: rgb(242 238 230 / 0.14);
+  --mute: rgb(255 255 255 / 0.66);
+  --line: rgb(255 255 255 / 0.15);
 
   --f-sans: var(--font-rubik), "Segoe UI", Tahoma, system-ui, sans-serif;
   --f-display: var(--font-rubik), "Segoe UI", Tahoma, sans-serif;
@@ -108,7 +111,11 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--f-display); font-weight: 800; lin
 .btn-red { background: var(--red); border-color: var(--red); color: #fff; }
 .btn-red:hover { background: #e9262f; border-color: #e9262f; }
 .btn-paper { background: var(--paper); border-color: var(--paper); color: #000; }
-.btn-paper:hover { background: #fff; }
+.btn-paper:hover { background: var(--sun); border-color: var(--sun); }
+.btn-ink { background: #000; border-color: #000; color: #fff; }
+.btn-ink:hover { background: #1c1c1c; border-color: #1c1c1c; }
+.btn-sun { background: var(--sun); border-color: var(--sun); color: #000; }
+.btn-sun:hover { background: #fff; border-color: #fff; }
 .btn svg { width: 18px; height: 18px; flex: none; }
 
 /* Section heads */

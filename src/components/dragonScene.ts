@@ -69,7 +69,7 @@ export async function mountDragon(el: HTMLElement, opts: { reduce: boolean; isCa
   for (const g of built.groups) geo.addGroup(g.start, g.count, g.materialIndex);
 
   const face = new MeshStandardMaterial({ color: 0xfbf7ef, roughness: 0.3, metalness: 0.05, emissive: 0x2a2622, emissiveIntensity: 0.35 });
-  const side = new MeshStandardMaterial({ color: 0xd31821, roughness: 0.4, metalness: 0.35 });
+  const side = new MeshStandardMaterial({ color: 0x141010, roughness: 0.35, metalness: 0.5 });
   const mesh = new Mesh(geo, [face, side]);
   const k = 3.6 / built.size;
   mesh.scale.set(k, -k, k); // SVG y points down
@@ -83,7 +83,7 @@ export async function mountDragon(el: HTMLElement, opts: { reduce: boolean; isCa
   const key = new DirectionalLight(0xfff4e6, 3.2);
   key.position.set(3, 4, 6);
   scene.add(key);
-  const rim = new PointLight(0xff2a2a, 60, 20);
+  const rim = new PointLight(0xffc21a, 60, 20);
   rim.position.set(-4, -1, -3);
   scene.add(rim);
   const fill = new DirectionalLight(0x9fb4ff, 0.4);

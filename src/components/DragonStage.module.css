@@ -33,6 +33,10 @@
 .dragon[data-ready] img { opacity: 0; }
 .dragon[data-ready] canvas { opacity: 1; }
 
+/* Wide screens: the dragon stands on the left, the words on the right */
+@media (min-width: 861px) {
+  .dragon { --h: min(82svh, 46vw * 987 / 871); justify-self: end; margin-inline-end: 3vw; }
+}
 @media (max-width: 860px) {
   .dragon { --h: min(70svh, 100vw * 987 / 871); margin-top: 0; }
 }

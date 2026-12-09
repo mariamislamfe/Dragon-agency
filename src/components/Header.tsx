@@ -47,7 +47,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <Link href="/#contact" className={`btn btn-red ${s.cta}`}>
+        <Link href="/#contact" className={`btn btn-sun ${s.cta}`}>
           كلّمنا
         </Link>
 

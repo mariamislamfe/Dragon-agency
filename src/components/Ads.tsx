@@ -60,6 +60,7 @@ export default function Ads() {
             ))}
           </ol>
 
+          <div className={s.side}>
           <dl className={s.kpis}>
             <div>
               <dt>تكلفة الرسالة الواحدة</dt>
@@ -75,8 +76,9 @@ export default function Ads() {
                 {money(roas, 1)} <small>جنيه</small>
               </dd>
             </div>
-            <p className={s.period}>{ads.period}{ads.source && `، ${ads.source}`}</p>
           </dl>
+          <p className={s.period}>{ads.period}{ads.source && `، ${ads.source}`}</p>
+          </div>
         </div>
       </div>
     </section>

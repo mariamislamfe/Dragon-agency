@@ -1,6 +1,6 @@
 /* Five services side by side, each with one real number at its foot.
    The whole section fits one screen on a laptop. */
-.services { background: var(--paper); color: #000; padding-block: clamp(56px, 9svh, 104px); }
+.services { background: var(--sun); color: #000; padding-block: clamp(56px, 9svh, 104px); }
 
 .head {
   display: flex;

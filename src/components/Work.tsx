@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import CaseSpread from "./CaseSpread";
+import FeatureCase from "./FeatureCase";
 import { brands, featured, hasPage } from "@/lib/brands";
 import { ar, year } from "@/lib/ar";
 import s from "./Work.module.css";
@@ -18,7 +18,7 @@ export default function Work() {
 
       <div className={s.stack}>
         {featured.map((b, i) => (
-          <CaseSpread key={b.slug} b={b} flip={i % 2 === 1} />
+          <FeatureCase key={b.slug} b={b} flip={i % 2 === 1} />
         ))}
 
         {/* Every client, as a wall of logos (oldest first). It sits inside the
@@ -48,8 +48,9 @@ export default function Work() {
             return (
               <li key={b.slug}>
                 {hasPage(b) ? (
-                  <Link href={`/work/${b.slug}`} className={s.tile} aria-label={`نتايج ${b.ar}`}>
+                  <Link href={`/work/${b.slug}`} className={s.tile}>
                     {inner}
+                    <span className="sr-only">، شوف نتايجه</span>
                   </Link>
                 ) : (
                   <span className={s.tile}>{inner}</span>

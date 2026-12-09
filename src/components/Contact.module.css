@@ -21,11 +21,11 @@
 .text { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.8; max-width: 36ch; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.actions :global(.btn:not(.btn-paper)) { border-color: rgb(242 238 230 / 0.5); }
+.actions :global(.btn:not(.btn-paper)) { border-color: rgb(255 255 255 / 0.5); }
 .actions :global(.btn:not(.btn-paper):hover) { border-color: var(--paper); background: rgb(0 0 0 / 0.12); }
 
 .socials { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 6px 24px; }
-.socials a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; border-bottom: 1px solid rgb(242 238 230 / 0.4); }
+.socials a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; border-bottom: 1px solid rgb(255 255 255 / 0.4); }
 .socials svg { width: 16px; height: 16px; }
 
 .contact :global(.dev-note) { margin-top: 24px; border-color: var(--paper); color: var(--paper); }

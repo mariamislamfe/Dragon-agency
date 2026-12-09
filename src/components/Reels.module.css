@@ -18,7 +18,7 @@
 }
 .head > div:first-child { flex: 1 1 320px; min-width: 0; }
 .head h2 { font-size: clamp(30px, min(3.6vw, 7svh), 60px); line-height: 1.05; }
-.head h2 span { color: var(--red); }
+.head h2 span { color: var(--sun); }
 .note { color: var(--mute); margin-top: 6px; font-size: 15px; }
 
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; flex: none; }
@@ -34,8 +34,8 @@
   cursor: pointer;
   transition: background-color 0.25s, border-color 0.25s, color 0.25s;
 }
-.tab:hover { border-color: rgb(242 238 230 / 0.5); }
-.tab[aria-selected="true"] { background: var(--paper); border-color: var(--paper); color: #000; }
+.tab:hover { border-color: rgb(255 255 255 / 0.5); }
+.tab[aria-selected="true"] { background: var(--sun); border-color: var(--sun); color: #000; }
 .tab:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
 
 /* One row, scrolls sideways */
@@ -127,7 +127,7 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-decoration: underline;
-  text-decoration-color: rgb(242 238 230 / 0.25);
+  text-decoration-color: rgb(255 255 255 / 0.25);
   text-underline-offset: 4px;
 }
 .title a:hover { text-decoration-color: currentColor; }
