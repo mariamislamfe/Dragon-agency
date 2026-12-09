@@ -15,7 +15,8 @@
   --red: #d31821;
   --red-deep: #9c0e15;
   /* results and highlights: a brighter red that reads on black */
-  --sun: #ff3b44;
+  /* one red everywhere: the logo's own; big type only (3.6:1 on black) */
+  --sun: #d31821;
   --day: #101010;
   --night: #070707;
   --red-text: #ff5a60;
@@ -39,7 +40,7 @@
   --bg-2: #151515;
   --bg-3: #1e1e1e;
   --ink: #ffffff;
-  --sun: #ff4d55;
+  --sun: #d31821;
   --night: #0b0b0b;
   --red-text: #ff5a60;
   --mute: rgb(255 255 255 / 0.7);
