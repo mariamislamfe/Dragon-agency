@@ -1,13 +1,11 @@
-.head { position: relative; z-index: 2; background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); padding-block: clamp(64px, 9vw, 120px) clamp(32px, 4vw, 56px); }
-.head h2 { font-size: clamp(44px, 6vw, 100px); line-height: 1.05; }
+.head { padding-block: clamp(40px, 6svh, 80px) clamp(14px, 2.4svh, 28px); }
+.stageWrap { padding-bottom: clamp(56px, 9svh, 112px); }
+.head h2 { font-size: clamp(34px, min(4.4vw, 8svh), 72px); line-height: 1.1; }
 .head h2 span { color: var(--sun); }
 
 /* flow-root keeps the last panel's margin inside the stack, so no stuck
    panel gets pushed up early by the end of the stack */
-.stack { position: relative; z-index: 2; display: flow-root; background: var(--bg); border-radius: clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px) 0 0; }
-/* Each panel stays put for about half a screen of scrolling before the next
-   one slides over it: time to read the numbers and see the button. */
-.stack > article { margin-bottom: 50svh; }
+.stack { position: relative; }
 
 .wallBand {
   position: relative;

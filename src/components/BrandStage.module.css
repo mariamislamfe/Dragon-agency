@@ -1,0 +1,109 @@
+/* The featured brands on one screen: logos on top as a switcher, the brand's
+   video big on one side, its story and numbers on the other. */
+.stage { position: relative; isolation: isolate; }
+/* the brand's colour lights the stage from behind the video */
+.stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 15% 0 0 0;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--hi) 22%, transparent), transparent);
+  transition: background 0.8s;
+  pointer-events: none;
+}
+
+.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; border-bottom: 1px solid var(--line); }
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 4px 14px;
+  border: 0;
+  background: none;
+  color: var(--mute);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.tab img { width: 44px; height: 44px; border-radius: 50%; filter: grayscale(1); opacity: 0.6; transition: filter 0.3s, opacity 0.3s; }
+.tab:hover, .tab[aria-selected="true"] { color: var(--ink); }
+.tab:hover img, .tab[aria-selected="true"] img { filter: none; opacity: 1; }
+.progress { position: absolute; inset: auto 0 -1px; height: 2px; background: var(--hi); transform: scaleX(0); transform-origin: right; }
+.tab[aria-selected="true"] .progress { transform: scaleX(1); }
+.running .tab[aria-selected="true"] .progress { animation: fill var(--step) linear both; }
+@keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 620px) auto;
+  justify-content: center;
+  gap: clamp(32px, 7vw, 140px);
+  align-items: center;
+  padding-top: clamp(20px, 4svh, 40px);
+}
+
+/* Video: big, no phone frame */
+.media {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  height: clamp(360px, calc(100svh - var(--header) - 250px), 640px);
+  aspect-ratio: 9 / 16;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #111;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--hi) 40%, transparent), 0 40px 100px rgb(0 0 0 / 0.6);
+  animation: rise 0.7s var(--ease) both;
+}
+.video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.views {
+  position: absolute;
+  inset: auto 12px 12px auto;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.65);
+  backdrop-filter: blur(6px);
+  font-size: 13px;
+}
+.views b { font-size: 18px; font-weight: 800; color: var(--hi); }
+
+.body { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(16px, 3svh, 28px); animation: rise 0.6s var(--ease) both; }
+.who { display: flex; align-items: center; gap: 14px; }
+.logo { width: 64px; height: 64px; border-radius: 50%; }
+.who h3 { font-size: clamp(28px, 2.8vw, 44px); line-height: 1.1; }
+.who p { color: var(--mute); font-size: 15px; }
+
+.story { display: flex; flex-direction: column; gap: 4px; }
+.then { font-size: clamp(18px, 1.6vw, 22px); color: var(--mute); }
+.then::after { content: " ←"; color: var(--hi); }
+.now { display: flex; flex-direction: column; }
+.now span { font-size: 16px; color: var(--mute); }
+.now b { font-size: clamp(56px, min(7vw, 13svh), 120px); font-weight: 900; line-height: 1; color: var(--hi); }
+
+.stats { margin: 0; display: flex; flex-wrap: wrap; gap: 12px clamp(24px, 3vw, 48px); padding-top: clamp(14px, 2.4svh, 22px); border-top: 1px solid var(--line); }
+.stats div { display: flex; flex-direction: column-reverse; }
+.stats dt { font-size: 14px; color: var(--mute); }
+.stats dd { margin: 0; font-size: clamp(28px, 2.8vw, 42px); font-weight: 800; line-height: 1.1; }
+.cta { border-color: color-mix(in srgb, var(--hi) 60%, transparent); }
+.cta:hover { background: var(--hi); color: #070707; border-color: var(--hi); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+@media (max-width: 860px) {
+  .tabs { gap: 4px; }
+  .tab { flex-direction: column; gap: 6px; font-size: 12px; text-align: center; min-height: 72px; }
+  .tab span { line-height: 1.2; }
+  .panel { grid-template-columns: minmax(0, 1fr); }
+  .media { grid-column: 1; grid-row: 1; justify-self: center; height: min(52svh, 480px); }
+  .body { grid-row: 2; }
+  .stage::before { inset: 10% 0 auto; width: 100%; height: 60%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .media, .body { animation: none; }
+}
