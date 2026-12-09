@@ -11,7 +11,8 @@
   justify-content: center;
   background: var(--bg);
   color: var(--fg);
-  padding-block: calc(var(--header) + 8px) clamp(24px, 4svh, 48px);
+  --padB: clamp(24px, 4svh, 48px);
+  padding-block: calc(var(--header) + 8px) var(--padB);
   border-radius: clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px) 0 0;
   box-shadow: 0 -30px 60px rgb(0 0 0 / 0.35);
   overflow: hidden;
@@ -97,19 +98,49 @@
 
   /* Phones keep the stacking cards too: everything is sized by the screen's
      height so one brand fits one screen. */
-  .spread { min-height: 0; padding-block: calc(var(--header) + 4px) clamp(16px, 3svh, 28px); }
-  .spread:not(.page) .logoCol > *, .spread:not(.page) .logo { width: min(56vw, 23svh, 240px); }
+  .spread { --padB: clamp(16px, 3svh, 28px); min-height: 0; padding-block: calc(var(--header) + 4px) var(--padB); }
+  .spread:not(.page) .logoCol > *, .spread:not(.page) .logo { width: min(56vw, 21svh, 240px); }
   .spread:not(.page) .logo { box-shadow: 0 16px 40px rgb(0 0 0 / 0.35), 0 0 0 6px rgb(255 255 255 / 0.08); }
-  .spread:not(.page) .what { font-size: 14px; }
+  .spread:not(.page) .what { display: none; }
   .spread:not(.page) .name { font-size: clamp(32px, 5.6svh, 48px); }
   .spread:not(.page) .since { margin-top: 4px; font-size: 15px; }
   .spread:not(.page) .stats { gap: clamp(10px, 1.8svh, 18px) 20px; margin-top: clamp(10px, 2svh, 20px); padding-top: clamp(10px, 2svh, 18px); }
   .spread:not(.page) .stats dt { font-size: 13px; }
-  .spread:not(.page) .stats dd { font-size: clamp(26px, 4.8svh, 40px); }
+  .spread:not(.page) .stats dd { font-size: clamp(24px, 4.4svh, 40px); }
   .spread:not(.page) .cta { margin-top: clamp(12px, 2.4svh, 24px); min-height: 50px; font-size: 16px; }
 
   /* A brand's own page scrolls normally */
   .page { padding-block: calc(var(--header) + 24px) 48px; overflow: visible; }
   .page .logoCol > *, .page .logo { width: min(78vw, 300px); }
   .page .stats dd { font-size: clamp(30px, 9vw, 44px); }
+}
+
+/* Phones: when the address bar slides away the screen gets taller than 100svh,
+   and a strip of the black stack showed under each panel. The panel now fills
+   the tall screen, and the extra room goes under the content, so the content
+   still sits in the part you see with the bar showing. */
+@supports (height: 100lvh) {
+  .spread:not(.page) { height: 100lvh; padding-bottom: calc(var(--padB) + (100lvh - 100svh)); }
+}
+
+/* Where the brand started with Dragon, and where it is today */
+.journey {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: clamp(10px, 2svh, 18px);
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--fg) 10%, transparent);
+  font-size: 15px;
+  width: fit-content;
+  max-width: 100%;
+}
+.journey b { font-family: var(--f-display); font-weight: 800; font-size: 18px; }
+.journey .now b { color: var(--ac); }
+.journey .arrow { opacity: 0.6; }
+@media (max-width: 860px) {
+  .journey { font-size: 13px; padding: 8px 12px; gap: 4px 10px; }
+  .journey b { font-size: 15px; }
 }

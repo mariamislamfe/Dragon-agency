@@ -69,6 +69,11 @@ export type Brand = {
    */
   thenLogo?: { src: string; date: string };
   /**
+   * Where the brand started with Dragon and where it is today, in Dragon's
+   * own words (told to us on 2026-12-09; exact facts to follow from Dragon).
+   */
+  journey?: { then: { label: string; value: string }; now: { label: string; value: string } };
+  /**
    * Their reels grid on 2026-12-09: how many reels we counted, their views
    * added up (floored to the million), how many passed 100K / 1M, the best one.
    */
@@ -78,6 +83,7 @@ export type Brand = {
 export const brands: Brand[] = [
   {
     slug: "al-sayad",
+    journey: { then: { label: "عملناله", value: "براند جديد كامل" }, now: { label: "النهارده", value: "٤ فروع" } },
     logo: "/clients/al-sayad.webp",
     audience: { n: 160961, platform: "Facebook", asOf: "2026-12" },
     color: { bg: "#021f32", fg: "#f3e6c8", accent: "#c8a25c" },
@@ -113,6 +119,7 @@ export const brands: Brand[] = [
   },
   {
     slug: "crepe-and-waffle",
+    journey: { then: { label: "عملناله", value: "البراندنج" }, now: { label: "النهارده", value: "٧ فروع في ٥ مدن" } },
     logo: "/clients/crepe-and-waffle.webp",
     audience: { n: 265787, platform: "Facebook", asOf: "2026-12" },
     color: { bg: "#00a87f", fg: "#ffffff", accent: "#013b2c" },
@@ -147,6 +154,7 @@ export const brands: Brand[] = [
   },
   {
     slug: "ben-istanbul",
+    journey: { then: { label: "بدأ معانا", value: "بفرع واحد" }, now: { label: "النهارده", value: "٦ فروع" } },
     logo: "/clients/ben-istanbul.webp",
     audience: { n: 33364, platform: "Facebook", asOf: "2026-12" },
     color: { bg: "#b89f81", fg: "#2a1214", accent: "#6e2f33" },
@@ -168,6 +176,7 @@ export const brands: Brand[] = [
   },
   {
     slug: "toma",
+    journey: { then: { label: "بدأ معانا", value: "من الصفر" }, now: { label: "النهارده", value: "٢٨٢ ألف متابع" } },
     logo: "/clients/toma.webp",
     audience: { n: 282000, platform: "TikTok", asOf: "2026-12", likes: 1400000 },
     color: { bg: "#3f1a52", fg: "#ffffff", accent: "#9ccc4a" },

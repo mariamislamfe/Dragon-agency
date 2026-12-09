@@ -5,6 +5,7 @@ import LogoStrip from "@/components/LogoStrip";
 import Work from "@/components/Work";
 import Reels from "@/components/Reels";
 import Services from "@/components/Services";
+import Ads from "@/components/Ads";
 import DeltaMap from "@/components/DeltaMap";
 import Contact from "@/components/Contact";
 
@@ -20,6 +21,7 @@ export default function Home() {
       </DragonStage>
       <Reels />
       <Services />
+      <Ads />
       <DeltaMap />
       <Contact />
     </>

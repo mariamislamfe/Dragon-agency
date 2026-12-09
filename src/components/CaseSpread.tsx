@@ -49,6 +49,18 @@ export default function CaseSpread({ b, flip = false, page = false }: { b: Brand
             مع Dragon من <b>{arMonth(b.since)}</b>
           </p>
 
+          {b.journey && (
+            <p className={s.journey}>
+              <span>
+                {b.journey.then.label} <b>{b.journey.then.value}</b>
+              </span>
+              <span className={s.arrow} aria-hidden="true">←</span>
+              <span className={s.now}>
+                {b.journey.now.label} <b>{b.journey.now.value}</b>
+              </span>
+            </p>
+          )}
+
           <dl className={s.stats}>
             {a && (
               <div className={s.big}>
