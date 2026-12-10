@@ -24,6 +24,8 @@ export type RoadBrand = {
   stops: { n: string; label: string }[];
   /** the brand colour that reads best on black */
   hi: string;
+  /** a frame from one of their videos, of the place itself */
+  backdrop?: string;
 };
 
 /**

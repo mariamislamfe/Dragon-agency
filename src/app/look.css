@@ -2,17 +2,20 @@
    switch is on, so turning one off puts that part back exactly as it was. */
 
 /* ---------- variety: each section its own look ---------- */
-/* The ads, on solid red from edge to edge; the phone stays dark on it */
+/* The ads, on white: the words black, what matters (the return, the
+   orders) in red; the phone stays dark on it */
 :root.x-variety #ads {
-  background: #d31821;
-  --sun: #0a0a0a;
-  --red: #0a0a0a;
-  --red-deep: #4a050a;
-  --red-text: #fff;
-  --mute: rgb(255 255 255 / 0.9);
-  --line: rgb(255 255 255 / 0.4);
+  background: #fff;
+  color: #0a0a0a;
+  --ink: #0a0a0a;
+  --mute: #555;
+  --line: rgb(0 0 0 / 0.14);
+  --sun: #d31821;
+  --red-text: #c0141c;
 }
 :root.x-variety #ads::before { display: none; }
+:root.x-variety #ads h2 span { color: #d31821; }
+:root.x-variety #ads figure { color: #fff; --mute: rgb(255 255 255 / 0.7); box-shadow: 0 40px 90px rgb(0 0 0 / 0.3); }
 /* The road, without its box: it runs on the page itself */
 :root.x-variety #brand-road { background: none; border: 0; padding-inline: 0; }
 
@@ -21,5 +24,3 @@
    only light, so the heavy half is the one you read first */
 :root.x-type section h2 { font-weight: 900; }
 :root.x-type section h2 span { color: inherit; font-weight: 300; }
-/* the small English labels (Impressions, Reach…) in full white on the red, to stay readable */
-:root.x-variety #ads small { color: #fff; opacity: 1; }

@@ -20,6 +20,14 @@ function lum(hex: string): number {
   return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 }
 
+/** A frame of each featured place (its shop or counter), from its own videos */
+const backdrops: Record<string, string> = {
+  "al-sayad": "1895555215128219",
+  "crepe-and-waffle": "4402424479997843",
+  "ben-istanbul": "896267946879113",
+  toma: "7495426652420328712",
+};
+
 function toRoad(b: Brand): RoadBrand {
   const a = b.audience;
   const rs = b.reelStats;
@@ -50,6 +58,7 @@ function toRoad(b: Brand): RoadBrand {
     now: b.journey?.now.value,
     stops: stops.slice(0, 3),
     hi,
+    backdrop: backdrops[b.slug] && `/reels/${backdrops[b.slug]}.webp`,
   };
 }
 

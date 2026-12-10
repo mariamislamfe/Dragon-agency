@@ -31,6 +31,19 @@
   visibility: visible;
   pointer-events: none;
 }
+/* the place itself behind it, darkened so the logos and words stay on top;
+   it drifts a little closer as the new logo opens */
+.brand { isolation: isolate; }
+.bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.bg img { object-fit: cover; filter: brightness(0.75) blur(1.5px); scale: calc(1.06 + var(--r) * 0.06); }
+.bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(closest-side at 50% 45%, rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.55)),
+    linear-gradient(rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.05) 40%, rgb(0 0 0 / 0.75));
+}
 /* the first brand is there from the start */
 .brand:first-child { --in: 1; }
 

@@ -45,6 +45,11 @@ export default function LogoMorph({ items }: { items: RoadBrand[] }) {
       <div className={s.stage}>
         {items.map((b, k) => (
           <article key={b.slug} className={s.brand} style={{ "--k": k, "--hi": b.hi } as CSSProperties} aria-label={`${b.name}: كان كده، وبقى كده`}>
+            {b.backdrop && (
+              <span className={s.bg} aria-hidden="true">
+                <Image src={b.backdrop} alt="" fill sizes="100vw" unoptimized />
+              </span>
+            )}
             <p className={s.side}>
               <span className={s.tag}>كان كده</span>
               <span className={s.when}>استلمناه، {b.since}</span>
