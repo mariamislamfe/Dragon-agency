@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Alexandria } from "next/font/google";
 import "./globals.css";
+import "./look.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import Pixels from "@/components/Pixels";
 import { site } from "@/lib/site";
+import { lookClasses } from "@/lib/look";
 
 // Alexandria (by Egyptian designer Mohamed Gaber): one variable family for
 // everything, headlines heavy, text regular. Replaced Rubik in Dec 2026.
@@ -53,7 +55,7 @@ const orgJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl" className={alexandria.variable}>
+    <html lang="ar" dir="rtl" className={`${alexandria.variable} ${lookClasses}`}>
       <body>
         <a href="#main" className="skip">انتقل للمحتوى</a>
         <SmoothScroll />

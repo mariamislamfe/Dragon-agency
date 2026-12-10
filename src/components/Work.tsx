@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import BrandRoad, { type RoadBrand } from "./BrandRoad";
+import LogoMorph from "./LogoMorph";
+import { look } from "@/lib/look";
 import { reach } from "./CaseSpread";
 import { brands, featured, hasPage, type Brand } from "@/lib/brands";
 import { ar, arCount, arMonth, year } from "@/lib/ar";
@@ -60,8 +62,10 @@ export default function Work() {
         </h2>
       </div>
 
+      {look.morph && <LogoMorph items={featured.map(toRoad)} />}
+
       <div className={`wrap ${s.stageWrap}`}>
-        <BrandRoad items={featured.map(toRoad)} />
+        <BrandRoad items={featured.map(toRoad)} big={!look.morph} />
       </div>
 
       <div className={s.stack}>

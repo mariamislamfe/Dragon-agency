@@ -32,7 +32,7 @@ export type RoadBrand = {
  * starts in Arabic) through what happened on the way, to the logo and the
  * size it has today (left).
  */
-export default function BrandRoad({ items }: { items: RoadBrand[] }) {
+export default function BrandRoad({ items, big = true }: { items: RoadBrand[]; big?: boolean }) {
   const [i, setI] = useState(0);
   const [go, setGo] = useState(false);
   const trip = useRef<HTMLDivElement>(null);
@@ -63,6 +63,7 @@ export default function BrandRoad({ items }: { items: RoadBrand[] }) {
   return (
     <div className={s.root}>
       {/* The four, big. Pointing at one shows the logo it had when Dragon got it. */}
+      {big && (
       <ul className={s.big}>
         {items.map((x, k) => (
           <li key={x.slug}>
@@ -91,6 +92,7 @@ export default function BrandRoad({ items }: { items: RoadBrand[] }) {
           </li>
         ))}
       </ul>
+      )}
 
       <div id="brand-road" ref={trip} className={s.trip} style={{ "--hi": b.hi } as CSSProperties}>
         {/* the same four, small, so switching never means scrolling back up */}

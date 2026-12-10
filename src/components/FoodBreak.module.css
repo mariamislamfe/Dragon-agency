@@ -1,0 +1,40 @@
+/* Four frames of food, edge to edge, no gaps; the line sits on a dark fade
+   at the bottom so it reads on any frame. */
+.band { position: relative; isolation: isolate; background: var(--bg); }
+.frames {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  height: clamp(340px, 62svh, 640px);
+}
+.frames li { position: relative; overflow: hidden; }
+.frames img { object-fit: cover; }
+.band::after {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  z-index: 1;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.85));
+  pointer-events: none;
+}
+.line {
+  position: absolute;
+  z-index: 2;
+  inset-inline: var(--gutter);
+  bottom: clamp(24px, 5svh, 56px);
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: clamp(40px, 7vw, 120px);
+  line-height: 1.1;
+  color: #fff;
+  text-wrap: balance;
+}
+
+@media (max-width: 760px) {
+  .frames { grid-template-columns: repeat(2, minmax(0, 1fr)); height: 78svh; max-height: 620px; }
+  .frames li:nth-child(n + 3) { display: none; }
+  .line { font-size: clamp(36px, 11vw, 52px); }
+}

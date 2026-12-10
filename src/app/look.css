@@ -1,0 +1,25 @@
+/* Design trials (see src/lib/look.ts). Each block only applies while its
+   switch is on, so turning one off puts that part back exactly as it was. */
+
+/* ---------- variety: each section its own look ---------- */
+/* The ads, on solid red from edge to edge; the phone stays dark on it */
+:root.x-variety #ads {
+  background: #d31821;
+  --sun: #0a0a0a;
+  --red: #0a0a0a;
+  --red-deep: #4a050a;
+  --red-text: #fff;
+  --mute: rgb(255 255 255 / 0.9);
+  --line: rgb(255 255 255 / 0.4);
+}
+:root.x-variety #ads::before { display: none; }
+/* The road, without its box: it runs on the page itself */
+:root.x-variety #brand-road { background: none; border: 0; padding-inline: 0; }
+
+/* ---------- type: one loud line per heading, the rest quiet ---------- */
+/* The second half of a section title was red; now it is the same white,
+   only light, so the heavy half is the one you read first */
+:root.x-type section h2 { font-weight: 900; }
+:root.x-type section h2 span { color: inherit; font-weight: 300; }
+/* the small English labels (Impressions, Reach…) in full white on the red, to stay readable */
+:root.x-variety #ads small { color: #fff; opacity: 1; }
