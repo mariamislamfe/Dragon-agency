@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowForward } from "./Icons";
+import RoadBackdrop from "./RoadBackdrop";
 import s from "./BrandRoad.module.css";
 
 export type RoadBrand = {
@@ -24,8 +25,10 @@ export type RoadBrand = {
   stops: { n: string; label: string }[];
   /** the brand colour that reads best on black */
   hi: string;
-  /** a frame from one of their videos, of the place itself */
-  backdrop?: string;
+  /** the video that plays behind the road (an id under /reels) */
+  clip?: string;
+  /** their other videos, shown as still frames beside it */
+  frames: string[];
 };
 
 /**
@@ -97,6 +100,7 @@ export default function BrandRoad({ items, big = true }: { items: RoadBrand[]; b
       )}
 
       <div id="brand-road" ref={trip} className={s.trip} style={{ "--hi": b.hi } as CSSProperties}>
+        <RoadBackdrop key={b.slug} clip={b.clip} frames={b.frames} />
         {/* the same four, small, so switching never means scrolling back up */}
         <div className={s.switch} role="tablist" aria-label="البراندات">
           {items.map((x, k) => (

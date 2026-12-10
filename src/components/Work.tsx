@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import BrandRoad, { type RoadBrand } from "./BrandRoad";
-import LogoMorph from "./LogoMorph";
-import { look } from "@/lib/look";
 import { reach } from "./CaseSpread";
+import { reels } from "@/lib/reels";
 import { brands, featured, hasPage, type Brand } from "@/lib/brands";
 import { ar, arCount, arMonth, year } from "@/lib/ar";
 import s from "./Work.module.css";
@@ -20,12 +19,13 @@ function lum(hex: string): number {
   return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 }
 
-/** A frame of each featured place (its shop or counter), from its own videos */
-const backdrops: Record<string, string> = {
+/** Behind each brand's road: its lightest real video playing (all under
+    1.2 MB), and frames of its other videos beside it */
+const clips: Record<string, string> = {
   "al-sayad": "1895555215128219",
-  "crepe-and-waffle": "4402424479997843",
-  "ben-istanbul": "896267946879113",
-  toma: "7495426652420328712",
+  "crepe-and-waffle": "1792196715529392",
+  "ben-istanbul": "900458786111331",
+  toma: "7513987603142610194",
 };
 
 function toRoad(b: Brand): RoadBrand {
@@ -58,7 +58,8 @@ function toRoad(b: Brand): RoadBrand {
     now: b.journey?.now.value,
     stops: stops.slice(0, 3),
     hi,
-    backdrop: backdrops[b.slug] && `/reels/${backdrops[b.slug]}.webp`,
+    clip: clips[b.slug],
+    frames: reels.filter((r) => r.brand === b.slug && r.id !== clips[b.slug]).map((r) => r.id),
   };
 }
 
@@ -71,10 +72,8 @@ export default function Work() {
         </h2>
       </div>
 
-      {look.morph && <LogoMorph items={featured.map(toRoad)} />}
-
       <div className={`wrap ${s.stageWrap}`}>
-        <BrandRoad items={featured.map(toRoad)} big={!look.morph} />
+        <BrandRoad items={featured.map(toRoad)} />
       </div>
 
       <div className={s.stack}>

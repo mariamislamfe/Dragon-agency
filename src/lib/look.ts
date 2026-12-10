@@ -5,13 +5,11 @@
  *   food     full-width frames of the food, between the sections
  *   variety  each section its own look (the ads on solid red, the road without a box)
  *   type     one loud headline per section, the rest quieter
- *   morph    the old logo turns into today's as you scroll
  */
 export const look = {
   food: true,
   variety: true,
   type: true,
-  morph: true,
 };
 
 /** Classes for <html>, so each trial's CSS only applies while it is on */
