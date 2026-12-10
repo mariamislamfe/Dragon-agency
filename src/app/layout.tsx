@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Rubik } from "next/font/google";
+import { Alexandria } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -7,11 +7,11 @@ import SmoothScroll from "@/components/SmoothScroll";
 import Pixels from "@/components/Pixels";
 import { site } from "@/lib/site";
 
-// Rubik: one variable family for everything (headlines heavy, text regular).
-// Chosen by the client from a side-by-side comparison.
-const rubik = Rubik({
+// Alexandria (by Egyptian designer Mohamed Gaber): one variable family for
+// everything, headlines heavy, text regular. Replaced Rubik in Dec 2026.
+const alexandria = Alexandria({
   subsets: ["arabic", "latin"],
-  variable: "--font-rubik",
+  variable: "--font-main",
   display: "swap",
 });
 
@@ -53,7 +53,7 @@ const orgJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl" className={rubik.variable}>
+    <html lang="ar" dir="rtl" className={alexandria.variable}>
       <body>
         <a href="#main" className="skip">انتقل للمحتوى</a>
         <SmoothScroll />

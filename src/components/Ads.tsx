@@ -68,6 +68,7 @@ export default function Ads() {
                 <small>ممول</small>
               </span>
             </div>
+            <div className={s.shotWrap}>
             <Image
               src="/reels/1895555215128219.webp"
               alt="بوكس حلويات، من إعلان عملناه"
@@ -76,8 +77,10 @@ export default function Ads() {
               sizes="(max-width: 860px) 60vw, 280px"
               className={s.shot}
             />
+              <span className={s.tag}>فيديو متصور عشانك</span>
+            </div>
             <div className={s.cta}>
-              <span>العرض لحد آخر الأسبوع</span>
+              <span>كابشن يشد زبونك</span>
               <span className={s.send}>ابعت رسالة</span>
             </div>
           </figure>

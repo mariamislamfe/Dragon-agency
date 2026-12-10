@@ -42,7 +42,7 @@
 .cairo { translate: 10px 0; color: #8a8a8a; }
 
 .panel { display: flex; flex-direction: column; gap: clamp(14px, 2.4svh, 24px); padding-inline: 0 var(--gutter); }
-.title h2 { font-size: clamp(36px, min(5vw, 9svh), 80px); line-height: 1; }
+.title h2 { font-size: clamp(36px, min(5vw, 9svh), 80px); line-height: 1.2; }
 .title p { margin-top: 10px; color: var(--mute); font-size: 16px; }
 
 .years { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }

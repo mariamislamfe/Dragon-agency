@@ -3,7 +3,7 @@
   The clients' food videos are the colour; everything around them stays out of
   the way. Near-black stage, white type, Dragon red only where the eye should
   land (the promise's second word, results, the main button). One red field
-  closes the page. Rubik throughout (the client's pick).
+  closes the page. Alexandria throughout.
 */
 
 :root {
@@ -23,8 +23,8 @@
   --mute: rgb(255 255 255 / 0.68);
   --line: rgb(255 255 255 / 0.14);
 
-  --f-sans: var(--font-rubik), "Segoe UI", Tahoma, system-ui, sans-serif;
-  --f-display: var(--font-rubik), "Segoe UI", Tahoma, sans-serif;
+  --f-sans: var(--font-main), "Segoe UI", Tahoma, system-ui, sans-serif;
+  --f-display: var(--font-main), "Segoe UI", Tahoma, sans-serif;
   --f-sign: var(--f-display);
 
   --gutter: max(20px, 4vw);
@@ -159,7 +159,7 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--f-display); font-weight: 800; lin
   margin-bottom: clamp(24px, 4svh, 48px);
   border-bottom: 1px solid var(--line);
 }
-.kicker h2 { font-size: clamp(36px, min(5vw, 9svh), 80px); letter-spacing: -0.01em; line-height: 1; }
+.kicker h2 { font-size: clamp(36px, min(5vw, 9svh), 80px); letter-spacing: -0.01em; line-height: 1.2; }
 .kicker p { color: var(--mute); max-width: 46ch; font-size: 16px; }
 
 .dev-note {

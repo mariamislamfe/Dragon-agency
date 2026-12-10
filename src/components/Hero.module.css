@@ -24,11 +24,13 @@
 .title {
   font-size: clamp(64px, min(10.5vw, 20svh), 176px);
   font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: -0.02em;
+  /* Alexandria's dots and tails (the ع of تجوّع) reach well below the
+     baseline, so the lines and the lead need real room */
+  line-height: 1.08;
+  letter-spacing: -0.01em;
 }
 .l2 { color: var(--red); }
-.lead { margin: 26px auto 0; max-width: 40ch; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.7; color: rgb(255 255 255 / 0.82); }
+.lead { margin: clamp(22px, 4svh, 40px) auto 0; max-width: 40ch; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.7; color: rgb(255 255 255 / 0.82); }
 .lead b { color: #fff; font-weight: 700; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: clamp(24px, 4svh, 36px); }
 .ghost { border-color: rgb(255 255 255 / 0.4); }

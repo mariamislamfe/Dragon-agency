@@ -67,4 +67,4 @@
 }
 
 .videos { border-top: 1px solid var(--line); }
-.videosTitle { font-size: clamp(32px, min(4vw, 7svh), 60px); line-height: 1.1; }
+.videosTitle { font-size: clamp(32px, min(4vw, 7svh), 60px); line-height: 1.2; }
