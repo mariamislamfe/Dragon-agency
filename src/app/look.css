@@ -14,6 +14,7 @@
   --red-text: #c0141c;
 }
 :root.x-variety #ads::before { display: none; }
+:root.x-variety #ads li small { opacity: 1; }
 :root.x-variety #ads h2 span { color: #d31821; }
 :root.x-variety #ads figure { color: #fff; --mute: rgb(255 255 255 / 0.7); box-shadow: 0 40px 90px rgb(0 0 0 / 0.3); }
 /* The road, without its box: it runs on the page itself */
