@@ -1,33 +1,32 @@
-import { ar } from "@/lib/ar";
-import { stats, totalAudience } from "@/lib/brands";
-import s from "./Numbers.module.css";
+import { ar, arCount } from "@/lib/ar";
+import { brands, totalAudience } from "@/lib/brands";
+import Audience, { type Part } from "./Audience";
 
 /**
- * Dragon in one sentence, where the numbers are the sentence's loudest words.
- * Reads like speech, not like a dashboard of four boxes.
+ * The one number Dragon's clients care about: how many people follow the
+ * pages Dragon runs. Then where it comes from, brand by brand, so the
+ * million reads as work, not as a boast.
  */
 export default function Numbers() {
-  const millions = Math.floor(totalAudience / 1_000_000);
+  const withPage = brands.filter((b) => b.audience).sort((a, b) => b.audience!.n - a.audience!.n);
+  const named = withPage.slice(0, 5);
+  const rest = withPage.slice(5);
+  const parts: Part[] = [
+    ...named.map((b) => ({ key: b.slug, name: b.ar, logo: b.logo, n: b.audience!.n, label: arCount(b.audience!.n) })),
+    {
+      key: "rest",
+      name: `${ar(rest.length)} براندات تانيين`,
+      n: rest.reduce((t, b) => t + b.audience!.n, 0),
+      label: arCount(rest.reduce((t, b) => t + b.audience!.n, 0)),
+    },
+  ];
   return (
-    <section className={s.band} aria-label="Dragon بالأرقام">
-      <p className={`wrap ${s.line}`}>
-        <span>
-          <b>{ar(stats.brands)}</b> براند
-        </span>{" "}
-        <span>
-          في <b>{ar(stats.cities)}</b> مدن،
-        </span>{" "}
-        {millions > 0 && (
-          <>
-            <span>
-              صفحاتهم فيها <b className={s.hot}>+{ar(millions)} مليون</b> متابع،
-            </span>{" "}
-          </>
-        )}
-        <span>
-          من <b>{ar(stats.firstYear)}</b> لحد النهارده
-        </span>
-      </p>
+    <section aria-labelledby="audience-title">
+      <Audience
+        total={totalAudience}
+        parts={parts}
+        caption="متابع على صفحات المطاعم اللي بنشتغل معاها. وده جاي منين:"
+      />
     </section>
   );
 }

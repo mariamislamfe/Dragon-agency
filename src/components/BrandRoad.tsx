@@ -107,13 +107,15 @@ export default function BrandRoad({ items }: { items: RoadBrand[] }) {
           <div className={s.from}>
             <span className={s.endLogo}>
               {b.thenLogo ? (
-                <Image src={b.thenLogo} alt={`لوجو ${b.name} لما استلمناه`} width={200} height={200} unoptimized />
+                <Image src={b.thenLogo} alt={`لوجو ${b.name} لما استلمناه`} width={200} height={200} loading="eager" unoptimized />
               ) : (
                 <span className={s.blank} aria-hidden="true">صفر</span>
               )}
             </span>
-            <span className={s.when}>استلمناه، {b.since}</span>
-            {b.start && <b className={s.state}>{b.start}</b>}
+            <span className={s.words}>
+              <span className={s.when}>استلمناه، {b.since}</span>
+              {b.start && <b className={s.state}>{b.start}</b>}
+            </span>
           </div>
 
           <ol className={s.stops}>
@@ -127,9 +129,11 @@ export default function BrandRoad({ items }: { items: RoadBrand[] }) {
           </ol>
 
           <div className={s.to}>
-            <span className={s.endLogo}>{b.logo && <Image src={b.logo} alt={`لوجو ${b.name} النهارده`} width={200} height={200} unoptimized />}</span>
-            {b.nowLabel && <span className={s.when}>{b.nowLabel}</span>}
-            {b.now && <b className={s.state}>{b.now}</b>}
+            <span className={s.endLogo}>{b.logo && <Image src={b.logo} alt={`لوجو ${b.name} النهارده`} width={200} height={200} loading="eager" unoptimized />}</span>
+            <span className={s.words}>
+              {b.nowLabel && <span className={s.when}>{b.nowLabel}</span>}
+              {b.now && <b className={s.state}>{b.now}</b>}
+            </span>
           </div>
         </div>
 
