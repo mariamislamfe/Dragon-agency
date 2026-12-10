@@ -3,7 +3,7 @@
  * Turning one off puts that part back exactly as it was.
  *
  *   food     full-width frames of the food, between the sections
- *   variety  each section its own look (the ads on solid red, the road without a box)
+ *   variety  the road without its box
  *   type     one loud headline per section, the rest quieter
  */
 export const look = {

@@ -12,7 +12,7 @@ export const site = {
 
   contact: {
     /** International format, digits only, e.g. "201001234567" */
-    whatsapp: "",
+    whatsapp: "201064598029",
     /** Display + dial format, e.g. "+20 100 123 4567" */
     phone: "+20 106 459 8029",
     email: "dragonmarketing7@gmail.com",

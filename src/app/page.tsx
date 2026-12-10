@@ -12,9 +12,9 @@ export default function Home() {
     <>
       <Hero />
       <Work />
-      {look.food && <FoodBreak frames={["1082121657538054", "1626389309201425", "1171014895463860", "1664554951876412"]} line="الدور على أكلك." />}
       <Reels />
       <Ads />
+      {look.food && <FoodBreak frames={["1082121657538054", "1626389309201425", "1171014895463860", "1664554951876412"]} line="الدور على أكلك." />}
       <DeltaMap />
       <Contact />
     </>
