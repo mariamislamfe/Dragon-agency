@@ -40,7 +40,6 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
   const i = withPages.findIndex((f) => f.slug === b.slug);
   const next = withPages[(i + 1) % withPages.length];
   const mine = reelsFor(b.slug);
-  const dev = process.env.NODE_ENV !== "production";
 
   return (
     <article className={s.page}>
@@ -52,7 +51,6 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
             <h2 id="case-videos" className={s.videosTitle}>
               أعلى فيديوهات {b.ar}
             </h2>
-            <p className={rs.note}>من صفحتهم، بالمشاهدات والكومنتات زي ما هي.</p>
           </div>
           <div className={`wrap ${rs.row}`}>
             {mine.map((r, k) => (
@@ -89,15 +87,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
             </figure>
           ))}
         </section>
-      ) : (
-        dev && mine.length === 0 && (
-          <div className="wrap">
-            <p className="dev-note">
-              <b>للتطوير فقط:</b> معرض الشغل مستني صور وفيديوهات {b.ar}. حطها في <span className="ltr">public/work/{b.slug}/</span> واكتبها في <span className="ltr">media</span> جوه <span className="ltr">src/lib/brands.ts</span>.
-            </p>
-          </div>
-        )
-      )}
+      ) : null}
 
       {b.services && b.services.length > 0 ? (
         <section className={`wrap ${s.role}`}>
@@ -108,15 +98,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
             ))}
           </ul>
         </section>
-      ) : (
-        dev && mine.length === 0 && (
-          <div className="wrap" style={{ marginTop: 16 }}>
-            <p className="dev-note">
-              <b>للتطوير فقط:</b> اكتب دور Dragon مع {b.ar} (تصوير، إعلانات، إدارة صفحة...) في <span className="ltr">services</span>.
-            </p>
-          </div>
-        )
-      )}
+      ) : null}
 
       <Results brand={b.slug} title={`أرقام ${b.ar}`} />
 

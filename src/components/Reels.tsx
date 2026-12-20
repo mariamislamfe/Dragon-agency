@@ -33,7 +33,7 @@ export default function Reels() {
           <h2 id="videos-title">
             فيديوهات اتشافت <span>ملايين المرات.</span>
           </h2>
-          <p className={s.note}>{t.note} الأرقام زي ما هي على صفحاتهم.</p>
+          <p className={s.note}>{t.note}</p>
         </div>
 
         <div className={s.tabs} role="tablist" aria-label="نوع الفيديوهات">

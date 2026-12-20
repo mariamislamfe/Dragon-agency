@@ -14,18 +14,7 @@ function fmt(m: Metric) {
 export default function Results({ brand = "all", title = "الأرقام" }: { brand?: string; title?: string }) {
   const list = metricsFor(brand);
 
-  if (!list.length) {
-    if (process.env.NODE_ENV === "production") return null;
-    return (
-      <section className={`section ${s.results}`}>
-        <div className="wrap">
-          <p className="dev-note">
-            <b>للتطوير فقط، مش هيظهر على الموقع:</b> قسم «{title}» مستني أرقام حقيقية من Dragon (الصرف، الوصول، الرسايل، تكلفة الرسالة، العائد على الإعلان) مع مصدرها. ضيفها في <span className="ltr">src/lib/metrics.ts</span> بعلامة verified.
-          </p>
-        </div>
-      </section>
-    );
-  }
+  if (!list.length) return null;
 
   return (
     <section className={`section ${s.results}`} aria-labelledby={`results-${brand}`}>

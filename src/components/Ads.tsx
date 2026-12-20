@@ -30,11 +30,6 @@ export default function Ads() {
             الإعلانات الممولة.
             <span> من الجنيه للأوردر.</span>
           </h2>
-          {ads.sample && (
-            <p className={s.sample} role="note">
-              أرقام تجريبية لحد ما توصل أرقام Ads Manager
-            </p>
-          )}
         </div>
 
         <div className={s.grid}>

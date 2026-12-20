@@ -1,4 +1,4 @@
-import { site, whatsappLink, hasAnyContact } from "@/lib/site";
+import { site, whatsappLink } from "@/lib/site";
 import { ArrowOut, Phone, WhatsApp } from "./Icons";
 import TrackedLink from "./TrackedLink";
 import VideoWall from "./VideoWall";
@@ -62,11 +62,6 @@ export default function Contact() {
             </ul>
           )}
 
-          {!hasAnyContact() && process.env.NODE_ENV !== "production" && (
-            <p className="dev-note">
-              <b>للتطوير فقط:</b> ضيف رقم واتساب Dragon وباقي وسايل التواصل في <span className="ltr">src/lib/site.ts</span>. الزراير بتظهر لوحدها أول ما تتكتب.
-            </p>
-          )}
         </div>
       </div>
     </section>
