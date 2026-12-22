@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { ArrowForward } from "./Icons";
 import RoadBackdrop from "./RoadBackdrop";
 import s from "./BrandRoad.module.css";
@@ -40,7 +40,11 @@ export type RoadBrand = {
 export default function BrandRoad({ items, big = true }: { items: RoadBrand[]; big?: boolean }) {
   const [i, setI] = useState(0);
   const [go, setGo] = useState(false);
+  /** which side the new road slides in from after a swipe; null until something is picked */
+  const [came, setCame] = useState<"left" | "right" | "tap" | null>(null);
   const trip = useRef<HTMLDivElement>(null);
+  const path = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ x: number; y: number; id: number; on: boolean } | null>(null);
   const b = items[i];
 
   // The road draws itself the first time it comes into view
@@ -62,7 +66,38 @@ export default function BrandRoad({ items, big = true }: { items: RoadBrand[]; b
 
   const pick = (k: number, scroll: boolean) => {
     setI(k);
+    setCame("tap");
     if (scroll) trip.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  // Touch: the road follows the finger. The next brand waits on the left, as
+  // Arabic reads, so pulling right brings it in; pulling left goes back.
+  const follow = (dx: number) => {
+    const el = path.current;
+    if (!el) return;
+    el.style.transition = dx ? "none" : "";
+    el.style.transform = dx ? `translateX(${dx * 0.7}px)` : "";
+    el.style.opacity = dx ? String(Math.max(0.35, 1 - Math.abs(dx) / 320)) : "";
+  };
+  const down = (e: PointerEvent) => {
+    if (e.pointerType === "mouse" || !e.isPrimary) return;
+    drag.current = { x: e.clientX, y: e.clientY, id: e.pointerId, on: false };
+  };
+  const move = (e: PointerEvent) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    const dx = e.clientX - d.x;
+    if (!d.on && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(e.clientY - d.y)) d.on = true;
+    if (d.on) follow(dx);
+  };
+  const up = (e: PointerEvent) => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d?.on) return;
+    const dx = e.clientX - d.x;
+    if (e.type === "pointercancel" || Math.abs(dx) < 48) return follow(0);
+    setCame(dx > 0 ? "left" : "right");
+    setI((i + (dx > 0 ? 1 : -1) + items.length) % items.length);
   };
 
   return (
@@ -99,7 +134,16 @@ export default function BrandRoad({ items, big = true }: { items: RoadBrand[]; b
       </ul>
       )}
 
-      <div id="brand-road" ref={trip} className={s.trip} style={{ "--hi": b.hi } as CSSProperties}>
+      <div
+        id="brand-road"
+        ref={trip}
+        className={s.trip}
+        style={{ "--hi": b.hi } as CSSProperties}
+        onPointerDown={down}
+        onPointerMove={move}
+        onPointerUp={up}
+        onPointerCancel={up}
+      >
         <RoadBackdrop key={b.slug} clip={b.clip} frames={b.frames} />
         {/* the same four, small, so switching never means scrolling back up */}
         <div className={s.switch} role="tablist" aria-label="البراندات">
@@ -111,7 +155,7 @@ export default function BrandRoad({ items, big = true }: { items: RoadBrand[]; b
           ))}
         </div>
 
-        <div key={b.slug} role="tabpanel" aria-label={`${b.name}: كانوا فين ووصلوا لفين`} className={`${s.path} ${go ? s.go : ""}`}>
+        <div key={b.slug} ref={path} data-came={came ?? "first"} role="tabpanel" aria-label={`${b.name}: كانوا فين ووصلوا لفين`} className={`${s.path} ${go ? s.go : ""}`}>
           <div className={s.from}>
             <span className={s.endLogo}>
               {b.thenLogo ? (
