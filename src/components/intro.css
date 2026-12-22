@@ -1,10 +1,23 @@
-/* The opening, 2.4s, first visit of the session only (see Intro.tsx).
+/* The opening, 2.4s, each time the home page loads (see lib/introScript.ts).
    0.0 the body comes out of the dark   0.3 the wings unfold, panel by panel
    1.35 wings draw in   1.6 one beat: the dark opens and the dragon flies to
    its place above the headline */
-@property --hole { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --hole { syntax: "<percentage>"; inherits: false; initial-value: -22%; }
 
 .intro { display: none; }
+/* plain black over everything from the very first paint until the beat; it
+   reaches past the screen's edges for phones with see-through toolbars */
+:root[data-intro], :root[data-intro] body { background: #070707; }
+:root[data-intro] body::before {
+  content: "";
+  position: fixed;
+  inset: -160px 0;
+  z-index: 999;
+  background: #070707;
+  pointer-events: none;
+  animation: intro-lift 0.01s linear 1.6s both;
+}
+@keyframes intro-lift { to { visibility: hidden; } }
 :root[data-intro] .intro { display: block; position: fixed; inset: 0; z-index: 1000; overflow: hidden; pointer-events: none; }
 :root[data-intro] [data-dragon-mark] { visibility: hidden; }
 

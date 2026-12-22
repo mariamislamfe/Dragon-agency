@@ -8,7 +8,8 @@ import SmoothScroll from "@/components/SmoothScroll";
 import Pixels from "@/components/Pixels";
 import WhatsAppFab from "@/components/WhatsAppFab";
 import { site } from "@/lib/site";
-import { lookClasses } from "@/lib/look";
+import { look, lookClasses } from "@/lib/look";
+import { introScript } from "@/lib/introScript";
 
 // Alexandria (by Egyptian designer Mohamed Gaber): one variable family for
 // everything, headlines heavy, text regular. Replaced Rubik in Dec 2026.
@@ -58,6 +59,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ar" dir="rtl" suppressHydrationWarning className={`${alexandria.variable} ${lookClasses}`}>
       <body>
+        {/* first in the body, so the dark is up before anything else is painted */}
+        {look.intro && <script dangerouslySetInnerHTML={{ __html: introScript }} />}
         <a href="#main" className="skip">انتقل للمحتوى</a>
         <SmoothScroll />
         <Header />
