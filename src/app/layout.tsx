@@ -22,7 +22,7 @@ const alexandria = Alexandria({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Dragon | وكالة تسويق للمطاعم",
+    default: site.fullName,
     template: "%s | Dragon",
   },
   description: site.description,
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ar_EG",
     siteName: site.fullName,
-    title: "Dragon | وكالة تسويق للمطاعم",
+    title: site.fullName,
     description: site.description,
   },
   twitter: { card: "summary_large_image" },

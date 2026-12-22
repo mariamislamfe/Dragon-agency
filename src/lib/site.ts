@@ -7,7 +7,7 @@ export const site = {
   name: "Dragon",
   fullName: "Dragon Marketing Agency",
   description:
-    "Dragon وكالة تسويق للمطاعم والكافيهات من المحلة الكبرى: إدارة صفحات، تصوير ريلز، عروض، وافتتاحات فروع.",
+    "إعلانات تجوّع. شوف شغلنا وأرقامه.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://dragon-agency.vercel.app",
 
   contact: {
