@@ -56,7 +56,7 @@ const orgJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl" className={`${alexandria.variable} ${lookClasses}`}>
+    <html lang="ar" dir="rtl" suppressHydrationWarning className={`${alexandria.variable} ${lookClasses}`}>
       <body>
         <a href="#main" className="skip">انتقل للمحتوى</a>
         <SmoothScroll />

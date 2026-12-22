@@ -1,3 +1,4 @@
+import Intro from "@/components/Intro";
 import Hero from "@/components/Hero";
 import Work from "@/components/Work";
 import Reels from "@/components/Reels";
@@ -10,6 +11,7 @@ import { look } from "@/lib/look";
 export default function Home() {
   return (
     <>
+      {look.intro && <Intro />}
       <Hero />
       <Work />
       <Reels />

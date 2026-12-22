@@ -1,0 +1,67 @@
+/* The opening, 2.4s, first visit of the session only (see Intro.tsx).
+   0.0 the body comes out of the dark   0.3 the wings unfold, panel by panel
+   1.35 wings draw in   1.6 one beat: the dark opens and the dragon flies to
+   its place above the headline */
+@property --hole { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+
+.intro { display: none; }
+:root[data-intro] .intro { display: block; position: fixed; inset: 0; z-index: 1000; overflow: hidden; pointer-events: none; }
+:root[data-intro] [data-dragon-mark] { visibility: hidden; }
+
+.intro-dark {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 44%, rgb(211 24 33 / 0.3), transparent 46vmin), #070707;
+  -webkit-mask-image: radial-gradient(circle at 50% 44%, transparent var(--hole), #000 calc(var(--hole) + 22%));
+  mask-image: radial-gradient(circle at 50% 44%, transparent var(--hole), #000 calc(var(--hole) + 22%));
+  animation: intro-open 0.75s cubic-bezier(0.5, 0, 0.2, 1) 1.6s both;
+}
+@keyframes intro-open {
+  from { --hole: -22%; opacity: 1; }
+  80% { opacity: 1; }
+  to { --hole: 110%; opacity: 0; }
+}
+
+.intro-dragon {
+  --w: min(62vw, 46svh, 420px);
+  position: absolute;
+  top: calc(44% - var(--w) * 0.567);
+  left: calc(50% - var(--w) / 2);
+  width: var(--w);
+  animation: intro-fly 0.75s cubic-bezier(0.6, 0, 0.15, 1) 1.65s both;
+}
+.intro-dragon svg { display: block; width: 100%; height: auto; overflow: visible; }
+@keyframes intro-fly {
+  to { transform: translate(var(--dx, 0px), var(--dy, -18svh)) scale(var(--k, 0.16)); }
+}
+
+.intro-body { transform-origin: 400px 560px; animation: intro-wake 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes intro-wake { from { opacity: 0; transform: translateY(40px) scale(0.92); } }
+
+/* each wing turns about its shoulder */
+.intro-left { transform-origin: 190px 560px; --beat: 14deg; }
+.intro-right { transform-origin: 535px 625px; --beat: -16deg; }
+.intro-wing { animation: intro-beat 0.6s ease-in-out 1.3s both; }
+@keyframes intro-beat {
+  45% { transform: rotate(var(--beat)) scale(0.86); }
+  75% { transform: rotate(calc(var(--beat) * -0.3)) scale(1.08); }
+}
+.intro-wing path { transform-origin: inherit; animation: intro-unfold 0.6s cubic-bezier(0.2, 0.9, 0.25, 1.12) both; }
+.intro-left path { --fold: 75deg; }
+.intro-right path { --fold: -80deg; }
+@keyframes intro-unfold {
+  from { opacity: 0; transform: rotate(var(--fold)) scale(0.25); }
+  40% { opacity: 1; }
+}
+
+.intro-word {
+  position: absolute;
+  top: calc(44% + min(62vw, 46svh, 420px) * 0.567 + 26px);
+  left: 50%;
+  width: min(46vw, 30svh, 270px);
+  height: auto;
+  translate: -50% 0;
+  animation: intro-word 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.75s both, intro-gone 0.25s ease-in 1.55s forwards;
+}
+@keyframes intro-word { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes intro-gone { to { opacity: 0; } }

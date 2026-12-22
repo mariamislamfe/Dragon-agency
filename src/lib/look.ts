@@ -4,9 +4,11 @@
  *
  *   food     full-width frames of the food, between the sections
  *   variety  the road without its box
+ *   intro    the dragon opens its wings, once per visit
  *   type     one loud headline per section, the rest quieter
  */
 export const look = {
+  intro: true,
   food: true,
   variety: true,
   type: true,
