@@ -1,57 +1,39 @@
 import Image from "next/image";
-import { ads, costPerMessage, roas } from "@/lib/ads";
-import { arCount, arNum } from "@/lib/ar";
-import { Bubble, Eye, Heart } from "./Icons";
+import { highest, lowest, messageCosts, under } from "@/lib/ads";
+import { ar } from "@/lib/ar";
+import { Bubble } from "./Icons";
 import s from "./Ads.module.css";
 
-const money = (n: number, digits = 0) =>
-  new Intl.NumberFormat("ar-EG", { maximumFractionDigits: digits, minimumFractionDigits: digits }).format(n);
-
-/** "١٠٠ ألف" for round thousands, exact otherwise */
-const pounds = (n: number) => (n >= 10_000 && n % 1000 === 0 ? arCount(n) : money(n));
-
-const icons = [Eye, Eye, Bubble, Heart];
+const pounds = (n: number) =>
+  new Intl.NumberFormat("ar-EG", { maximumFractionDigits: 2, minimumFractionDigits: 2 }).format(n);
 
 /**
- * Media buying in three parts: what went in and what came back, the ad
- * itself as people saw it in their feed, and the steps in between.
+ * Media buying in three parts: what a customer's message costs, the ad
+ * itself as people saw it in their feed, and the cost in each result.
  */
 export default function Ads() {
-  const values = ads.stages.map((st) => st.value);
-  const lo = Math.log10(Math.min(...values));
-  const hi = Math.log10(Math.max(...values));
-  const width = (v: number) => 22 + ((Math.log10(v) - lo) / (hi - lo || 1)) * 78;
-
   return (
     <section id="ads" className={s.ads} aria-labelledby="ads-title">
       <div className="wrap">
         <div className={s.head}>
           <h2 id="ads-title">
             الإعلانات الممولة.
-            <span> من الجنيه للأوردر.</span>
+            <span> زبون يبعتلك بنفسه.</span>
           </h2>
         </div>
 
         <div className={s.grid}>
-          {/* What went in, what came back */}
+          {/* What one message costs */}
           <div className={s.money}>
-            <p className={s.in}>
-              <span>صرفنا على الإعلان</span>
-              <b>
-                {pounds(ads.spend)} <small>جنيه</small>
-              </b>
-            </p>
-            <span className={s.arrow} aria-hidden="true" />
             <p className={s.out}>
-              <span>رجعوا مبيعات</span>
+              <span>الرسالة من زبون بأقل من</span>
               <b>
-                {pounds(ads.sales)} <small>جنيه</small>
+                {ar(under)} <small>جنيه</small>
               </b>
             </p>
             <p className={s.roas}>
-              كل جنيه رجّع <b>{money(roas, 1)}</b>، والرسالة جت بـ<b>{money(costPerMessage, 1)}</b> جنيه.
+              تكلفة الرسالة في إعلاناتنا من <b>{pounds(lowest)}</b> لـ <b>{pounds(highest)}</b> جنيه.
             </p>
-            <p className={s.period}>{ads.period}{ads.source && `، ${ads.source}`}</p>
           </div>
 
           {/* The ad, as it showed up in the feed */}
@@ -80,25 +62,23 @@ export default function Ads() {
             </div>
           </figure>
 
-          {/* The steps from the feed to the order */}
-          <ol className={s.steps}>
-            {ads.stages.map((st, i) => {
-              const Icon = icons[i] ?? Eye;
-              return (
-                <li key={st.label}>
-                  <Icon className={s.icon} />
-                  <div>
-                    <b>{arNum(st.value)}</b>
-                    <span>
-                      {st.label}
-                      {st.note && <small dir="ltr">{st.note}</small>}
-                    </span>
-                    <i className={s.meter} style={{ width: `${width(st.value).toFixed(1)}%` }} aria-hidden="true" />
-                  </div>
+          {/* Every result, cheapest first; a full bar would be the round figure */}
+          <div className={s.costs}>
+            <h3>
+              <Bubble />
+              تكلفة الرسالة بالجنيه
+            </h3>
+            <ol>
+              {messageCosts.map((c) => (
+                <li key={c}>
+                  <b>{pounds(c)}</b>
+                  <span className={s.rail} aria-hidden="true">
+                    <i style={{ width: `${(c / under) * 100}%` }} />
+                  </span>
                 </li>
-              );
-            })}
-          </ol>
+              ))}
+            </ol>
+          </div>
         </div>
       </div>
     </section>
