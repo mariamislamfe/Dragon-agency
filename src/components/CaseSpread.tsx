@@ -26,7 +26,8 @@ export default function CaseSpread({ b, flip = false, page = false }: { b: Brand
   const H = page ? "h1" : "h3";
   const style = { "--bg": b.color?.bg ?? "#111", "--fg": b.color?.fg ?? "var(--paper)", "--ac": b.color?.accent ?? "var(--red)" } as CSSProperties;
   const r = reach(b);
-  const a = b.audience;
+  // a page that opened this month has no audience to show yet
+  const a = b.audience && b.audience.n >= 1000 ? b.audience : undefined;
   const growth = a && b.then?.followers ? a.n / b.then.followers : 0;
   const rs = b.reelStats;
 

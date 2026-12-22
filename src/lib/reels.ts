@@ -240,7 +240,7 @@ export const reels: Reel[] = [
   fbReel("1790545158874447", "hamour", "2026-11-15", 17, 76_000, 509, 1_003, 18, "صينية العمدة: فيليه وجمبري", "ازاي الصينيه دي بالسعر ده 😱😱", "top"),
   fbReel("2130268697862290", "hamour", "2026-11-28", 23, 73_000, 402, 1_079, 7, "منتجات عمده جاهزة للتسوية", "متوفر لدينا الان منتجات عمده للمؤكولات البحريه 🚨🔥🔥", "offer"),
   fbReel("1719812856154423", "hamour", "2026-12-07", 27, 22_000, 195, 379, 3, "صينية التوفير", "بسعر اقتصادي ولفتره محدوده 🔥⚠️", "offer"),
-  fbReel("2599670277180448", "korven", "2026-11-22", 14, 329_000, 737, 226, 10, "حمو بيكا في افتتاح كورفن", "اقوي افتتاح ف المحله ولاول مره🔥🔥 النجم حمو بيكا في كورفين يوم 23/12✨", "opening"),
+  fbReel("2599670277180448", "korven", "2026-11-22", 14, 329_000, 737, 226, 10, "حمو بيكا في افتتاح كورڤن", "اقوي افتتاح ف المحله ولاول مره🔥🔥 النجم حمو بيكا في كورفين يوم 23/12✨", "opening"),
   fbReel("2667987386981514", "korven", "2026-12-04", 26, 266_000, 1_085, 175, 10, "التشويقة لليلة الافتتاح", "استعدوا لليلة عمرها ما هتتكرر في المحله الكبري 🔥🔥🔥", "opening"),
   fbReel("1472409478170943", "mova", "2026-11-18", 37, 43_000, 58, 19, 0, "الكوليكشن الجديد", "New collection is here! It's time to upgrade your style and make every look count 🤍", "top"),
   fbReel("1664554951876412", "omda", "2026-11-26", 23, 756, 7, 38, 0, "سي فود كل يوم", "بأسعارهم الخطيرة هنأكلك سي فود كل يوم ⚠🔥🔥", "offer"),
@@ -249,13 +249,15 @@ export const reels: Reel[] = [
 const byViews = (a: Reel, b: Reel) => b.views - a.views;
 const byComments = (a: Reel, b: Reel) => (b.comments ?? 0) - (a.comments ?? 0);
 
-/** One per brand: its most-watched video, then by views. */
+/** One per brand: its most-watched video, then by views. Pages that just opened wait until a video passes 10K. */
 export const topReels = Object.values(
   reels.reduce<Record<string, Reel>>((m, r) => {
     if (!m[r.brand] || r.views > m[r.brand].views) m[r.brand] = r;
     return m;
   }, {}),
-).sort(byViews);
+)
+  .filter((r) => r.views >= 10_000)
+  .sort(byViews);
 
 /** Deals that brought the most comments ("comment and we'll send the price"). */
 export const offers = reels.filter((r) => r.kind === "offer" && (r.comments ?? 0) >= 900).sort(byComments);

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { highest, lowest, messageCosts, under } from "@/lib/ads";
+import { messageCosts, per100, under } from "@/lib/ads";
 import { ar } from "@/lib/ar";
 import { Bubble } from "./Icons";
 import s from "./Ads.module.css";
@@ -18,7 +18,7 @@ export default function Ads() {
         <div className={s.head}>
           <h2 id="ads-title">
             الإعلانات الممولة.
-            <span> زبون يبعتلك بنفسه.</span>
+            <span> فلوسك بترجع رسايل.</span>
           </h2>
         </div>
 
@@ -26,13 +26,13 @@ export default function Ads() {
           {/* What one message costs */}
           <div className={s.money}>
             <p className={s.out}>
-              <span>الرسالة من زبون بأقل من</span>
+              <span>زبون يكلّمك على صفحتك بأقل من</span>
               <b>
                 {ar(under)} <small>جنيه</small>
               </b>
             </p>
             <p className={s.roas}>
-              تكلفة الرسالة في إعلاناتنا من <b>{pounds(lowest)}</b> لـ <b>{pounds(highest)}</b> جنيه.
+              يعني كل <b>{ar(100)}</b> جنيه إعلانات جابت أكتر من <b>{ar(per100)}</b> رسالة.
             </p>
           </div>
 
@@ -66,7 +66,7 @@ export default function Ads() {
           <div className={s.costs}>
             <h3>
               <Bubble />
-              تكلفة الرسالة بالجنيه
+              الرسالة كلّفت كام جنيه؟
             </h3>
             <ol>
               {messageCosts.map((c) => (
