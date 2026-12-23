@@ -84,7 +84,7 @@ export default function CaseSpread({ b, flip = false, page = false }: { b: Brand
             {b.views ? (
               <>
                 <div>
-                  <dt>مشاهدة من أول يوم معانا</dt>
+                  <dt>مشاهدة {b.views.span}</dt>
                   <dd>{arCount(b.views.total)}</dd>
                 </div>
                 <div>

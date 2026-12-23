@@ -74,7 +74,7 @@ export type Brand = {
    */
   journey?: { then: { label: string; value: string }; now: { label: string; value: string } };
   /** Views on everything since Dragon took the page, and in 2026 alone (from Dragon, 2026-12-24) */
-  views?: { total: number; y2026: number };
+  views?: { total: number; y2026: number; /** what the total covers */ span: string };
   /**
    * Their reels grid on 2026-12-09: how many reels we counted, their views
    * added up (floored to the million), how many passed 100K / 1M, the best one.
@@ -97,7 +97,7 @@ export const brands: Brand[] = [
     since: "2022-06",
     cities: ["mahalla", "mansoura"],
     branches: { mahalla: 5, mansoura: 1 },
-    views: { total: 108_000_000, y2026: 24_600_000 },
+    views: { total: 108_000_000, y2026: 24_600_000, span: "من أول يوم معانا" },
     platform: "Facebook",
     url: "https://www.facebook.com/share/1KDHKaZVJY/",
     featured: true,
@@ -184,6 +184,7 @@ export const brands: Brand[] = [
     logo: "/clients/toma.webp",
     audience: { n: 282000, platform: "TikTok", asOf: "2026-12", likes: 1400000 },
     color: { bg: "#3f1a52", fg: "#ffffff", accent: "#9ccc4a" },
+    views: { total: 72_000_000, y2026: 18_000_000, span: "على مدار ٣ سنين" },
     reelStats: { n: 177, over1m: 8, top: 2_500_000 },
     ar: "تومة",
     en: "Toma",

@@ -38,7 +38,7 @@ function toRoad(b: Brand): RoadBrand {
   const stops: { n: string; label: string }[] = [];
   if (a && !now.includes("متابع")) stops.push({ n: arCount(a.n), label: `متابع على ${platformAr(a.platform)}` });
   if (b.views) {
-    stops.push({ n: arCount(b.views.total), label: "مشاهدة من أول يوم معانا" });
+    stops.push({ n: arCount(b.views.total), label: `مشاهدة ${b.views.span}` });
     stops.push({ n: arCount(b.views.y2026), label: "منهم في ٢٠٢٦ بس" });
   } else if (rs?.views) stops.push({ n: `+${arCount(rs.views)}`, label: `مشاهدة في آخر ${ar(rs.n)} فيديو` });
   else if (rs?.over1m) stops.push({ n: ar(rs.over1m), label: "فيديوهات عدّت المليون" });
