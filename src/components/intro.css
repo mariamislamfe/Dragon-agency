@@ -1,7 +1,7 @@
 /* The opening, 2.4s, each time the home page loads (see lib/introScript.ts).
    0.0 the body comes out of the dark   0.3 the wings unfold, panel by panel
    1.35 wings draw in   1.6 one beat: the dark opens and the dragon flies to
-   its place above the headline */
+   its place in the header */
 @property --hole { syntax: "<percentage>"; inherits: false; initial-value: -22%; }
 
 .intro { display: none; }

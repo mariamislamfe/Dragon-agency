@@ -1,7 +1,7 @@
 /**
  * Runs while the page is still being read, before anything is painted: turns
  * the intro on each time the home page is opened or refreshed, tells the dragon where its
- * small place in the hero is, and clears everything when it lands. Any touch,
+ * small place in the header is, and clears everything when it lands. Any touch,
  * key or scroll skips it. A link to a section (/#ads) goes straight there;
  * refreshing one starts again from the top.
  */

@@ -20,8 +20,6 @@ export default function Hero() {
       <div className={s.shade} />
 
       <div className={s.in}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img data-dragon-mark className={s.mark} src="/brand/dragon-emblem-3d.svg" alt="" width={64} height={72} />
         <h1 id="hero-title" className={s.title}>
           رحلتنا بدأت معاكوا
           <br />
