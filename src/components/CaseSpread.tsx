@@ -81,7 +81,18 @@ export default function CaseSpread({ b, flip = false, page = false }: { b: Brand
                 <dd>{arCount(rs.top)}</dd>
               </div>
             )}
-            {rs?.views ? (
+            {b.views ? (
+              <>
+                <div>
+                  <dt>مشاهدة من أول يوم معانا</dt>
+                  <dd>{arCount(b.views.total)}</dd>
+                </div>
+                <div>
+                  <dt>مشاهدة في ٢٠٢٦</dt>
+                  <dd>{arCount(b.views.y2026)}</dd>
+                </div>
+              </>
+            ) : rs?.views ? (
               <div>
                 <dt>مشاهدة في آخر {ar(rs.n)} فيديو</dt>
                 <dd>+{arCount(rs.views)}</dd>

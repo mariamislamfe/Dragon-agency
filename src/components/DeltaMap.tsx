@@ -24,7 +24,7 @@ const path = (pts: [number, number][], close = false) =>
 
 const YEARS = [2022, 2023, 2024, 2025, 2026];
 // Labels that would collide sit on the other side of their dot
-const LABEL_SIDE: Partial<Record<CityKey, "start" | "end" | "up">> = { tala: "end", tanta: "end", shibin: "end", mahalla: "up", newcairo: "end", zayed: "end" };
+const LABEL_SIDE: Partial<Record<CityKey, "start" | "end" | "up">> = { tala: "end", tanta: "end", shibin: "end", mahalla: "up", newcairo: "start", nasrcity: "up", zayed: "end" };
 
 const totalBranches = Object.values(branchesPerCity()).reduce((t, n) => t + n, 0);
 

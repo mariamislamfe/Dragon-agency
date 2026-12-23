@@ -69,15 +69,9 @@
 .cta { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 6px 6px; font-size: 13px; }
 .send { padding: 8px 12px; border-radius: 8px; background: #fff; color: #070707; font-weight: 700; white-space: nowrap; }
 
-/* Every result, cheapest first */
+/* The screenshots pile (PriceDeck) */
 .costs h3 { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; color: var(--mute); }
 .costs h3 svg { width: 22px; height: 22px; flex: none; }
-.costs ol { list-style: none; margin: clamp(14px, 2.4svh, 22px) 0 0; padding: 0; display: grid; gap: clamp(8px, 1.5svh, 14px); }
-.costs li { display: grid; grid-template-columns: 3.4em minmax(0, 1fr); align-items: center; gap: 14px; font-size: clamp(20px, min(1.9vw, 3.4svh), 28px); }
-.costs b { font-weight: 800; line-height: 1.2; }
-.costs li:first-child b { color: var(--sun); }
-.rail { display: block; height: 6px; border-radius: 3px; background: rgb(255 255 255 / 0.1); }
-.rail i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--red-deep), var(--red)); }
 
 @media (max-width: 960px) {
   .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }

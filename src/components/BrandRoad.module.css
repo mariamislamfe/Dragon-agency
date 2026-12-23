@@ -166,7 +166,7 @@
 .stops i { width: 18px; height: 18px; border-radius: 50%; background: var(--bg-2); border: 4px solid var(--red); }
 .stops span { align-self: start; padding-top: 12px; font-size: 15px; color: var(--mute); line-height: 1.4; }
 
-.cta { display: flex; width: fit-content; max-width: 100%; margin: clamp(20px, 3svh, 32px) auto 0; white-space: normal; text-align: center; }
+.cta { display: flex; width: fit-content; max-width: 100%; margin: clamp(20px, 3svh, 32px) auto 0; white-space: normal; text-align: center; line-height: 1.4; }
 
 /* ---------- The drawing: once, when the road first comes into view,
    and again for every brand picked after that ---------- */

@@ -19,9 +19,9 @@ export default function Contact() {
       <div className={s.shade} />
       <div className={`wrap ${s.inner}`}>
         <h2 id="contact-title" className={s.title}>
-          يلا نفتح نفس الناس
+          جاهز نكون جزء
           <br />
-          على مطعمك.
+          من رحلة نجاحك؟
         </h2>
 
         <div className={s.side}>
@@ -40,11 +40,6 @@ export default function Contact() {
               <TrackedLink href={`tel:${c.phone.replace(/[^\d+]/g, "")}`} event="phone" className="btn">
                 <Phone />
                 <span className="ltr">{c.phone}</span>
-              </TrackedLink>
-            )}
-            {c.email && (
-              <TrackedLink href={`mailto:${c.email}`} event="email" className="btn">
-                <span className="ltr">{c.email}</span>
               </TrackedLink>
             )}
           </div>

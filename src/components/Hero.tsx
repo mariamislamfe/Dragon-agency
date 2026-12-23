@@ -23,10 +23,9 @@ export default function Hero() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img data-dragon-mark className={s.mark} src="/brand/dragon-emblem-3d.svg" alt="" width={64} height={72} />
         <h1 id="hero-title" className={s.title}>
-          <span className="sr-only">Dragon، وكالة تسويق للمطاعم: </span>
-          إعلانات
+          رحلتنا بدأت معاكوا
           <br />
-          <span className={s.l2}>تجوّع.</span>
+          <span className={s.l2}>من {ar(2022)} ومكمّلة.</span>
         </h1>
         <p className={s.lead}>
           كل الفيديوهات اللي ورا الكلام ده عملناها لبراندات بتشتغل معانا.{" "}

@@ -190,7 +190,7 @@ export default function BrandRoad({ items, big = true }: { items: RoadBrand[]; b
         </div>
 
         <Link href={`/work/${b.slug}`} className={`btn ${s.cta}`}>
-          شوف قصة {b.name} كاملة
+          شوف رحلة دراجون مع {b.name}
           <ArrowForward />
         </Link>
       </div>

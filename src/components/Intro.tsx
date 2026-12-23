@@ -19,11 +19,11 @@ export default function Intro() {
                 <path key={i} d={d} style={{ animationDelay: `${0.37 + i * 0.07}s` }} />
               ))}
             </g>
-            <path className="intro-body" d={dragon.body} />
+            <path className="intro-body" fillRule="evenodd" d={dragon.body} />
           </svg>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="intro-word" src="/brand/dragon-wordmark.svg" alt="" width={1259} height={174} />
+        <img className="intro-word" src="/brand/dragon-name.svg" alt="" width={1259} height={340} />
       </div>
     </>
   );

@@ -23,8 +23,8 @@
 .title {
   font-family: var(--f-sign);
   font-weight: 800;
-  font-size: clamp(52px, 8vw, 136px);
-  line-height: 1.2;
+  font-size: clamp(40px, 6.2vw, 108px);
+  line-height: 1.32;
 }
 
 .text { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.8; max-width: 36ch; }

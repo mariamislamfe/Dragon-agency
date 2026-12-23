@@ -2,6 +2,7 @@ import Image from "next/image";
 import { messageCosts, per100, under } from "@/lib/ads";
 import { ar } from "@/lib/ar";
 import { Bubble } from "./Icons";
+import PriceDeck from "./PriceDeck";
 import s from "./Ads.module.css";
 
 const pounds = (n: number) =>
@@ -62,22 +63,13 @@ export default function Ads() {
             </div>
           </figure>
 
-          {/* Every result, cheapest first; a full bar would be the round figure */}
+          {/* The screenshots, one after the other, down to the cheapest */}
           <div className={s.costs}>
             <h3>
               <Bubble />
               الرسالة كلّفت كام جنيه؟
             </h3>
-            <ol>
-              {messageCosts.map((c) => (
-                <li key={c}>
-                  <b>{pounds(c)}</b>
-                  <span className={s.rail} aria-hidden="true">
-                    <i style={{ width: `${(c / under) * 100}%` }} />
-                  </span>
-                </li>
-              ))}
-            </ol>
+            <PriceDeck items={[...messageCosts].reverse().map((c) => ({ src: `/ads/${Math.round(c * 100)}.webp`, price: pounds(c) }))} />
           </div>
         </div>
       </div>

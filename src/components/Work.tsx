@@ -37,7 +37,10 @@ function toRoad(b: Brand): RoadBrand {
   // road already says
   const stops: { n: string; label: string }[] = [];
   if (a && !now.includes("متابع")) stops.push({ n: arCount(a.n), label: `متابع على ${platformAr(a.platform)}` });
-  if (rs?.views) stops.push({ n: `+${arCount(rs.views)}`, label: `مشاهدة في آخر ${ar(rs.n)} فيديو` });
+  if (b.views) {
+    stops.push({ n: arCount(b.views.total), label: "مشاهدة من أول يوم معانا" });
+    stops.push({ n: arCount(b.views.y2026), label: "منهم في ٢٠٢٦ بس" });
+  } else if (rs?.views) stops.push({ n: `+${arCount(rs.views)}`, label: `مشاهدة في آخر ${ar(rs.n)} فيديو` });
   else if (rs?.over1m) stops.push({ n: ar(rs.over1m), label: "فيديوهات عدّت المليون" });
   if (a?.likes) stops.push({ n: arCount(a.likes), label: "لايك على فيديوهاتهم" });
   else if (rs?.over100k) stops.push({ n: ar(rs.over100k), label: "فيديو عدّى ١٠٠ ألف مشاهدة" });
@@ -68,7 +71,7 @@ export default function Work() {
     <section id="work" aria-labelledby="work-title">
       <div className={`wrap ${s.head}`}>
         <h2 id="work-title">
-          {ar(featured.length)} براندات. <span>شوف كانوا فين، ووصلوا لفين.</span>
+          {ar(featured.length)} براندات. <span>أول شركاء النجاح.</span>
         </h2>
       </div>
 

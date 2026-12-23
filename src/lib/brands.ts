@@ -6,7 +6,7 @@
  * them under `media`: the site switches from the typographic sign to the photos.
  */
 
-export type CityKey = "mahalla" | "tanta" | "mansoura" | "zagazig" | "shibin" | "benha" | "tala" | "newcairo" | "zayed";
+export type CityKey = "mahalla" | "tanta" | "mansoura" | "zagazig" | "shibin" | "nasrcity" | "tala" | "newcairo" | "zayed";
 
 export const cities: Record<CityKey, { ar: string; lon: number; lat: number }> = {
   mahalla: { ar: "المحلة الكبرى", lon: 31.17, lat: 30.97 },
@@ -14,7 +14,7 @@ export const cities: Record<CityKey, { ar: string; lon: number; lat: number }> =
   mansoura: { ar: "المنصورة", lon: 31.38, lat: 31.04 },
   zagazig: { ar: "الزقازيق", lon: 31.5, lat: 30.59 },
   shibin: { ar: "شبين الكوم", lon: 31.01, lat: 30.55 },
-  benha: { ar: "بنها", lon: 31.18, lat: 30.47 },
+  nasrcity: { ar: "مدينة نصر", lon: 31.34, lat: 30.06 },
   tala: { ar: "تلا", lon: 30.94, lat: 30.68 },
   newcairo: { ar: "التجمع الخامس", lon: 31.47, lat: 30.03 },
   zayed: { ar: "الشيخ زايد", lon: 30.98, lat: 30.04 },
@@ -73,6 +73,8 @@ export type Brand = {
    * own words (told to us on 2026-12-09; exact facts to follow from Dragon).
    */
   journey?: { then: { label: string; value: string }; now: { label: string; value: string } };
+  /** Views on everything since Dragon took the page, and in 2026 alone (from Dragon, 2026-12-24) */
+  views?: { total: number; y2026: number };
   /**
    * Their reels grid on 2026-12-09: how many reels we counted, their views
    * added up (floored to the million), how many passed 100K / 1M, the best one.
@@ -83,7 +85,7 @@ export type Brand = {
 export const brands: Brand[] = [
   {
     slug: "al-sayad",
-    journey: { then: { label: "عملناله", value: "براند جديد كامل" }, now: { label: "النهارده", value: "٤ فروع" } },
+    journey: { then: { label: "بدأنا رحلتنا معاه", value: "بريبراندنج كامل" }, now: { label: "النهارده", value: "٦ فروع" } },
     logo: "/clients/al-sayad.webp",
     audience: { n: 160961, platform: "Facebook", asOf: "2026-12" },
     color: { bg: "#021f32", fg: "#f3e6c8", accent: "#c8a25c" },
@@ -94,13 +96,14 @@ export const brands: Brand[] = [
     what: "حلويات شرقي وغربي",
     since: "2022-06",
     cities: ["mahalla", "mansoura"],
-    branches: { mahalla: 3, mansoura: 1 },
+    branches: { mahalla: 5, mansoura: 1 },
+    views: { total: 108_000_000, y2026: 24_600_000 },
     platform: "Facebook",
     url: "https://www.facebook.com/share/1KDHKaZVJY/",
     featured: true,
     food: true,
     intro:
-      "حلواني من سنة ١٩٤٥، شرقي وغربي. تلات فروع في المحلة وفرع في المنصورة قدام نادي جزيرة الورد. أول براند اشتغل مع Dragon، من صيف ٢٠٢٢.",
+      "حلواني من سنة ١٩٤٥، شرقي وغربي. خمس فروع في المحلة: شكري القوتلي، والسبع بنات، والشعبية، والدائري، وسعد محمد سعد، وفرع في المنصورة قدام نادي جزيرة الورد. أول براند اشتغل مع Dragon، من صيف ٢٠٢٢.",
     motto: "خبرة في صناعة أجود الحلويات الشرقية والغربية منذ ١٩٤٥",
   },
   {
@@ -119,7 +122,7 @@ export const brands: Brand[] = [
   },
   {
     slug: "crepe-and-waffle",
-    journey: { then: { label: "عملناله", value: "البراندنج" }, now: { label: "النهارده", value: "٧ فروع في ٥ مدن" } },
+    journey: { then: { label: "عملناله", value: "البراندنج" }, now: { label: "النهارده", value: "٨ فروع في ٦ مدن" } },
     logo: "/clients/crepe-and-waffle.webp",
     audience: { n: 265787, platform: "Facebook", asOf: "2026-12" },
     color: { bg: "#007a5c", fg: "#ffffff", accent: "#ffe27a" },
@@ -129,14 +132,14 @@ export const brands: Brand[] = [
     en: "Crepe & Waffle",
     what: "كريب ووافل",
     since: "2023-06",
-    cities: ["tanta", "zagazig", "mahalla", "newcairo", "zayed"],
-    branches: { tanta: 3, zagazig: 1, mahalla: 1, newcairo: 1, zayed: 1 },
+    cities: ["tanta", "zagazig", "mahalla", "newcairo", "nasrcity", "zayed"],
+    branches: { tanta: 3, zagazig: 1, mahalla: 1, newcairo: 1, nasrcity: 1, zayed: 1 },
     platform: "Facebook",
     url: "https://www.facebook.com/share/1DzfmyayRc/",
     featured: true,
     food: true,
     intro:
-      "كريب ووافل بفروع في طنطا (ش الجيش وش سعيد وش النادي)، والزقازيق، والمحلة، والتجمع الخامس، وآخرهم في الشيخ زايد (The Isle Mall) في أغسطس ٢٠٢٦. صفحتهم موثّقة على فيسبوك، ومع Dragon من يونيو ٢٠٢٣.",
+      "كريب ووافل بفروع في طنطا (ش الجيش وش سعيد وش النادي)، والزقازيق، والمحلة، والتجمع الخامس، ومدينة نصر، والشيخ زايد (The Isle Mall). صفحتهم موثّقة على فيسبوك، ومع Dragon من يونيو ٢٠٢٣.",
   },
   {
     slug: "pochinki",
@@ -147,14 +150,15 @@ export const brands: Brand[] = [
     en: "Pochinki",
     what: "فاست فود",
     since: "2023-10",
-    cities: ["shibin", "benha"],
+    cities: ["shibin"],
+    branches: { shibin: 2 },
     platform: "Facebook",
     url: "https://www.facebook.com/share/1ACAEfDsd6/",
     food: true,
   },
   {
     slug: "ben-istanbul",
-    journey: { then: { label: "بدأ معانا", value: "بفرع واحد" }, now: { label: "النهارده", value: "٥ فروع" } },
+    journey: { then: { label: "بدأنا معاه", value: "بفرعين" }, now: { label: "النهارده", value: "٥ فروع" } },
     logo: "/clients/ben-istanbul.webp",
     audience: { n: 33364, platform: "Facebook", asOf: "2026-12" },
     color: { bg: "#b89f81", fg: "#2a1214", accent: "#6e2f33" },
@@ -171,12 +175,12 @@ export const brands: Brand[] = [
     featured: true,
     food: true,
     intro:
-      "محمصة بن وكافيه بدأت في طنطا. النهارده ٥ فروع: اتنين في طنطا وتلاتة في المحلة، آخرهم في شارع البحر اتفتح في نوفمبر ٢٠٢٦. شعارهم «قهوة لا تُنسى». مع Dragon من مارس ٢٠٢٤.",
+      "محمصة بن وكافيه، بدأنا معاهم بفرعين. النهارده ٥ فروع: اتنين في طنطا وتلاتة في المحلة، آخرهم في شارع البحر اتفتح في نوفمبر ٢٠٢٦. شعارهم «قهوة لا تُنسى». مع Dragon من مارس ٢٠٢٤.",
     motto: "قهوة لا تُنسى",
   },
   {
     slug: "toma",
-    journey: { then: { label: "بدأ معانا", value: "من الصفر" }, now: { label: "النهارده", value: "٢٨٢ ألف متابع" } },
+    journey: { then: { label: "بدأنا معاه", value: "بـ١٥٠٠ متابع" }, now: { label: "النهارده", value: "٢٨٢ ألف متابع" } },
     logo: "/clients/toma.webp",
     audience: { n: 282000, platform: "TikTok", asOf: "2026-12", likes: 1400000 },
     color: { bg: "#3f1a52", fg: "#ffffff", accent: "#9ccc4a" },
@@ -252,20 +256,6 @@ export const brands: Brand[] = [
     food: true,
   },
   {
-    slug: "mova",
-    reelStats: { n: 0, top: 43_000 },
-    logo: "/clients/mova.webp",
-    audience: { n: 54, platform: "Facebook", asOf: "2026-12" },
-    ar: "موڤا",
-    en: "Mova for Men",
-    what: "ملابس رجالي أونلاين",
-    since: "2026-11",
-    cities: [],
-    platform: "Facebook",
-    url: "https://www.facebook.com/share/1dVqJ76nb8/",
-    food: false,
-  },
-  {
     slug: "omda",
     logo: "/clients/omda.webp",
     audience: { n: 183, platform: "Facebook", asOf: "2026-12" },
@@ -277,20 +267,6 @@ export const brands: Brand[] = [
     platform: "Facebook",
     url: "https://www.facebook.com/share/1HoJyvqKWU/",
     food: true,
-  },
-  {
-    slug: "korven",
-    reelStats: { n: 0, top: 329_000 },
-    logo: "/clients/korven.webp",
-    audience: { n: 2900, platform: "Facebook", asOf: "2026-12" },
-    ar: "كورڤن",
-    en: "Korven",
-    what: "عناية وحلاقة رجالي",
-    since: "2026-11",
-    cities: ["mahalla"],
-    platform: "Facebook",
-    url: "https://www.facebook.com/share/1AABxVmuzg/",
-    food: false,
   },
   {
     slug: "cono",

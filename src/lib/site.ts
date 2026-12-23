@@ -7,7 +7,7 @@ export const site = {
   name: "Dragon",
   fullName: "Dragon Marketing Agency",
   description:
-    "إعلانات تجوّع. شوف شغلنا وأرقامه.",
+    "A creative marketing agency dedicated to the food & beverage industry",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://dragon-agency.vercel.app",
 
   contact: {
@@ -15,7 +15,6 @@ export const site = {
     whatsapp: "201064598029",
     /** Display + dial format, e.g. "+20 100 123 4567" */
     phone: "+20 106 459 8029",
-    email: "dragonmarketing7@gmail.com",
     facebook: "https://www.facebook.com/Dragon.marketing.agency1",
     instagram: "",
     tiktok: "",

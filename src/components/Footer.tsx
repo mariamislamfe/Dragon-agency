@@ -11,7 +11,7 @@ export default function Footer() {
         <div className={s.brand}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/dragon-emblem-3d.svg" alt="" width={56} height={63} loading="lazy" />
-          <p>وكالة تسويق للمطاعم والكافيهات والحلواني.</p>
+          <p dir="ltr" lang="en">{site.description}</p>
         </div>
         <nav aria-label="روابط الفوتر" className={s.nav}>
           {nav.map((n) => (
@@ -23,7 +23,7 @@ export default function Footer() {
       </div>
 
       <div className="wrap">
-        <Wordmark className={s.word} />
+        <Wordmark className={s.word} full />
       </div>
 
       <div className={`wrap ${s.bottom}`}>
