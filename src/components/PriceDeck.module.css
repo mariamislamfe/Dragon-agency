@@ -8,10 +8,11 @@
   border-radius: 14px;
   box-shadow: 0 14px 34px rgb(0 0 0 / 0.55);
   transform-origin: 50% 0;
+  pointer-events: none; /* moving cards must not catch the mouse; the pile does */
   transition: transform 0.55s cubic-bezier(0.2, 0.9, 0.25, 1.1), opacity 0.15s, filter 0.55s;
 }
 /* not dealt yet: held low and tilted, off the table */
-.wait { pointer-events: none; transform: translateY(75%) rotate(-7deg) scale(1.06); }
+.wait { transform: translateY(75%) rotate(-7deg) scale(1.06); }
 
 .nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 22px; font-size: 15px; color: var(--mute); }
 .nav span { min-width: 5ch; text-align: center; }
