@@ -57,6 +57,7 @@ function toRoad(b: Brand): RoadBrand {
     logo: b.logo,
     thenLogo: b.thenLogo?.src,
     start: b.journey ? `${b.journey.then.label} ${b.journey.then.value}` : undefined,
+    startMark: b.journey?.then.value.match(/[٠-٩]+/)?.[0],
     nowLabel: b.journey?.now.label,
     now: b.journey?.now.value,
     stops: stops.slice(0, 3),

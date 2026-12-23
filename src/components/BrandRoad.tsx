@@ -19,6 +19,8 @@ export type RoadBrand = {
   thenLogo?: string;
   /** where they stood: "عملناله براند جديد كامل"، "بدأ معانا من الصفر" */
   start?: string;
+  /** what stands in for the old logo when we have none */
+  startMark?: string;
   nowLabel?: string;
   now?: string;
   /** what happened on the way, from their public pages */
@@ -161,7 +163,7 @@ export default function BrandRoad({ items, big = true }: { items: RoadBrand[]; b
               {b.thenLogo ? (
                 <Image src={b.thenLogo} alt={`لوجو ${b.name} لما استلمناه`} width={200} height={200} loading="eager" unoptimized />
               ) : (
-                <span className={s.blank} aria-hidden="true">صفر</span>
+                <span className={s.blank} aria-hidden="true">{b.startMark}</span>
               )}
             </span>
             <span className={s.words}>
