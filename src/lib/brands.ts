@@ -293,14 +293,15 @@ export const brands: Brand[] = [
     food: false,
   },
   {
-    slug: "kono",
+    slug: "cono",
+    logo: "/clients/cono.webp",
     ar: "كونو",
-    en: "Kono",
+    en: "Cono",
     what: "مطعم",
     since: "2026-11",
     cities: [],
     platform: "Facebook",
-    // The supplied link shows "content isn't available"; add the new one when Dragon sends it.
+    // facebook.com/cono.restaurant is closed to signed-out visitors; its numbers and videos come from Dragon.
     food: true,
   },
   {
