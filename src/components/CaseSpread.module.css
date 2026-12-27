@@ -44,7 +44,7 @@
 
 .what { font-size: 16px; opacity: 0.88; }
 .name { font-size: clamp(44px, min(6vw, 10svh), 96px); line-height: 1.2; margin-top: 2px; }
-.since { margin-top: 10px; font-size: 17px; opacity: 0.88; }
+.since { margin-top: 10px; font-size: 17px; opacity: 0.95; }
 .since b { font-family: var(--f-display); font-weight: 800; }
 
 /* Numbers: big, two by two */

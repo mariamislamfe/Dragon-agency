@@ -29,7 +29,7 @@ export type RoadBrand = {
   hi: string;
   /** the video that plays behind the road (an id under /reels) */
   clip?: string;
-  /** their other videos, shown as still frames beside it */
+  /** covers of their other videos, shown as still frames beside it */
   frames: string[];
 };
 

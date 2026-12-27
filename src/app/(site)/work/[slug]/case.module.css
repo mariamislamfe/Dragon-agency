@@ -68,3 +68,4 @@
 
 .videos { border-top: 1px solid var(--line); }
 .videosTitle { font-size: clamp(32px, min(4vw, 7svh), 60px); line-height: 1.2; }
+.rowTitle { margin-block: clamp(28px, 5svh, 52px) 16px; font-size: clamp(20px, 2vw, 28px); font-weight: 600; line-height: 1.4; }

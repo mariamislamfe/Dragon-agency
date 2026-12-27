@@ -74,7 +74,7 @@ export type Brand = {
    */
   journey?: { then: { label: string; value: string }; now: { label: string; value: string } };
   /** Views on everything since Dragon took the page, and in 2026 alone (from Dragon, 2026-12-24) */
-  views?: { total: number; y2026: number; /** what the total covers */ span: string };
+  views?: { total: number; y2026?: number; /** what the total covers */ span: string };
   /**
    * Their reels grid on 2026-12-09: how many reels we counted, their views
    * added up (floored to the million), how many passed 100K / 1M, the best one.
@@ -122,11 +122,12 @@ export const brands: Brand[] = [
   },
   {
     slug: "crepe-and-waffle",
-    journey: { then: { label: "عملناله", value: "البراندنج" }, now: { label: "النهارده", value: "٨ فروع في ٦ مدن" } },
+    journey: { then: { label: "عملناله", value: "ريبراندنج" }, now: { label: "النهارده", value: "٨ فروع في ٦ مدن" } },
     logo: "/clients/crepe-and-waffle.webp",
     audience: { n: 265787, platform: "Facebook", asOf: "2026-12" },
     color: { bg: "#007a5c", fg: "#ffffff", accent: "#ffe27a" },
     thenLogo: { src: "/clients/then/crepe-and-waffle-2023.webp", date: "2022-12" },
+    views: { total: 150_000_000, span: "على مدار ٣ سنين" },
     reelStats: { n: 30, views: 8_000_000, over100k: 11, over1m: 2, top: 1_400_000 },
     ar: "كريب أند وافل",
     en: "Crepe & Waffle",

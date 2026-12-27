@@ -18,7 +18,7 @@ const day = (d: string) => {
  *   screen's row on a phone. One tap turns the sound on.
  * - otherwise: poster + play button; tap to play with sound.
  */
-export default function ReelCard({ r, brand, logo, auto }: { r: Reel; brand: string; logo?: string; auto: boolean }) {
+export default function ReelCard({ r, brand, logo, auto, plain = false }: { r: Reel; brand: string; logo?: string; auto: boolean; /** just the video and its name */ plain?: boolean }) {
   const v = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
@@ -130,17 +130,18 @@ export default function ReelCard({ r, brand, logo, auto }: { r: Reel; brand: str
         )}
 
         {/* The numbers, on the video */}
-        <div className={s.over}>
-          <b className={s.views}>{arCount(r.views)}</b>
-          <span className={s.viewsLabel}>مشاهدة</span>
+        {r.note && <p className={s.badge}>{r.note}</p>}
+        {!plain && (r.views || r.likes) ? <div className={s.over}>
+          <b className={s.views}>{r.views ? arCount(r.views) : arNum(r.likes!)}</b>
+          <span className={s.viewsLabel}>{r.views ? "مشاهدة" : likeWord}</span>
           <ul className={s.counts} aria-label="تفاعل الناس">
-            {r.likes != null && (
+            {r.views && r.likes ? (
               <li>
                 <b>{arNum(r.likes)}</b> {likeWord}
               </li>
-            )}
+            ) : null}
             {r.comments != null && r.comments > 0 && (
-              <li className={r.kind === "offer" ? s.hot : undefined}>
+              <li className={r.home.includes("offers") ? s.hot : undefined}>
                 <b>{arNum(r.comments)}</b> كومنت
               </li>
             )}
@@ -150,19 +151,23 @@ export default function ReelCard({ r, brand, logo, auto }: { r: Reel; brand: str
               </li>
             )}
           </ul>
-        </div>
+        </div> : null}
       </div>
 
       <div className={s.meta}>
         <div className={s.who}>
           {logo && <Image src={logo} alt="" width={28} height={28} className={s.logo} unoptimized />}
           <b>{brand}</b>
-          <span className={s.date}>{day(r.date)}</span>
+          {r.date && <span className={s.date}>{day(r.date)}</span>}
         </div>
         <h3 className={s.title}>
-          <a href={r.url} target="_blank" rel="noopener noreferrer">
-            {r.title}
-          </a>
+          {r.url ? (
+            <a href={r.url} target="_blank" rel="noopener noreferrer">
+              {r.title}
+            </a>
+          ) : (
+            r.title
+          )}
         </h3>
       </div>
     </article>

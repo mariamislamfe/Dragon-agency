@@ -36,7 +36,7 @@ export default function RoadBackdrop({ clip, frames }: { clip?: string; frames: 
   const side = [frames[0], frames[1] ?? frames[0], frames[2] ?? frames[0]].filter(Boolean);
   return (
     <div ref={box} className={s.back} aria-hidden="true">
-      {side[0] && <Still id={side[0]} near={near} className={s.a} />}
+      {side[0] && <Still src={side[0]} near={near} className={s.a} />}
       {clip && (
         <span className={s.main}>
           {near ? (
@@ -44,17 +44,17 @@ export default function RoadBackdrop({ clip, frames }: { clip?: string; frames: 
           ) : null}
         </span>
       )}
-      {side[1] && <Still id={side[1]} near={near} className={s.b} />}
-      {side[2] && <Still id={side[2]} near={near} className={s.c} />}
+      {side[1] && <Still src={side[1]} near={near} className={s.b} />}
+      {side[2] && <Still src={side[2]} near={near} className={s.c} />}
     </div>
   );
 }
 
-function Still({ id, near, className }: { id: string; near: boolean; className: string }) {
+function Still({ src, near, className }: { src: string; near: boolean; className: string }) {
   return (
     <span className={`${s.still} ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      {near && <img src={`/reels/${id}.webp`} alt="" decoding="async" />}
+      {near && <img src={src} alt="" decoding="async" />}
     </span>
   );
 }

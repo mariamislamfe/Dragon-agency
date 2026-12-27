@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import BrandRoad, { type RoadBrand } from "./BrandRoad";
 import { reach } from "./CaseSpread";
-import { reels } from "@/lib/reels";
+import type { Reel } from "@/lib/reels";
+import { getContent } from "@/lib/content";
 import { brands, featured, hasPage, type Brand } from "@/lib/brands";
 import { ar, arCount, arMonth, year } from "@/lib/ar";
 import s from "./Work.module.css";
@@ -28,7 +29,7 @@ const clips: Record<string, string> = {
   toma: "7513987603142610194",
 };
 
-function toRoad(b: Brand): RoadBrand {
+function toRoad(b: Brand, reels: Reel[]): RoadBrand {
   const a = b.audience;
   const rs = b.reelStats;
   const r = reach(b);
@@ -39,7 +40,7 @@ function toRoad(b: Brand): RoadBrand {
   if (a && !now.includes("متابع")) stops.push({ n: arCount(a.n), label: `متابع على ${platformAr(a.platform)}` });
   if (b.views) {
     stops.push({ n: arCount(b.views.total), label: `مشاهدة ${b.views.span}` });
-    stops.push({ n: arCount(b.views.y2026), label: "منهم في ٢٠٢٦ بس" });
+    if (b.views.y2026) stops.push({ n: arCount(b.views.y2026), label: "منهم في ٢٠٢٦ بس" });
   } else if (rs?.views) stops.push({ n: `+${arCount(rs.views)}`, label: `مشاهدة في آخر ${ar(rs.n)} فيديو` });
   else if (rs?.over1m) stops.push({ n: ar(rs.over1m), label: "فيديوهات عدّت المليون" });
   if (a?.likes) stops.push({ n: arCount(a.likes), label: "لايك على فيديوهاتهم" });
@@ -63,11 +64,15 @@ function toRoad(b: Brand): RoadBrand {
     stops: stops.slice(0, 3),
     hi,
     clip: clips[b.slug],
-    frames: reels.filter((r) => r.brand === b.slug && r.id !== clips[b.slug]).map((r) => r.id),
+    frames: reels.filter((r) => r.brand === b.slug && r.id !== clips[b.slug])
+      .sort((x, y) => Number(y.page === "best") - Number(x.page === "best"))
+      .slice(0, 3)
+      .map((r) => r.poster),
   };
 }
 
-export default function Work() {
+export default async function Work() {
+  const { reels } = await getContent();
   return (
     <section id="work" aria-labelledby="work-title">
       <div className={`wrap ${s.head}`}>
@@ -77,7 +82,7 @@ export default function Work() {
       </div>
 
       <div className={`wrap ${s.stageWrap}`}>
-        <BrandRoad items={featured.map(toRoad)} />
+        <BrandRoad items={featured.map((b) => toRoad(b, reels))} />
       </div>
 
       <div className={s.stack}>

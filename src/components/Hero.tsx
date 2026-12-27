@@ -1,18 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { brands, stats } from "@/lib/brands";
-import { reels } from "@/lib/reels";
+import { getContent } from "@/lib/content";
 import { ar } from "@/lib/ar";
 import VideoWall from "./VideoWall";
 import s from "./Hero.module.css";
-
-const views = reels.reduce((t, r) => t + r.views, 0);
 
 /**
  * A screening room. Behind the promise, a slow wall of every video Dragon
  * made for its clients; the proof is the background itself.
  */
-export default function Hero() {
+export default async function Hero() {
+  const reels = (await getContent()).reels.filter((r) => r.hero);
+  const views = reels.reduce((t, r) => t + (r.views ?? 0), 0);
   const logos = brands.filter((b) => b.logo).slice(0, 10);
   return (
     <section className={s.hero} aria-labelledby="hero-title">

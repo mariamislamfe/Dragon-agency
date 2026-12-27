@@ -5,3 +5,5 @@ out
 install.log
 *.tsbuildinfo
 next-env.d.ts
+
+.data

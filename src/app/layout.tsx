@@ -2,11 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Alexandria } from "next/font/google";
 import "./globals.css";
 import "./look.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import SmoothScroll from "@/components/SmoothScroll";
-import Pixels from "@/components/Pixels";
-import WhatsAppFab from "@/components/WhatsAppFab";
 import { site } from "@/lib/site";
 import { look, lookClasses } from "@/lib/look";
 import { introScript } from "@/lib/introScript";
@@ -61,13 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {/* first in the body, so the dark is up before anything else is painted */}
         {look.intro && <script dangerouslySetInnerHTML={{ __html: introScript }} />}
-        <a href="#main" className="skip">انتقل للمحتوى</a>
-        <SmoothScroll />
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
-        <WhatsAppFab />
-        <Pixels />
+        {children}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c") }}

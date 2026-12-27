@@ -1,0 +1,344 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useOptimistic, useRef, useState, useTransition } from "react";
+import { ar, arCount } from "@/lib/ar";
+import type { HomeTab, Photo, Reel } from "@/lib/reels";
+import { addLink, addUploaded, deletePhoto, deleteVideo, editPhoto, editVideo, type VideoPatch } from "../actions";
+import s from "../admin.module.css";
+
+type B = { slug: string; ar: string; logo?: string };
+type Show = "all" | "hero" | "home" | "hidden";
+const HOME: { key: HomeTab; label: string }[] = [
+  { key: "top", label: "الأعلى مشاهدة" },
+  { key: "offers", label: "العروض" },
+  { key: "openings", label: "الافتتاحات" },
+];
+const SHOW: { key: Show; label: string }[] = [
+  { key: "all", label: "كله" },
+  { key: "hero", label: "في الهيرو" },
+  { key: "home", label: "في الرئيسية" },
+  { key: "hidden", label: "مش ظاهر" },
+];
+const hidden = (r: Reel) => !r.hero && !r.page && !r.home.length;
+
+export default function Library({ reels, photos, brands, local }: { reels: Reel[]; photos: Photo[]; brands: B[]; local: boolean }) {
+  const [brand, setBrand] = useState("");
+  const [tab, setTab] = useState<"videos" | "photos">("videos");
+  const [show, setShow] = useState<Show>("all");
+  const [said, setSaid] = useState<{ bad?: boolean; text: string }>({ text: "" });
+  const [busy, start] = useTransition();
+
+  const [vids, patchV] = useOptimistic(reels, (l: Reel[], p: { id: string; gone?: boolean } & Partial<Reel>) => (p.gone ? l.filter((r) => r.id !== p.id) : l.map((r) => (r.id === p.id ? { ...r, ...p } : r))));
+  const [pics, patchP] = useOptimistic(photos, (l: Photo[], p: { id: string; gone?: boolean } & Partial<Photo>) => (p.gone ? l.filter((r) => r.id !== p.id) : l.map((r) => (r.id === p.id ? { ...r, ...p } : r))));
+
+  const run = (now: () => void, job: () => Promise<{ error?: string; ok?: string }>) =>
+    start(async () => {
+      now();
+      setSaid({ text: "بيتحفظ…" });
+      try {
+        const r = await job();
+        setSaid(r.error ? { bad: true, text: r.error } : { text: r.ok ?? "اتحفظ" });
+      } catch {
+        setSaid({ bad: true, text: "مفيش اتصال، التعديل متحفظش." });
+      }
+    });
+
+  const saveV = (id: string, p: VideoPatch) => {
+    const { first, views, ...rest } = p;
+    run(() => patchV({ id, ...rest, ...(views !== undefined && { views: views ?? undefined }), ...(first && { order: -1e9 }) }), () => editVideo(id, p));
+  };
+
+  const mine = vids
+    .filter((r) => !brand || r.brand === brand)
+    .filter((r) => show === "all" || (show === "hero" ? r.hero : show === "home" ? r.home.length > 0 : hidden(r)));
+  const myPics = pics.filter((p) => !brand || p.brand === brand);
+  const name = (slug: string) => brands.find((b) => b.slug === slug)?.ar ?? slug;
+
+  return (
+    <>
+      <ul className={s.brands} aria-label="البراندات">
+        {[{ slug: "", ar: "كل البراندات", logo: undefined } as B, ...brands].map((b) => (
+          <li key={b.slug}>
+            <button type="button" aria-pressed={brand === b.slug} onClick={() => setBrand(b.slug)}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {b.logo && <img src={b.logo} alt="" width={36} height={36} />}
+              {b.ar}
+              <small>{ar(vids.filter((r) => !b.slug || r.brand === b.slug).length)}</small>
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <div className={s.tools}>
+        <div role="group" aria-label="النوع" className={s.seg}>
+          <button type="button" aria-pressed={tab === "videos"} onClick={() => setTab("videos")}>الفيديوهات</button>
+          <button type="button" aria-pressed={tab === "photos"} onClick={() => setTab("photos")}>الصور</button>
+        </div>
+        {tab === "videos" && (
+          <div role="group" aria-label="اللي ظاهر فين" className={s.seg}>
+            {SHOW.map((x) => (
+              <button key={x.key} type="button" aria-pressed={show === x.key} onClick={() => setShow(x.key)}>{x.label}</button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {brand ? <Add key={brand + tab} brand={brand} name={name(brand)} kind={tab} local={local} /> : <p className={s.hint}>اختار براند من فوق عشان تضيف له فيديوهات أو صور.</p>}
+
+      {tab === "videos" ? (
+        mine.length ? (
+          <ul className={s.videos}>
+            {mine.map((r) => (
+              <VideoRow key={r.id} r={r} name={name(r.brand)} save={(p) => saveV(r.id, p)} remove={() => run(() => patchV({ id: r.id, gone: true }), () => deleteVideo(r.id))} />
+            ))}
+          </ul>
+        ) : (
+          <p className={s.empty}>مفيش فيديوهات هنا.</p>
+        )
+      ) : myPics.length ? (
+        <ul className={s.photos}>
+          {myPics.map((p) => (
+            <li key={p.id} className={p.show ? "" : s.off}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={p.small} alt={p.alt} loading="lazy" />
+              <input key={p.alt} defaultValue={p.alt} placeholder="اسم الصورة" aria-label="اسم الصورة" maxLength={80} onBlur={(e) => e.target.value !== p.alt && run(() => patchP({ id: p.id, alt: e.target.value }), () => editPhoto(p.id, { alt: e.target.value }))} />
+              <Check on={p.show} label="ظاهرة" set={(v) => run(() => patchP({ id: p.id, show: v }), () => editPhoto(p.id, { show: v }))} />
+              <div className={s.rowEnd}>
+                <button type="button" className={s.quiet} onClick={() => run(() => {}, () => editPhoto(p.id, { first: true }))}>خليها الأولى</button>
+                <Remove what="الصورة" go={() => run(() => patchP({ id: p.id, gone: true }), () => deletePhoto(p.id))} />
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className={s.empty}>مفيش صور هنا.</p>
+      )}
+
+      <p role="status" className={`${s.toast} ${said.bad ? s.bad : ""}`} data-on={said.text ? "" : undefined} data-busy={busy ? "" : undefined}>{said.text}</p>
+    </>
+  );
+}
+
+function Check({ on, label, set }: { on: boolean; label: string; set: (v: boolean) => void }) {
+  return (
+    <label className={s.check}>
+      <input type="checkbox" checked={on} onChange={(e) => set(e.target.checked)} />
+      {label}
+    </label>
+  );
+}
+
+function Remove({ what, go }: { what: string; go: () => void }) {
+  const [sure, setSure] = useState(false);
+  return sure ? (
+    <span className={s.sure}>
+      <button type="button" className={s.danger} onClick={go}>أيوه، امسح</button>
+      <button type="button" className={s.quiet} onClick={() => setSure(false)}>لأ</button>
+    </span>
+  ) : (
+    <button type="button" className={s.quiet} onClick={() => setSure(true)} aria-label={`امسح ${what}`}>امسح</button>
+  );
+}
+
+function VideoRow({ r, name, save, remove }: { r: Reel; name: string; save: (p: VideoPatch) => void; remove: () => void }) {
+  const [play, setPlay] = useState(false);
+  return (
+    <li className={hidden(r) ? s.off : ""}>
+      <div className={s.cover}>
+        {play ? (
+          <video src={r.src} poster={r.poster} controls autoPlay playsInline />
+        ) : (
+          <button type="button" onClick={() => setPlay(true)} aria-label={`شغّل ${r.title}`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={r.thumb} alt="" width={180} height={320} loading="lazy" />
+          </button>
+        )}
+      </div>
+      <div className={s.fields}>
+        <p className={s.meta}>
+          {name}
+          {r.views ? ` · ${arCount(r.views)} مشاهدة` : ""}
+          {r.url && (
+            <a href={r.url} target="_blank" rel="noopener noreferrer">افتحه</a>
+          )}
+        </p>
+        <label>
+          الاسم
+          <input key={r.title} defaultValue={r.title} maxLength={80} onBlur={(e) => e.target.value.trim() && e.target.value !== r.title && save({ title: e.target.value })} />
+        </label>
+        <div className={s.two}>
+          <label>
+            المشاهدات
+            <input key={r.views ?? 0} defaultValue={r.views ?? ""} type="number" min={0} dir="ltr" onBlur={(e) => Number(e.target.value || 0) !== (r.views ?? 0) && save({ views: e.target.value ? Number(e.target.value) : null })} />
+          </label>
+          <label>
+            جملة تتكتب عليه
+            <input key={r.note ?? ""} defaultValue={r.note ?? ""} maxLength={60} placeholder="جاب ١٠٠ ألف متابع لوحده" onBlur={(e) => e.target.value !== (r.note ?? "") && save({ note: e.target.value })} />
+          </label>
+        </div>
+        <fieldset>
+          <legend>يظهر فين؟</legend>
+          <Check on={r.hero} label="الهيرو" set={(hero) => save({ hero })} />
+          {HOME.map((h) => (
+            <Check key={h.key} on={r.home.includes(h.key)} label={`الرئيسية: ${h.label}`} set={(v) => save({ home: v ? [...r.home, h.key] : r.home.filter((x) => x !== h.key) })} />
+          ))}
+          <label className={s.pick}>
+            صفحة المطعم
+            <select value={r.page} onChange={(e) => save({ page: e.target.value as Reel["page"] })}>
+              <option value="best">أحلى الفيديوهات</option>
+              <option value="top">الأعلى مشاهدة</option>
+              <option value="">ميظهرش</option>
+            </select>
+          </label>
+        </fieldset>
+        <div className={s.rowEnd}>
+          <button type="button" className={s.quiet} onClick={() => save({ first: true })}>خليه الأول</button>
+          <Remove what="الفيديو" go={remove} />
+        </div>
+      </div>
+    </li>
+  );
+}
+
+/** The picture as WebP, at most 2000px, before it leaves the phone */
+async function shrink(file: File): Promise<Blob> {
+  try {
+    const bmp = await createImageBitmap(file);
+    const k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(bmp.width * k);
+    c.height = Math.round(bmp.height * k);
+    c.getContext("2d")!.drawImage(bmp, 0, 0, c.width, c.height);
+    return (await new Promise<Blob | null>((ok) => c.toBlob(ok, "image/webp", 0.9))) ?? file;
+  } catch {
+    return file;
+  }
+}
+
+/** A frame from a third of the way in, and the length */
+function frame(file: File): Promise<{ cover: Blob; dur: number }> {
+  return new Promise((ok, no) => {
+    const v = document.createElement("video");
+    const url = URL.createObjectURL(file);
+    const fail = () => (URL.revokeObjectURL(url), no(new Error("الموبايل مش قادر يفتح الفيديو ده. لازم يكون MP4 عادي (H.264).")));
+    const t = setTimeout(fail, 20000);
+    v.muted = true;
+    v.playsInline = true;
+    v.preload = "auto";
+    v.onerror = fail;
+    v.onloadeddata = () => (v.currentTime = Math.min(v.duration / 3, 5));
+    v.onseeked = () => {
+      const c = document.createElement("canvas");
+      const k = Math.min(1, 1080 / v.videoWidth);
+      c.width = Math.round(v.videoWidth * k);
+      c.height = Math.round(v.videoHeight * k);
+      c.getContext("2d")!.drawImage(v, 0, 0, c.width, c.height);
+      clearTimeout(t);
+      c.toBlob((b) => (URL.revokeObjectURL(url), b ? ok({ cover: b, dur: v.duration }) : fail()), "image/jpeg", 0.9);
+    };
+    v.src = url;
+  });
+}
+
+const post = async (b: Blob, extra: Record<string, string>) => {
+  const f = new FormData();
+  f.set("file", b, "file");
+  for (const [k, v] of Object.entries(extra)) f.set(k, v);
+  const r = await fetch("/api/admin/photo", { method: "POST", body: f });
+  const j = await r.json().catch(() => ({ error: "الرفع منفعش، جرّب تاني." }));
+  if (!r.ok || j.error) throw new Error(j.error ?? "الرفع منفعش، جرّب تاني.");
+  return j;
+};
+
+function Add({ brand, name, kind, local }: { brand: string; name: string; kind: "videos" | "photos"; local: boolean }) {
+  const router = useRouter();
+  const [links, setLinks] = useState("");
+  const [page, setPage] = useState<"best" | "top">("best");
+  const [log, setLog] = useState<{ text: string; bad?: boolean }[]>([]);
+  const [busy, setBusy] = useState("");
+  const going = useRef(false);
+
+  /** One at a time, each with its own result */
+  async function each<T>(list: T[], label: (x: T) => string, job: (x: T) => Promise<{ error?: string } | void>) {
+    if (going.current || !list.length) return [];
+    going.current = true;
+    setLog([]);
+    const left: T[] = [];
+    for (let i = 0; i < list.length; i++) {
+      setBusy(`${ar(i + 1)} من ${ar(list.length)}…`);
+      let error: string | undefined;
+      try {
+        error = (await job(list[i]))?.error;
+      } catch (e) {
+        error = e instanceof Error ? e.message : "حصلت مشكلة.";
+      }
+      if (error) left.push(list[i]);
+      setLog((l) => [...l, { bad: !!error, text: `${label(list[i])}: ${error ?? "اتضاف"}` }]);
+    }
+    setBusy("");
+    going.current = false;
+    router.refresh();
+    return left;
+  }
+
+  const urls = [...new Set(links.match(/https?:\/\/(?:(?!https?:\/\/)\S)+/g) ?? [])];
+
+  async function upload(file: File) {
+    if (file.size > 60 * 1024 * 1024) return { error: "أكبر من ٦٠ ميجا." };
+    const { cover, dur } = await frame(file);
+    const c = await post(cover, { kind: "cover" });
+    let src: string;
+    if (local) {
+      const r = await fetch("/api/admin/video", { method: "PUT", body: file });
+      const j = await r.json();
+      if (!r.ok) return { error: j.error as string };
+      src = j.url;
+    } else {
+      const { upload: send } = await import("@vercel/blob/client");
+      src = (await send(`videos/u${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}.mp4`, file, { access: "public", handleUploadUrl: "/api/admin/video", contentType: "video/mp4" })).url;
+    }
+    return addUploaded({ brand, src, ...c, dur, title: file.name.replace(/\.[^.]+$/, ""), page });
+  }
+
+  return (
+    <section className={s.add} aria-label={`إضافة لـ${name}`}>
+      {kind === "videos" ? (
+        <>
+          <label>
+            لينكات فيديوهات {name} من فيسبوك (كل لينك في سطر)
+            <textarea rows={3} dir="ltr" value={links} onChange={(e) => setLinks(e.target.value)} placeholder="https://www.facebook.com/share/r/…" />
+          </label>
+          <div className={s.addRow}>
+            <label className={s.pick}>
+              يتحطوا في
+              <select value={page} onChange={(e) => setPage(e.target.value as "best" | "top")}>
+                <option value="best">أحلى الفيديوهات</option>
+                <option value="top">الأعلى مشاهدة</option>
+              </select>
+            </label>
+            <button type="button" className="btn btn-red" disabled={!!busy || !urls.length} onClick={async () => setLinks((await each(urls, (u) => u.slice(0, 60), (u) => addLink(brand, u, page))).join("\n"))}>
+              {busy || (urls.length ? `ضيف ${ar(urls.length)}` : "ضيف اللينكات")}
+            </button>
+            <label className={`btn ${s.file}`} aria-disabled={!!busy}>
+              أو ارفع ملف MP4
+              <input type="file" accept="video/mp4" multiple disabled={!!busy} onChange={(e) => { const l = [...(e.target.files ?? [])]; e.target.value = ""; each(l, (f) => f.name, upload); }} />
+            </label>
+          </div>
+        </>
+      ) : (
+        <label className={`btn btn-red ${s.file}`} aria-disabled={!!busy}>
+          {busy || `ارفع صور ${name}`}
+          <input type="file" accept="image/*" multiple disabled={!!busy} onChange={(e) => { const l = [...(e.target.files ?? [])]; e.target.value = ""; each(l, (f) => f.name, async (f) => post(await shrink(f), { brand })); }} />
+        </label>
+      )}
+      {log.length > 0 && (
+        <ul className={s.log} role="status">
+          {log.map((l, i) => (
+            <li key={i} className={l.bad ? s.bad : s.good}><bdi>{l.text}</bdi></li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}

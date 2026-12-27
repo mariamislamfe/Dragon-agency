@@ -115,6 +115,24 @@
 .counts b { color: #fff; font-weight: 700; }
 .counts .hot b { color: #ff6b6b; }
 
+/* What this one video did */
+.badge {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  z-index: 2;
+  max-width: calc(100% - 72px);
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--red);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+  pointer-events: none;
+}
+
 .meta { display: flex; flex-direction: column; gap: 4px; }
 .who { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 14px; }
 .who b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
