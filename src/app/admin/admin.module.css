@@ -58,9 +58,30 @@
 .rowEnd { display: flex; flex-wrap: wrap; gap: 8px; }
 .sure { display: inline-flex; gap: 8px; }
 
-.photos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 200px), 1fr)); gap: 12px; }
-.photos > li { display: grid; gap: 8px; align-content: start; padding: 8px; border-radius: 14px; background: var(--bg-2); }
-.photos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+/* A restaurant's page, row by row */
+.page { display: grid; gap: 28px; }
+.page h2 { margin: 0 0 12px; font-size: 21px; line-height: 1.5; }
+.page h2 small { color: var(--mute); font-size: 15px; font-weight: 400; }
+.pageHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.pageHead h1 { margin: 0; font-size: 28px; line-height: 1.4; }
+.pageHead a { display: inline-flex; align-items: center; }
+.adder summary { display: flex; align-items: center; min-height: 48px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; font-weight: 600; cursor: pointer; }
+.adder[open] summary { margin-bottom: 10px; }
+.adder .add { margin-bottom: 0; }
+.adder + .adder { margin-top: -18px; }
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 190px), 1fr)); gap: 12px; }
+.cards > li { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 8px; border-radius: 14px; background: var(--bg-2); }
+.cards > .wide { grid-column: 1 / -1; }
+.cards > li > img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; }
+.cards > li > .square { aspect-ratio: 1; }
+.cards b { font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.cards > li > small { color: var(--mute); font-size: 13px; }
+.cards .quiet { padding: 6px 8px; font-size: 13px; }
+.kept .cards img { opacity: 0.55; }
+.moves { display: grid; grid-template-columns: 44px 1fr 44px; gap: 4px; margin-top: auto; }
+.moves button { min-height: 44px; padding: 0 4px; border: 0; border-radius: 10px; background: var(--bg-3); color: #fff; font: inherit; font-size: 13px; cursor: pointer; }
+.moves button[aria-label] { font-size: 24px; line-height: 1; }
+.moves button:disabled { opacity: 0.4; cursor: default; }
 
 .toast { position: fixed; z-index: 9; bottom: 18px; inset-inline-start: 50%; translate: 50% 0; margin: 0; padding: 10px 20px; border-radius: 12px; background: #fff; color: #111; font-weight: 600; font-size: 15px; box-shadow: 0 8px 30px rgb(0 0 0 / 0.6); }
 .toast.bad { background: var(--red); color: #fff; }

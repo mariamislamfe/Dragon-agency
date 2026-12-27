@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import Wordmark from "@/components/Wordmark";
-import { isAdmin, loginReady } from "@/lib/server/auth";
+import { firstTooShort, isAdmin, loginReady } from "@/lib/server/auth";
 import { login } from "../actions";
 import SayForm from "../SayForm";
 import s from "../admin.module.css";
@@ -20,7 +20,7 @@ export default async function LoginPage() {
           </label>
         </SayForm>
       ) : (
-        <p>الداشبورد لسه محتاجة قاعدة بيانات وكلمة سر على Vercel.</p>
+        <p>{(await firstTooShort()) ? "كلمة السر اللي على Vercel (ADMIN_PASSWORD) أقصر من ٨ حروف. طوّلها واعمل Redeploy." : "الداشبورد لسه محتاجة قاعدة بيانات وكلمة سر على Vercel."}</p>
       )}
     </main>
   );

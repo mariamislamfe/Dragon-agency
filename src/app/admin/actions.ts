@@ -68,13 +68,28 @@ export async function editVideo(id: string, p: VideoPatch): Promise<Said> {
   if (p.note !== undefined) out.note = text(p.note, 60);
   if (p.views !== undefined) out.views = whole(p.views);
   if (p.hero !== undefined) out.hero = p.hero === true;
-  if (p.page !== undefined) out.page = p.page === "best" || p.page === "top" ? p.page : "";
+  if (p.page !== undefined) {
+    out.page = p.page === "best" || p.page === "top" ? p.page : "";
+    if (out.page !== v.page) out.pageOrder = null; // joins the end of its new row
+  }
   if (p.home !== undefined) out.home = (["top", "offers", "openings"] as const).filter((t) => Array.isArray(p.home) && p.home.includes(t));
   if (p.brand !== undefined && isBrand(p.brand)) out.brand = p.brand;
   if (p.first) out.order = Math.min(0, ...all.map((r) => r.order)) - 1;
   await merge(`video:${id}`, out);
   updateTag(TAG);
   return { ok: "اتحفظ" };
+}
+
+/** The whole of one row on a brand's page, in its new order */
+export async function arrange(brand: string, row: "best" | "top" | "photos", ids: string[]): Promise<Said> {
+  await requireAdmin();
+  if (!isBrand(brand) || !Array.isArray(ids) || ids.length > 300) return { error: "الترتيب متحفظش." };
+  const { reels, photos } = await readContent();
+  const here = new Set(row === "photos" ? photos.filter((x) => x.brand === brand).map((x) => x.id) : reels.filter((r) => r.brand === brand && r.page === row).map((r) => r.id));
+  const list = [...new Set(ids)].filter((id) => here.has(id));
+  await Promise.all(list.map((id, i) => merge(row === "photos" ? `photo:${id}` : `video:${id}`, row === "photos" ? { order: i } : { pageOrder: i })));
+  updateTag(TAG);
+  return { ok: "الترتيب اتحفظ" };
 }
 
 export async function deleteVideo(id: string): Promise<Said> {

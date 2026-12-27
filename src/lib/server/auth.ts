@@ -30,6 +30,12 @@ export async function loginReady() {
   return storeReady && !!((process.env.ADMIN_PASSWORD ?? "").length >= 8 || (await get<Auth>("auth"))?.hash);
 }
 
+/** A first password was given but is too short to be accepted */
+export async function firstTooShort() {
+  const n = (process.env.ADMIN_PASSWORD ?? "").length;
+  return storeReady && n > 0 && n < 8;
+}
+
 async function matches(password: string, a: Auth) {
   if (a.hash && a.salt) return same(await kdf(password, a.salt, 64), Buffer.from(a.hash, "hex"));
   const first = process.env.ADMIN_PASSWORD ?? "";

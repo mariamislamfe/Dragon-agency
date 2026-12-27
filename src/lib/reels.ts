@@ -36,6 +36,8 @@ export type Reel = {
   home: HomeTab[];
   /** Smaller comes first; ties go by views */
   order: number;
+  /** Its place in its row on the brand's page, once someone arranged that row */
+  pageOrder?: number | null;
 };
 
 export type Photo = {
@@ -52,6 +54,10 @@ export type Photo = {
 };
 
 export const byRank = (a: Reel, b: Reel) => a.order - b.order || (b.views ?? 0) - (a.views ?? 0) || (b.likes ?? 0) - (a.likes ?? 0);
+
+/** One row of a brand's page, in the order shown there */
+export const forPage = (reels: Reel[], brand: string, page: Reel["page"]) =>
+  reels.filter((r) => r.brand === brand && r.page === page).sort((a, b) => (a.pageOrder ?? 1e6) - (b.pageOrder ?? 1e6) || byRank(a, b));
 
 export const forTab = (reels: Reel[], tab: HomeTab) =>
   reels.filter((r) => r.home.includes(tab)).sort(tab === "offers" ? (a, b) => a.order - b.order || (b.comments ?? 0) - (a.comments ?? 0) : byRank);

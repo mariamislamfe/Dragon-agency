@@ -10,6 +10,7 @@ import CaseSpread from "@/components/CaseSpread";
 import ReelCard from "@/components/ReelCard";
 import PhotoGrid from "@/components/PhotoGrid";
 import { getContent } from "@/lib/content";
+import { forPage } from "@/lib/reels";
 import rs from "@/components/Reels.module.css";
 import { ArrowForward, ArrowOut } from "@/components/Icons";
 import s from "./case.module.css";
@@ -41,9 +42,8 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
   const i = withPages.findIndex((f) => f.slug === b.slug);
   const next = withPages[(i + 1) % withPages.length];
   const all = await getContent();
-  const mine = all.reels.filter((r) => r.brand === b.slug);
-  const best = mine.filter((r) => r.page === "best");
-  const top = mine.filter((r) => r.page === "top");
+  const best = forPage(all.reels, b.slug, "best");
+  const top = forPage(all.reels, b.slug, "top");
   const photos = all.photos.filter((x) => x.brand === b.slug && x.show);
 
   return (
