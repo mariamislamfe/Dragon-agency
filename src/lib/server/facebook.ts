@@ -70,7 +70,7 @@ export async function readFacebook(link: string) {
   const hd = src("hd_src");
   const sd = src("sd_src");
   // the sharp copy when it is light enough for a phone
-  const video = (hd && (await file(hd, 5.2 * 1024 * 1024))) || (sd && (await file(sd, MAX_VIDEO))) || (hd && (await file(hd, MAX_VIDEO))) || null;
+  const video = (hd && (await file(hd, 3.5 * 1024 * 1024))) || (sd && (await file(sd, MAX_VIDEO))) || (hd && (await file(hd, MAX_VIDEO))) || null;
   const image = og("image");
   const cover = image ? await file(image, 12 * 1024 * 1024).catch(() => null) : null;
   if (!video || !isMp4(video) || !cover) return { error: "فيسبوك مش سامح ناخد الفيديو ده من اللينك. نزّله وارفعه كملف." } as const;

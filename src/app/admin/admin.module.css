@@ -78,6 +78,17 @@
 .cards > li > small { color: var(--mute); font-size: 13px; }
 .cards .quiet { padding: 6px 8px; font-size: 13px; }
 .kept .cards img { opacity: 0.55; }
+.only { max-width: 280px; }
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(30%, 140px), 1fr)); gap: 12px 10px; }
+.tiles > li { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tile { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; color: #fff; font: inherit; text-align: start; cursor: pointer; }
+.tile img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 14; object-fit: cover; border-radius: 12px; border: 3px solid transparent; }
+.tile[aria-pressed="true"] img { border-color: var(--red); }
+.tile i { position: absolute; top: 8px; inset-inline-start: 8px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgb(0 0 0 / 0.7); font-style: normal; font-size: 18px; line-height: 1; }
+.tile[aria-pressed="true"] i { background: var(--red); }
+.tile b, .tile small { display: block; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.tile small { color: var(--mute); }
+.tiles .quiet { padding: 4px 6px; font-size: 13px; }
 .moves { display: grid; grid-template-columns: 44px 1fr 44px; gap: 4px; margin-top: auto; }
 .moves button { min-height: 44px; padding: 0 4px; border: 0; border-radius: 10px; background: var(--bg-3); color: #fff; font: inherit; font-size: 13px; cursor: pointer; }
 .moves button[aria-label] { font-size: 24px; line-height: 1; }
@@ -101,7 +112,8 @@
   .bar { justify-content: space-between; }
   .bar nav { order: 3; flex: 1 0 100%; flex-wrap: nowrap; justify-content: space-between; }
   .bar nav a { padding: 0 6px; font-size: 14px; white-space: nowrap; }
-  .seg button { padding: 0 11px; white-space: nowrap; font-size: 13px; }
+  .seg { flex-wrap: wrap; }
+  .seg button { flex: 1 0 auto; padding: 0 11px; white-space: nowrap; font-size: 13px; }
 }
 
 @media (max-width: 480px) {

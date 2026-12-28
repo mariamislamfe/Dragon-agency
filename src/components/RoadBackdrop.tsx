@@ -10,7 +10,7 @@ import s from "./RoadBackdrop.module.css";
  * road is near the screen, plays only while it is on screen, and not at all
  * for readers who asked for less motion (they keep its first frame).
  */
-export default function RoadBackdrop({ clip, frames }: { clip?: string; frames: string[] }) {
+export default function RoadBackdrop({ clip, frames }: { clip?: { src: string; poster: string }; frames: string[] }) {
   const box = useRef<HTMLDivElement>(null);
   const vid = useRef<HTMLVideoElement>(null);
   const [near, setNear] = useState(false);
@@ -40,7 +40,7 @@ export default function RoadBackdrop({ clip, frames }: { clip?: string; frames: 
       {clip && (
         <span className={s.main}>
           {near ? (
-            <video ref={vid} src={`/reels/${clip}.mp4`} poster={`/reels/${clip}.webp`} muted loop playsInline preload="metadata" />
+            <video ref={vid} src={clip.src} poster={clip.poster} muted loop playsInline preload="metadata" />
           ) : null}
         </span>
       )}

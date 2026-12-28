@@ -1,5 +1,5 @@
 import { getContent } from "@/lib/content";
-import type { Reel } from "@/lib/reels";
+import { inRow, type Reel } from "@/lib/reels";
 import WallMotion from "./WallMotion";
 import s from "./VideoWall.module.css";
 
@@ -9,7 +9,7 @@ function columns(reels: Reel[], n: number, per: number, seed: number): Reel[][] 
   let x = seed;
   const rnd = () => ((x = (x * 16807) % 2147483647) / 2147483647);
   const mix = (l: Reel[]) => l.map((r) => [rnd(), r] as const).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
-  const deck = [...mix(reels.filter((r) => r.page === "best")), ...mix(reels.filter((r) => r.page !== "best"))];
+  const deck = [...mix(reels.filter((r) => inRow(r, "best"))), ...mix(reels.filter((r) => !inRow(r, "best")))];
   if (!deck.length) return [];
   const cols = Array.from({ length: n }, (_, c) => Array.from({ length: per }, (_, i) => deck[(i * n + c) % deck.length]));
   return cols.map(mix);

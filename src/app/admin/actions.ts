@@ -4,7 +4,7 @@ import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { brands } from "@/lib/brands";
 import { META_ID, readContent, TAG, TIKTOK_ID } from "@/lib/content";
-import type { HomeTab, Reel } from "@/lib/reels";
+import { inRow, rowOrder, type HomeTab, type Reel } from "@/lib/reels";
 import { changePassword, requireAdmin, signIn, signOut } from "@/lib/server/auth";
 import { readFacebook } from "@/lib/server/facebook";
 import { isMp4, isOurs, localMedia, LOCAL_DIR, MAX_VIDEO, mediaReady, newId, removeFiles, save, saveCover } from "@/lib/server/media";
@@ -52,7 +52,7 @@ export async function savePixels(_: Said, f: FormData): Promise<Said> {
   return { ok: "اتحفظ." };
 }
 
-export type VideoPatch = Partial<{ title: string; note: string; views: number | null; hero: boolean; page: "best" | "top" | ""; home: HomeTab[]; brand: string; first: boolean }>;
+export type VideoPatch = Partial<{ title: string; note: string; views: number | null; hero: boolean; page: Reel["page"]; home: HomeTab[]; brand: string; first: boolean }>;
 
 export async function editVideo(id: string, p: VideoPatch): Promise<Said> {
   await requireAdmin();
@@ -69,8 +69,11 @@ export async function editVideo(id: string, p: VideoPatch): Promise<Said> {
   if (p.views !== undefined) out.views = whole(p.views);
   if (p.hero !== undefined) out.hero = p.hero === true;
   if (p.page !== undefined) {
-    out.page = p.page === "best" || p.page === "top" ? p.page : "";
-    if (out.page !== v.page) out.pageOrder = null; // joins the end of its new row
+    const page = (["best", "top", "both"] as const).find((x) => x === p.page) ?? "";
+    out.page = page;
+    // leaving a row gives up its place there
+    if (!inRow({ ...v, page }, "best")) out.pageOrder = null;
+    if (!inRow({ ...v, page }, "top")) out.topOrder = null;
   }
   if (p.home !== undefined) out.home = (["top", "offers", "openings"] as const).filter((t) => Array.isArray(p.home) && p.home.includes(t));
   if (p.brand !== undefined && isBrand(p.brand)) out.brand = p.brand;
@@ -85,9 +88,9 @@ export async function arrange(brand: string, row: "best" | "top" | "photos", ids
   await requireAdmin();
   if (!isBrand(brand) || !Array.isArray(ids) || ids.length > 300) return { error: "الترتيب متحفظش." };
   const { reels, photos } = await readContent();
-  const here = new Set(row === "photos" ? photos.filter((x) => x.brand === brand).map((x) => x.id) : reels.filter((r) => r.brand === brand && r.page === row).map((r) => r.id));
+  const here = new Set(row === "photos" ? photos.filter((x) => x.brand === brand).map((x) => x.id) : reels.filter((r) => r.brand === brand && inRow(r, row)).map((r) => r.id));
   const list = [...new Set(ids)].filter((id) => here.has(id));
-  await Promise.all(list.map((id, i) => merge(row === "photos" ? `photo:${id}` : `video:${id}`, row === "photos" ? { order: i } : { pageOrder: i })));
+  await Promise.all(list.map((id, i) => merge(row === "photos" ? `photo:${id}` : `video:${id}`, row === "photos" ? { order: i } : { [rowOrder(row)]: i })));
   updateTag(TAG);
   return { ok: "الترتيب اتحفظ" };
 }

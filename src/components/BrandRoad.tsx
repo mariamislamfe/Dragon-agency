@@ -28,7 +28,7 @@ export type RoadBrand = {
   /** the brand colour that reads best on black */
   hi: string;
   /** the video that plays behind the road (an id under /reels) */
-  clip?: string;
+  clip?: { src: string; poster: string };
   /** covers of their other videos, shown as still frames beside it */
   frames: string[];
 };

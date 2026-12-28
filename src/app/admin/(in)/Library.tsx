@@ -3,28 +3,30 @@
 import { useRouter } from "next/navigation";
 import { useOptimistic, useRef, useState, useTransition } from "react";
 import { ar, arCount } from "@/lib/ar";
-import { forPage, type HomeTab, type Photo, type Reel } from "@/lib/reels";
+import { forPage, inRow, rowOrder, type HomeTab, type Photo, type Reel, type Row } from "@/lib/reels";
 import { addLink, addUploaded, arrange, deletePhoto, deleteVideo, editPhoto, editVideo, type VideoPatch } from "../actions";
 import s from "../admin.module.css";
 
 type B = { slug: string; ar: string; logo?: string };
-type Show = "all" | "hero" | "home" | "hidden";
+type Show = "hero" | HomeTab | "all";
 const HOME: { key: HomeTab; label: string }[] = [
   { key: "top", label: "الأعلى مشاهدة" },
   { key: "offers", label: "العروض" },
   { key: "openings", label: "الافتتاحات" },
 ];
+/** The places on the home page; every video can be picked for each */
 const SHOW: { key: Show; label: string }[] = [
-  { key: "all", label: "كله" },
-  { key: "hero", label: "في الهيرو" },
-  { key: "home", label: "في الرئيسية" },
-  { key: "hidden", label: "مش ظاهر" },
+  { key: "hero", label: "الهيرو" },
+  { key: "top", label: "الأعلى مشاهدة" },
+  { key: "offers", label: "العروض" },
+  { key: "openings", label: "الافتتاحات" },
+  { key: "all", label: "تعديل الفيديوهات" },
 ];
 const hidden = (r: Reel) => !r.hero && !r.page && !r.home.length;
 
 export default function Library({ reels, photos, brands, local }: { reels: Reel[]; photos: Photo[]; brands: B[]; local: boolean }) {
   const [brand, setBrand] = useState("");
-  const [show, setShow] = useState<Show>("all");
+  const [show, setShow] = useState<Show>("hero");
   const [said, setSaid] = useState<{ bad?: boolean; text: string }>({ text: "" });
   const [busy, start] = useTransition();
 
@@ -45,11 +47,9 @@ export default function Library({ reels, photos, brands, local }: { reels: Reel[
 
   const saveV = (id: string, p: VideoPatch) => {
     const { first, views, ...rest } = p;
-    run(() => patchV({ id, ...rest, ...(rest.page !== undefined && { pageOrder: null }), ...(views !== undefined && { views: views ?? undefined }), ...(first && { order: -1e9 }) }), () => editVideo(id, p));
+    run(() => patchV({ id, ...rest, ...(views !== undefined && { views: views ?? undefined }), ...(first && { order: -1e9 }) }), () => editVideo(id, p));
   };
 
-  const mine = vids
-    .filter((r) => show === "all" || (show === "hero" ? r.hero : show === "home" ? r.home.length > 0 : hidden(r)));
   const name = (slug: string) => brands.find((b) => b.slug === slug)?.ar ?? slug;
 
   return (
@@ -79,33 +79,77 @@ export default function Library({ reels, photos, brands, local }: { reels: Reel[
           removeV={(id) => run(() => patchV({ id, gone: true }), () => deleteVideo(id))}
           saveP={(id, p) => run(() => patchP({ id, ...p }), () => editPhoto(id, p))}
           removeP={(id) => run(() => patchP({ id, gone: true }), () => deletePhoto(id))}
-          sortV={(row, ids) => run(() => ids.forEach((id, i) => patchV({ id, pageOrder: i })), () => arrange(brand, row, ids))}
+          sortV={(row, ids) => run(() => ids.forEach((id, i) => patchV({ id, [rowOrder(row)]: i })), () => arrange(brand, row, ids))}
           sortP={(ids) => run(() => ids.forEach((id, i) => patchP({ id, order: i })), () => arrange(brand, "photos", ids))}
         />
       ) : (
         <>
-          <p className={s.hint}>دوس على مطعم من فوق عشان تتحكم في صفحته: فيديوهاته وصوره وترتيبهم. هنا كل الفيديوهات مع بعض، للهيرو والرئيسية.</p>
+          <p className={s.hint}>هنا الصفحة الرئيسية. اختار القسم، ودوس على أي فيديو عشان يظهر فيه أو يتشال منه. ولصفحة مطعم معيّن دوس على اسمه من فوق.</p>
           <div className={s.tools}>
-            <div role="group" aria-label="اللي ظاهر فين" className={s.seg}>
+            <div role="group" aria-label="القسم" className={s.seg}>
               {SHOW.map((x) => (
                 <button key={x.key} type="button" aria-pressed={show === x.key} onClick={() => setShow(x.key)}>{x.label}</button>
               ))}
             </div>
           </div>
-          {mine.length ? (
+          {show === "all" ? (
             <ul className={s.videos}>
-              {mine.map((r) => (
+              {vids.map((r) => (
                 <VideoRow key={r.id} r={r} name={name(r.brand)} save={(p) => saveV(r.id, p)} remove={() => run(() => patchV({ id: r.id, gone: true }), () => deleteVideo(r.id))} />
               ))}
             </ul>
           ) : (
-            <p className={s.empty}>مفيش فيديوهات هنا.</p>
+            <Picker key={show} place={show} label={SHOW.find((x) => x.key === show)!.label} vids={vids} brands={brands} name={name} saveV={saveV} />
           )}
         </>
       )}
 
       <p role="status" className={`${s.toast} ${said.bad ? s.bad : ""}`} data-on={said.text ? "" : undefined} data-busy={busy ? "" : undefined}>{said.text}</p>
     </>
+  );
+}
+
+/** All the videos, the ones shown in this place first; a tap puts one in or takes it out */
+function Picker({ place, label, vids, brands, name, saveV }: { place: "hero" | HomeTab; label: string; vids: Reel[]; brands: B[]; name: (slug: string) => string; saveV: (id: string, p: VideoPatch) => void }) {
+  const [only, setOnly] = useState("");
+  const on = (r: Reel) => (place === "hero" ? r.hero : r.home.includes(place));
+  const flip = (r: Reel) => saveV(r.id, place === "hero" ? { hero: !r.hero } : { home: on(r) ? r.home.filter((x) => x !== place) : [...r.home, place] });
+  const list = vids.filter((r) => !only || r.brand === only);
+  const views = (a: Reel, b: Reel) => (b.views ?? 0) - (a.views ?? 0);
+  const chosen = list.filter(on).sort((a, b) => (place === "hero" ? 0 : a.order - b.order) || views(a, b));
+  const rest = list.filter((r) => !on(r)).sort(views);
+  const tile = (r: Reel) => (
+    <li key={r.id} data-on={on(r) ? "" : undefined}>
+      <button type="button" aria-pressed={on(r)} onClick={() => flip(r)} className={s.tile}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={r.thumb} alt="" width={180} height={320} loading="lazy" />
+        <i aria-hidden="true">{on(r) ? "✓" : "+"}</i>
+        <b>{r.title}</b>
+        <small>{name(r.brand)}{r.views ? `، ${arCount(r.views)}` : ""}</small>
+      </button>
+      {place !== "hero" && on(r) && <button type="button" className={s.quiet} onClick={() => saveV(r.id, { first: true })}>خليه الأول</button>}
+    </li>
+  );
+  return (
+    <div className={s.page}>
+      <label className={`${s.pick} ${s.only}`}>
+        فيديوهات مين؟
+        <select value={only} onChange={(e) => setOnly(e.target.value)}>
+          <option value="">كل المطاعم</option>
+          {brands.filter((b) => vids.some((r) => r.brand === b.slug)).map((b) => (
+            <option key={b.slug} value={b.slug}>{b.ar}</option>
+          ))}
+        </select>
+      </label>
+      <section>
+        <h2>ظاهر في {label} <small>{ar(chosen.length)}</small></h2>
+        {chosen.length ? <ul className={s.tiles}>{chosen.map(tile)}</ul> : <p className={s.hint}>لسه مفيش حاجة. دوس على فيديو من تحت.</p>}
+      </section>
+      <section>
+        <h2>باقي الفيديوهات <small>{ar(rest.length)}</small></h2>
+        {rest.length ? <ul className={s.tiles}>{rest.map(tile)}</ul> : <p className={s.hint}>كل الفيديوهات ظاهرة.</p>}
+      </section>
+    </div>
   );
 }
 
@@ -141,7 +185,7 @@ function BrandPage({ slug, name, vids, pics, local, saveV, removeV, saveP, remov
   removeV: (id: string) => void;
   saveP: (id: string, p: { alt?: string; show?: boolean }) => void;
   removeP: (id: string) => void;
-  sortV: (row: "best" | "top", ids: string[]) => void;
+  sortV: (row: Row, ids: string[]) => void;
   sortP: (ids: string[]) => void;
 }) {
   const [open, setOpen] = useState("");
@@ -149,7 +193,7 @@ function BrandPage({ slug, name, vids, pics, local, saveV, removeV, saveP, remov
   const shown = pics.filter((p) => p.show).sort((a, b) => a.order - b.order);
   const off = pics.filter((p) => !p.show);
 
-  const card = (r: Reel, list: Reel[], i: number) =>
+  const card = (r: Reel, list: Reel[], i: number, row?: Row) =>
     open === r.id ? (
       <li key={r.id} className={s.wide}>
         <ul className={s.videos}>
@@ -163,10 +207,10 @@ function BrandPage({ slug, name, vids, pics, local, saveV, removeV, saveP, remov
         <img src={r.thumb} alt="" width={180} height={320} loading="lazy" />
         <b>{r.title}</b>
         <small>{r.views ? `${arCount(r.views)} مشاهدة` : "من غير مشاهدات"}</small>
-        {r.page && <Moves what={r.title} i={i} n={list.length} go={(to) => sortV(r.page as "best" | "top", moved(list.map((x) => x.id), i, to))} />}
-        {r.page !== "best" && <button type="button" className={s.quiet} onClick={() => saveV(r.id, { page: "best" })}>حطه في الأحلى</button>}
-        {r.page !== "top" && <button type="button" className={s.quiet} onClick={() => saveV(r.id, { page: "top" })}>حطه في الأعلى مشاهدة</button>}
-        {r.page && <button type="button" className={s.quiet} onClick={() => saveV(r.id, { page: "" })}>شيله من الصفحة</button>}
+        {row && <Moves what={r.title} i={i} n={list.length} go={(to) => sortV(row, moved(list.map((x) => x.id), i, to))} />}
+        {!inRow(r, "best") && <button type="button" className={s.quiet} onClick={() => saveV(r.id, { page: inRow(r, "top") ? "both" : "best" })}>{row ? "حطه في الأحلى كمان" : "حطه في الأحلى"}</button>}
+        {!inRow(r, "top") && <button type="button" className={s.quiet} onClick={() => saveV(r.id, { page: inRow(r, "best") ? "both" : "top" })}>{row ? "حطه في الأعلى كمان" : "حطه في الأعلى مشاهدة"}</button>}
+        {row && <button type="button" className={s.quiet} onClick={() => saveV(r.id, { page: r.page === "both" ? (row === "best" ? "top" : "best") : "" })}>شيله من هنا</button>}
         <button type="button" className={s.quiet} onClick={() => setOpen(r.id)}>تعديل</button>
       </li>
     );
@@ -200,11 +244,11 @@ function BrandPage({ slug, name, vids, pics, local, saveV, removeV, saveP, remov
 
       <section>
         <h2>أحلى الفيديوهات <small>{ar(rows.best.length)}</small></h2>
-        {rows.best.length ? <ol className={s.cards}>{rows.best.map((r, i) => card(r, rows.best, i))}</ol> : <p className={s.hint}>فاضي، فمش ظاهر على الموقع.</p>}
+        {rows.best.length ? <ol className={s.cards}>{rows.best.map((r, i) => card(r, rows.best, i, "best"))}</ol> : <p className={s.hint}>فاضي، فمش ظاهر على الموقع.</p>}
       </section>
       <section>
         <h2>الأعلى مشاهدة <small>{ar(rows.top.length)}</small></h2>
-        {rows.top.length ? <ol className={s.cards}>{rows.top.map((r, i) => card(r, rows.top, i))}</ol> : <p className={s.hint}>فاضي، فمش ظاهر على الموقع.</p>}
+        {rows.top.length ? <ol className={s.cards}>{rows.top.map((r, i) => card(r, rows.top, i, "top"))}</ol> : <p className={s.hint}>فاضي، فمش ظاهر على الموقع.</p>}
       </section>
       <section>
         <h2>أحلى الصور <small>{ar(shown.length)}</small></h2>
@@ -287,6 +331,7 @@ function VideoRow({ r, name, save, remove }: { r: Reel; name: string; save: (p: 
             <select value={r.page} onChange={(e) => save({ page: e.target.value as Reel["page"] })}>
               <option value="best">أحلى الفيديوهات</option>
               <option value="top">الأعلى مشاهدة</option>
+              <option value="both">الاتنين</option>
               <option value="">ميظهرش</option>
             </select>
           </label>
@@ -384,18 +429,21 @@ function Add({ brand, name, kind, local }: { brand: string; name: string; kind: 
   const urls = [...new Set(links.match(/https?:\/\/(?:(?!https?:\/\/)\S)+/g) ?? [])];
 
   async function upload(file: File) {
-    if (file.size > 60 * 1024 * 1024) return { error: "أكبر من ٦٠ ميجا." };
     const { cover, dur } = await frame(file);
+    const { lighten } = await import("@/lib/lighten");
+    const light = await lighten(file, (p) => setBusy(`بيتصغّر ${ar(Math.round(p * 100))}٪`));
+    setBusy("بيترفع…");
+    if (light.size > 60 * 1024 * 1024) return { error: "أكبر من ٦٠ ميجا." };
     const c = await post(cover, { kind: "cover" });
     let src: string;
     if (local) {
-      const r = await fetch("/api/admin/video", { method: "PUT", body: file });
+      const r = await fetch("/api/admin/video", { method: "PUT", body: light });
       const j = await r.json();
       if (!r.ok) return { error: j.error as string };
       src = j.url;
     } else {
       const { upload: send } = await import("@vercel/blob/client");
-      src = (await send(`videos/u${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}.mp4`, file, { access: "public", handleUploadUrl: "/api/admin/video", contentType: "video/mp4" })).url;
+      src = (await send(`videos/u${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}.mp4`, light, { access: "public", handleUploadUrl: "/api/admin/video", contentType: "video/mp4" })).url;
     }
     return addUploaded({ brand, src, ...c, dur, title: file.name.replace(/\.[^.]+$/, ""), page });
   }

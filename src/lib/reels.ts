@@ -30,14 +30,15 @@ export type Reel = {
   note?: string;
   /** On the hero's wall */
   hero: boolean;
-  /** Where on the brand's page: its best-looking, its most-watched, or not there */
-  page: "best" | "top" | "";
+  /** Where on the brand's page: its best-looking, its most-watched, both rows, or not there */
+  page: "best" | "top" | "both" | "";
   /** Which tabs of the home page's video section */
   home: HomeTab[];
   /** Smaller comes first; ties go by views */
   order: number;
-  /** Its place in its row on the brand's page, once someone arranged that row */
+  /** Its place among the best and among the most-watched, once someone arranged that row */
   pageOrder?: number | null;
+  topOrder?: number | null;
 };
 
 export type Photo = {
@@ -56,8 +57,13 @@ export type Photo = {
 export const byRank = (a: Reel, b: Reel) => a.order - b.order || (b.views ?? 0) - (a.views ?? 0) || (b.likes ?? 0) - (a.likes ?? 0);
 
 /** One row of a brand's page, in the order shown there */
-export const forPage = (reels: Reel[], brand: string, page: Reel["page"]) =>
-  reels.filter((r) => r.brand === brand && r.page === page).sort((a, b) => (a.pageOrder ?? 1e6) - (b.pageOrder ?? 1e6) || byRank(a, b));
+export type Row = "best" | "top";
+export const inRow = (r: Reel, row: Row) => r.page === row || r.page === "both";
+export const rowOrder = (row: Row) => (row === "best" ? "pageOrder" : "topOrder");
+export const forPage = (reels: Reel[], brand: string, row: Row) => {
+  const k = rowOrder(row);
+  return reels.filter((r) => r.brand === brand && inRow(r, row)).sort((a, b) => (a[k] ?? 1e6) - (b[k] ?? 1e6) || byRank(a, b));
+};
 
 export const forTab = (reels: Reel[], tab: HomeTab) =>
   reels.filter((r) => r.home.includes(tab)).sort(tab === "offers" ? (a, b) => a.order - b.order || (b.comments ?? 0) - (a.comments ?? 0) : byRank);
