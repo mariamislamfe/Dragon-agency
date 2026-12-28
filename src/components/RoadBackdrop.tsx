@@ -3,58 +3,75 @@
 import { useEffect, useRef, useState } from "react";
 import s from "./RoadBackdrop.module.css";
 
+export type Clip = { src: string; from: number };
+const LEN = 4; // seconds shown of each video, over and over
+
 /**
- * Behind a brand's road, from edge to edge of the screen: its own video
- * playing in the middle and frames of its other videos on either side,
- * all darkened so the road stays on top. The video is fetched only once the
- * road is near the screen, plays only while it is on screen, and not at all
- * for readers who asked for less motion (they keep its first frame).
+ * Behind a brand's road, from edge to edge of the screen: a few seconds of
+ * food from its own videos, muted and darkened so the road stays on top.
+ * Four side by side on wide screens, one on phones. Nothing is fetched until
+ * the road is near the screen, and nothing plays away from it.
  */
-export default function RoadBackdrop({ clip, frames }: { clip?: { src: string; poster: string }; frames: string[] }) {
+export default function RoadBackdrop({ clips }: { clips: Clip[] }) {
   const box = useRef<HTMLDivElement>(null);
-  const vid = useRef<HTMLVideoElement>(null);
-  const [near, setNear] = useState(false);
+  const [count, setCount] = useState(0);
+  const [on, setOn] = useState(false);
 
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) setNear(true);
-        const v = vid.current;
-        if (!v || still) return;
-        if (e.isIntersecting) v.play().catch(() => {});
-        else v.pause();
+        setOn(e.isIntersecting);
+        if (e.isIntersecting) setCount(matchMedia("(max-width: 760px)").matches ? 1 : 4);
       },
       { rootMargin: "200px 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [near]);
+  }, []);
 
-  const side = [frames[0], frames[1] ?? frames[0], frames[2] ?? frames[0]].filter(Boolean);
+  // Fewer than four picked: the same videos again, a little further in
+  const cells = clips.length ? Array.from({ length: count }, (_, i) => ({ src: clips[i % clips.length].src, from: clips[i % clips.length].from + Math.floor(i / clips.length) * (LEN + 1) })) : [];
   return (
     <div ref={box} className={s.back} aria-hidden="true">
-      {side[0] && <Still src={side[0]} near={near} className={s.a} />}
-      {clip && (
-        <span className={s.main}>
-          {near ? (
-            <video ref={vid} src={clip.src} poster={clip.poster} muted loop playsInline preload="metadata" />
-          ) : null}
-        </span>
-      )}
-      {side[1] && <Still src={side[1]} near={near} className={s.b} />}
-      {side[2] && <Still src={side[2]} near={near} className={s.c} />}
+      {cells.map((c, i) => (
+        <Loop key={i} {...c} on={on} />
+      ))}
     </div>
   );
 }
 
-function Still({ src, near, className }: { src: string; near: boolean; className: string }) {
+function Loop({ src, from, on }: Clip & { on: boolean }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [seen, setSeen] = useState(false);
+  const start = (v: HTMLVideoElement) => Math.max(0, Math.min(from, (v.duration || from + LEN) - LEN));
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (on && !matchMedia("(prefers-reduced-motion: reduce)").matches) v.play().catch(() => {});
+    else v.pause();
+  }, [on]);
+
   return (
-    <span className={`${s.still} ${className}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      {near && <img src={src} alt="" decoding="async" />}
+    <span className={s.cell}>
+      <video
+        ref={ref}
+        src={src}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        data-seen={seen ? "" : undefined}
+        onLoadedMetadata={(e) => (e.currentTarget.currentTime = start(e.currentTarget))}
+        onSeeked={() => setSeen(true)}
+        onTimeUpdate={(e) => {
+          const v = e.currentTarget;
+          const a = start(v);
+          if (!v.seeking && (v.currentTime > a + LEN || v.currentTime < a - 0.5)) v.currentTime = a;
+        }}
+      />
     </span>
   );
 }

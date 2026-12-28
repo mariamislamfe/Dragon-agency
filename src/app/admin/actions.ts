@@ -52,7 +52,7 @@ export async function savePixels(_: Said, f: FormData): Promise<Said> {
   return { ok: "اتحفظ." };
 }
 
-export type VideoPatch = Partial<{ title: string; note: string; views: number | null; hero: boolean; page: Reel["page"]; home: HomeTab[]; brand: string; first: boolean }>;
+export type VideoPatch = Partial<{ title: string; note: string; views: number | null; hero: boolean; page: Reel["page"]; home: HomeTab[]; brand: string; first: boolean; back: boolean | "first"; backFrom: number }>;
 
 export async function editVideo(id: string, p: VideoPatch): Promise<Said> {
   await requireAdmin();
@@ -77,6 +77,11 @@ export async function editVideo(id: string, p: VideoPatch): Promise<Said> {
   }
   if (p.home !== undefined) out.home = (["top", "offers", "openings"] as const).filter((t) => Array.isArray(p.home) && p.home.includes(t));
   if (p.brand !== undefined && isBrand(p.brand)) out.brand = p.brand;
+  if (p.back !== undefined) {
+    const at = all.filter((r) => r.brand === v.brand && r.back != null).map((r) => r.back!);
+    out.back = p.back === "first" ? Math.min(0, ...at) - 1 : p.back === true ? Math.max(-1, ...at) + 1 : null;
+  }
+  if (p.backFrom !== undefined) out.backFrom = Math.min(whole(p.backFrom) ?? 0, 600);
   if (p.first) out.order = Math.min(0, ...all.map((r) => r.order)) - 1;
   await merge(`video:${id}`, out);
   updateTag(TAG);

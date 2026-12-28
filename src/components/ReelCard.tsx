@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Reel } from "@/lib/reels";
-import { ar, arCount, arNum } from "@/lib/ar";
+import { ar, arCount, arShort } from "@/lib/ar";
+import { Bubble, Heart, Share } from "./Icons";
 import s from "./Reels.module.css";
 
 const MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
@@ -18,7 +19,7 @@ const day = (d: string) => {
  *   screen's row on a phone. One tap turns the sound on.
  * - otherwise: poster + play button; tap to play with sound.
  */
-export default function ReelCard({ r, brand, logo, auto, plain = false }: { r: Reel; brand: string; logo?: string; auto: boolean; /** just the video and its name */ plain?: boolean }) {
+export default function ReelCard({ r, brand, logo, auto, plain = false, under = "all" }: { r: Reel; brand: string; logo?: string; auto: boolean; /** just the video and its name */ plain?: boolean; /** under it: brand and name, the brand alone, or nothing */ under?: "all" | "brand" | "none" }) {
   const v = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
@@ -132,35 +133,39 @@ export default function ReelCard({ r, brand, logo, auto, plain = false }: { r: R
         {/* The numbers, on the video */}
         {r.note && <p className={s.badge}>{r.note}</p>}
         {!plain && (r.views || r.likes) ? <div className={s.over}>
-          <b className={s.views}>{r.views ? arCount(r.views) : arNum(r.likes!)}</b>
-          <span className={s.viewsLabel}>{r.views ? "مشاهدة" : likeWord}</span>
+          <p className={s.views}>
+            <b>{r.views ? arCount(r.views) : arShort(r.likes!)}</b> {r.views ? "مشاهدة" : likeWord}
+          </p>
           <ul className={s.counts} aria-label="تفاعل الناس">
             {r.views && r.likes ? (
               <li>
-                <b>{arNum(r.likes)}</b> {likeWord}
+                <Heart />
+                <span className="sr-only">{likeWord}</span> {arShort(r.likes)}
               </li>
             ) : null}
-            {r.comments != null && r.comments > 0 && (
+            {r.comments ? (
               <li className={r.home.includes("offers") ? s.hot : undefined}>
-                <b>{arNum(r.comments)}</b> كومنت
+                <Bubble />
+                <span className="sr-only">كومنت</span> {arShort(r.comments)}
               </li>
-            )}
-            {r.shares != null && r.shares > 0 && (
+            ) : null}
+            {r.shares ? (
               <li>
-                <b>{arNum(r.shares)}</b> شير
+                <Share />
+                <span className="sr-only">شير</span> {arShort(r.shares)}
               </li>
-            )}
+            ) : null}
           </ul>
         </div> : null}
       </div>
 
-      <div className={s.meta}>
+      {under !== "none" && <div className={s.meta}>
         <div className={s.who}>
           {logo && <Image src={logo} alt="" width={28} height={28} className={s.logo} unoptimized />}
           <b>{brand}</b>
           {r.date && <span className={s.date}>{day(r.date)}</span>}
         </div>
-        <h3 className={s.title}>
+        {under === "all" && <h3 className={s.title}>
           {r.url ? (
             <a href={r.url} target="_blank" rel="noopener noreferrer">
               {r.title}
@@ -168,8 +173,8 @@ export default function ReelCard({ r, brand, logo, auto, plain = false }: { r: R
           ) : (
             r.title
           )}
-        </h3>
-      </div>
+        </h3>}
+      </div>}
     </article>
   );
 }

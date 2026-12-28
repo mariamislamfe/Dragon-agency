@@ -30,6 +30,19 @@ export default function CaseSpread({ b, flip = false, page = false }: { b: Brand
   const a = b.audience && b.audience.n >= 1000 ? b.audience : undefined;
   const growth = a && b.then?.followers ? a.n / b.then.followers : 0;
   const rs = b.reelStats;
+  const all: { n: string; label: string }[] = [];
+  if (a) all.push({ n: arCount(a.n), label: `متابع على ${platformAr(a.platform)}` });
+  if (growth > 1) all.push({ n: `×${ar(Math.round(growth))}`, label: "الصفحة كبرت" });
+  if (rs) all.push({ n: arCount(rs.top), label: "مشاهدة لأعلى فيديو" });
+  if (b.views) {
+    all.push({ n: arCount(b.views.total), label: `مشاهدة ${b.views.span}` });
+    if (b.views.y2026) all.push({ n: arCount(b.views.y2026), label: "مشاهدة في ٢٠٢٦" });
+  } else if (rs?.views) all.push({ n: `+${arCount(rs.views)}`, label: `مشاهدة في آخر ${ar(rs.n)} فيديو` });
+  else if (rs?.over1m) all.push({ n: ar(rs.over1m), label: "فيديوهات عدّت المليون" });
+  if (a?.likes) all.push({ n: arCount(a.likes), label: "لايك على فيديوهاتهم" });
+  else if (r) all.push({ n: r.value, label: r.label });
+  // two by two, never one left alone on its line
+  const stats = all.length > 2 ? all.slice(0, all.length - (all.length % 2)) : all;
 
   return (
     <article className={`${s.spread} ${flip ? s.flip : ""} ${page ? s.page : ""}`} style={style}>
@@ -63,61 +76,12 @@ export default function CaseSpread({ b, flip = false, page = false }: { b: Brand
           )}
 
           <dl className={s.stats}>
-            {a && (
-              <div className={s.big}>
-                <dt>متابع على {platformAr(a.platform)}</dt>
-                <dd>{arCount(a.n)}</dd>
+            {stats.map((x, i) => (
+              <div key={x.label} className={i === 0 && a ? s.big : undefined}>
+                <dt>{x.label}</dt>
+                <dd>{x.n}</dd>
               </div>
-            )}
-            {growth > 1 && (
-              <div>
-                <dt>الصفحة كبرت</dt>
-                <dd>×{ar(Math.round(growth))}</dd>
-              </div>
-            )}
-            {rs && (
-              <div>
-                <dt>مشاهدة لأعلى فيديو</dt>
-                <dd>{arCount(rs.top)}</dd>
-              </div>
-            )}
-            {b.views ? (
-              <>
-                <div>
-                  <dt>مشاهدة {b.views.span}</dt>
-                  <dd>{arCount(b.views.total)}</dd>
-                </div>
-                {b.views.y2026 && (
-                  <div>
-                    <dt>مشاهدة في ٢٠٢٦</dt>
-                    <dd>{arCount(b.views.y2026)}</dd>
-                  </div>
-                )}
-              </>
-            ) : rs?.views ? (
-              <div>
-                <dt>مشاهدة في آخر {ar(rs.n)} فيديو</dt>
-                <dd>+{arCount(rs.views)}</dd>
-              </div>
-            ) : rs?.over1m ? (
-              <div>
-                <dt>فيديوهات عدّت المليون</dt>
-                <dd>{ar(rs.over1m)}</dd>
-              </div>
-            ) : null}
-            {a?.likes ? (
-              <div>
-                <dt>لايك على فيديوهاتهم</dt>
-                <dd>{arCount(a.likes)}</dd>
-              </div>
-            ) : (
-              r && (
-                <div>
-                  <dt>{r.label}</dt>
-                  <dd>{r.value}</dd>
-                </div>
-              )
-            )}
+            ))}
           </dl>
 
           {!page && (

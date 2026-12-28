@@ -7,8 +7,9 @@ import { forPage, inRow, rowOrder, type HomeTab, type Photo, type Reel, type Row
 import { addLink, addUploaded, arrange, deletePhoto, deleteVideo, editPhoto, editVideo, type VideoPatch } from "../actions";
 import s from "../admin.module.css";
 
-type B = { slug: string; ar: string; logo?: string };
-type Show = "hero" | HomeTab | "all";
+type B = { slug: string; ar: string; logo?: string; road?: boolean };
+type Place = "hero" | "back" | HomeTab;
+type Show = Place | "all";
 const HOME: { key: HomeTab; label: string }[] = [
   { key: "top", label: "الأعلى مشاهدة" },
   { key: "offers", label: "العروض" },
@@ -20,6 +21,7 @@ const SHOW: { key: Show; label: string }[] = [
   { key: "top", label: "الأعلى مشاهدة" },
   { key: "offers", label: "العروض" },
   { key: "openings", label: "الافتتاحات" },
+  { key: "back", label: "خلفية الـ ٤ براندات" },
   { key: "all", label: "تعديل الفيديوهات" },
 ];
 const hidden = (r: Reel) => !r.hero && !r.page && !r.home.length;
@@ -46,8 +48,8 @@ export default function Library({ reels, photos, brands, local }: { reels: Reel[
     });
 
   const saveV = (id: string, p: VideoPatch) => {
-    const { first, views, ...rest } = p;
-    run(() => patchV({ id, ...rest, ...(views !== undefined && { views: views ?? undefined }), ...(first && { order: -1e9 }) }), () => editVideo(id, p));
+    const { first, views, back, ...rest } = p;
+    run(() => patchV({ id, ...rest, ...(views !== undefined && { views: views ?? undefined }), ...(first && { order: -1e9 }), ...(back !== undefined && { back: back === "first" ? -1e9 : back ? 1e9 : null }) }), () => editVideo(id, p));
   };
 
   const name = (slug: string) => brands.find((b) => b.slug === slug)?.ar ?? slug;
@@ -110,13 +112,15 @@ export default function Library({ reels, photos, brands, local }: { reels: Reel[
 }
 
 /** All the videos, the ones shown in this place first; a tap puts one in or takes it out */
-function Picker({ place, label, vids, brands, name, saveV }: { place: "hero" | HomeTab; label: string; vids: Reel[]; brands: B[]; name: (slug: string) => string; saveV: (id: string, p: VideoPatch) => void }) {
-  const [only, setOnly] = useState("");
-  const on = (r: Reel) => (place === "hero" ? r.hero : r.home.includes(place));
-  const flip = (r: Reel) => saveV(r.id, place === "hero" ? { hero: !r.hero } : { home: on(r) ? r.home.filter((x) => x !== place) : [...r.home, place] });
+function Picker({ place, label, vids, brands, name, saveV }: { place: Place; label: string; vids: Reel[]; brands: B[]; name: (slug: string) => string; saveV: (id: string, p: VideoPatch) => void }) {
+  // the backgrounds are one brand at a time
+  const some = brands.filter((b) => (place !== "back" || b.road) && vids.some((r) => r.brand === b.slug));
+  const [only, setOnly] = useState(place === "back" ? (some[0]?.slug ?? "") : "");
+  const on = (r: Reel) => (place === "hero" ? r.hero : place === "back" ? r.back != null : r.home.includes(place));
+  const flip = (r: Reel) => saveV(r.id, place === "hero" ? { hero: !r.hero } : place === "back" ? { back: !on(r) } : { home: on(r) ? r.home.filter((x) => x !== place) : [...r.home, place] });
   const list = vids.filter((r) => !only || r.brand === only);
   const views = (a: Reel, b: Reel) => (b.views ?? 0) - (a.views ?? 0);
-  const chosen = list.filter(on).sort((a, b) => (place === "hero" ? 0 : a.order - b.order) || views(a, b));
+  const chosen = list.filter(on).sort((a, b) => (place === "hero" ? 0 : place === "back" ? a.back! - b.back! : a.order - b.order) || views(a, b));
   const rest = list.filter((r) => !on(r)).sort(views);
   const tile = (r: Reel) => (
     <li key={r.id} data-on={on(r) ? "" : undefined}>
@@ -127,7 +131,13 @@ function Picker({ place, label, vids, brands, name, saveV }: { place: "hero" | H
         <b>{r.title}</b>
         <small>{name(r.brand)}{r.views ? `، ${arCount(r.views)}` : ""}</small>
       </button>
-      {place !== "hero" && on(r) && <button type="button" className={s.quiet} onClick={() => saveV(r.id, { first: true })}>خليه الأول</button>}
+      {place === "back" && on(r) && (
+        <label className={s.from}>
+          من الثانية
+          <input key={r.backFrom ?? 0} type="number" inputMode="numeric" min={0} max={Math.floor(r.dur ?? 600)} defaultValue={r.backFrom ?? 0} onBlur={(e) => +e.target.value !== (r.backFrom ?? 0) && saveV(r.id, { backFrom: Math.max(0, Math.floor(+e.target.value || 0)) })} />
+        </label>
+      )}
+      {place !== "hero" && on(r) && <button type="button" className={s.quiet} onClick={() => saveV(r.id, place === "back" ? { back: "first" } : { first: true })}>خليه الأول</button>}
     </li>
   );
   return (
@@ -135,12 +145,13 @@ function Picker({ place, label, vids, brands, name, saveV }: { place: "hero" | H
       <label className={`${s.pick} ${s.only}`}>
         فيديوهات مين؟
         <select value={only} onChange={(e) => setOnly(e.target.value)}>
-          <option value="">كل المطاعم</option>
-          {brands.filter((b) => vids.some((r) => r.brand === b.slug)).map((b) => (
+          {place !== "back" && <option value="">كل المطاعم</option>}
+          {some.map((b) => (
             <option key={b.slug} value={b.slug}>{b.ar}</option>
           ))}
         </select>
       </label>
+      {place === "back" && <p className={s.hint}>أول ٤ فيديوهات بيتحركوا ورا البراند على الكمبيوتر، والأول بس على الموبايل. من كل فيديو بيتعرض ٤ ثواني، فاكتب الثانية اللي الأكل باين فيها.</p>}
       <section>
         <h2>ظاهر في {label} <small>{ar(chosen.length)}</small></h2>
         {chosen.length ? <ul className={s.tiles}>{chosen.map(tile)}</ul> : <p className={s.hint}>لسه مفيش حاجة. دوس على فيديو من تحت.</p>}

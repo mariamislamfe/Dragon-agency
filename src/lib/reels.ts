@@ -39,6 +39,9 @@ export type Reel = {
   /** Its place among the best and among the most-watched, once someone arranged that row */
   pageOrder?: number | null;
   topOrder?: number | null;
+  /** Behind the brand's road on the home page: its place there, and the second its food starts at */
+  back?: number | null;
+  backFrom?: number;
 };
 
 export type Photo = {
@@ -67,3 +70,5 @@ export const forPage = (reels: Reel[], brand: string, row: Row) => {
 
 export const forTab = (reels: Reel[], tab: HomeTab) =>
   reels.filter((r) => r.home.includes(tab)).sort(tab === "offers" ? (a, b) => a.order - b.order || (b.comments ?? 0) - (a.comments ?? 0) : byRank);
+
+export const forBack = (reels: Reel[], brand: string) => reels.filter((r) => r.brand === brand && r.back != null).sort((a, b) => a.back! - b.back!);

@@ -66,3 +66,11 @@ export function Eye({ className }: P) {
     </svg>
   );
 }
+
+export function Share({ className }: P) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M13 4.5 21.5 12 13 19.5V15c-5 0-8.3 1.6-10.5 5C3.2 14 6.5 9.7 13 9V4.5Z" />
+    </svg>
+  );
+}

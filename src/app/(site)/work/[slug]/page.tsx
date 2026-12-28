@@ -72,7 +72,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
               <h3 className={`wrap ${s.rowTitle}`}>الأعلى مشاهدة</h3>
               <div className={`wrap ${rs.row}`}>
                 {top.map((r, k) => (
-                  <ReelCard key={r.id} r={r} brand={b.ar} logo={b.logo} auto={best.length === 0 && k === 0} />
+                  <ReelCard key={r.id} r={r} brand={b.ar} logo={b.logo} auto={best.length === 0 && k === 0} under="none" />
                 ))}
               </div>
             </>

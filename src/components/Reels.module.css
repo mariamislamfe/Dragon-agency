@@ -109,11 +109,13 @@
   flex-direction: column;
   pointer-events: none;
 }
-.views { font-family: var(--f-display); font-weight: 800; font-size: clamp(22px, 1.9vw, 32px); white-space: nowrap; line-height: 1.2; color: #fff; }
-.viewsLabel { font-size: 13px; color: rgb(255 255 255 / 0.8); }
-.counts { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 10px; color: rgb(255 255 255 / 0.8); font-size: 13px; }
-.counts b { color: #fff; font-weight: 700; }
-.counts .hot b { color: #ff6b6b; }
+.views { margin: 0; font-size: 14px; color: rgb(255 255 255 / 0.85); line-height: 1.5; }
+.views b { display: block; font-family: var(--f-display); font-weight: 800; font-size: clamp(26px, 2.1vw, 34px); white-space: nowrap; line-height: 1.25; color: #fff; }
+.counts { list-style: none; margin: 10px 0 0; padding: 10px 0 0; border-top: 1px solid rgb(255 255 255 / 0.2); display: flex; justify-content: space-between; gap: 6px; color: #fff; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.counts:empty { display: none; }
+.counts li { display: flex; align-items: center; gap: 4px; }
+.counts svg { width: 14px; height: 14px; flex: none; opacity: 0.8; }
+.counts .hot { color: #ff6b6b; }
 
 /* What this one video did */
 .badge {

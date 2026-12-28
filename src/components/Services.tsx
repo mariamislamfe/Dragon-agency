@@ -24,7 +24,7 @@ const services: Service[] = [
     title: "تصوير الريلز",
     text: "من الكاستينج للتصوير للمونتاج. فيديو يوقّف الصباع وهو بيسكرول.",
     quote: { t: "Every reel we create is designed to grab attention", en: true },
-    proof: { n: arCount(2_500_000), label: "مشاهدة لفيديو واحد", who: "تومة، فبراير ٢٠٢٥" },
+    proof: { n: arCount(3_500_000), label: "مشاهدة لفيديو واحد", who: "تومة، يوليو ٢٠٢٤" },
   },
   {
     title: "العروض والمواسم",

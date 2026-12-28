@@ -20,22 +20,15 @@ export function year(ym: string): number {
   return Number(ym.slice(0, 4));
 }
 
-/**
- * 160961 → "١٦١ ألف", 1400000 → "مليون و٤٠٠ ألف", 54 → "٥٤".
- * Words instead of a decimal point: in Kufi "١٫٤" reads like "١٠٤".
- */
+/** 160961 → "١٦١ ألف", 1400000 → "١٫٤ مليون", 54 → "٥٤". */
 export function arCount(n: number): string {
   if (n >= 1_000_000) {
-    const m = Math.floor(n / 1_000_000);
-    const k = Math.round((n % 1_000_000) / 100_000) * 100;
-    const head = m === 1 ? "مليون" : m === 2 ? "٢ مليون" : `${ar(m)} مليون`;
-    return k ? `${head} و${ar(k)} ألف` : head;
+    const m = Math.round(n / 100_000) / 10;
+    return m === 1 ? "مليون" : `${ar(m).replace(".", "٫")} مليون`;
   }
   if (n >= 1000) return `${ar(Math.round(n / 1000))} ألف`;
   return ar(n);
 }
 
-/** Exact under 100K ("١٬٥٣٤"), words above: likes and comments shouldn't round. */
-export function arNum(n: number): string {
-  return n < 100_000 ? new Intl.NumberFormat("ar-EG").format(n) : arCount(n);
-}
+/** For a tight row of counts: "٩٦ ألف", "١٫٩ ألف", "٧١٧" */
+export const arShort = (n: number) => (n >= 1000 && n < 10_000 ? `${ar(Math.round(n / 100) / 10).replace(".", "٫")} ألف` : arCount(n));

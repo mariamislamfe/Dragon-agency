@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import BrandRoad, { type RoadBrand } from "./BrandRoad";
 import { reach } from "./CaseSpread";
-import { forPage, type Reel } from "@/lib/reels";
+import { forBack, forPage, type Reel } from "@/lib/reels";
 import { getContent } from "@/lib/content";
 import { brands, featured, hasPage, type Brand } from "@/lib/brands";
 import { ar, arCount, arMonth, year } from "@/lib/ar";
@@ -25,8 +25,9 @@ function toRoad(b: Brand, reels: Reel[]): RoadBrand {
   const rs = b.reelStats;
   const r = reach(b);
   const now = b.journey?.now.value ?? "";
-  // Behind the road: the first videos of its own page
-  const page = [...new Set([...forPage(reels, b.slug, "best"), ...forPage(reels, b.slug, "top")])];
+  // Behind the road: the ones picked in the dashboard, else the first of its page
+  const picked = forBack(reels, b.slug);
+  const back = (picked.length ? picked : forPage(reels, b.slug, "best")).slice(0, 4);
   // What happened on the way, from their public pages; nothing the end of the
   // road already says
   const stops: { n: string; label: string }[] = [];
@@ -56,8 +57,7 @@ function toRoad(b: Brand, reels: Reel[]): RoadBrand {
     now: b.journey?.now.value,
     stops: stops.slice(0, 3),
     hi,
-    clip: page[0] && { src: page[0].src, poster: page[0].poster },
-    frames: page.slice(1, 4).map((r) => r.poster),
+    clips: back.map((x) => ({ src: x.src, from: x.backFrom ?? 0 })),
   };
 }
 

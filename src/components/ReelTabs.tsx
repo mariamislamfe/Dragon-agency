@@ -7,7 +7,7 @@ import type { HomeTab, Reel } from "@/lib/reels";
 import s from "./Reels.module.css";
 
 const allTabs = [
-  { key: "top", label: "الأعلى مشاهدة", note: "أعلى فيديو عند كل براند." },
+  { key: "top", label: "الأعلى مشاهدة", note: "أكتر الفيديوهات اللي الناس شافتها." },
   { key: "offers", label: "عروض جابت كومنتات", note: "«كومنت ونبعتلك التفاصيل»، والناس كومنتت بالآلاف." },
   { key: "openings", label: "افتتاحات", note: "فروع جديدة، من التشويقة ليوم الافتتاح." },
 ] as const;
@@ -22,7 +22,7 @@ export default function ReelTabs({ lists }: { lists: Record<HomeTab, Reel[]> }) 
 
   const card = (r: Reel) => {
     const b = getBrand(r.brand);
-    return <ReelCard key={r.id} r={r} brand={b?.ar ?? r.brand} logo={b?.logo} auto={t.key === "top"} />;
+    return <ReelCard key={r.id} r={r} brand={b?.ar ?? r.brand} logo={b?.logo} auto={t.key === "top"} under={t.key === "top" ? "brand" : "all"} />;
   };
 
   // RTL: the row starts on the right, "next" scrolls left

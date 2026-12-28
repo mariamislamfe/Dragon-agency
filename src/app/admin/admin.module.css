@@ -88,6 +88,8 @@
 .tile[aria-pressed="true"] i { background: var(--red); }
 .tile b, .tile small { display: block; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
 .tile small { color: var(--mute); }
+.from { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 13px; color: var(--mute); }
+.from input { width: 60px; min-height: 44px; padding: 0 8px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: #fff; font: inherit; font-size: 16px; text-align: center; }
 .tiles .quiet { padding: 4px 6px; font-size: 13px; }
 .moves { display: grid; grid-template-columns: 44px 1fr 44px; gap: 4px; margin-top: auto; }
 .moves button { min-height: 44px; padding: 0 4px; border: 0; border-radius: 10px; background: var(--bg-3); color: #fff; font: inherit; font-size: 13px; cursor: pointer; }
