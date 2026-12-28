@@ -10,9 +10,9 @@ import s from "./AdCrowd.module.css";
 
 /** What the support brings, in the order the crowd shows it */
 const STEPS = [
-  { title: "ناس من حواليك", text: "إعلانك بيظهر للي ساكن وماشي قريب من فروعك." },
-  { title: "مهتمين بأكلك فعلًا", text: "مش أي حد. اللي بيدوّر على اللي بتقدّمه." },
-  { title: "وبيكلّموك بنفسهم", text: "يسألوا عن المنيو والفرع والتوصيل." },
+  { title: "ناس قريبة منك", text: "إعلانك يوصل لكل اللي حوالين فروعك." },
+  { title: "ومهتمة بأكلك", text: "نختار جمهورك على ذوق مطعمك." },
+  { title: "وتبدأ الكلام معاك", text: "عن المنيو، وأقرب فرع، والتوصيل." },
 ];
 
 const POP = 280; // ms for one person to change
@@ -173,7 +173,8 @@ export default function AdCrowd({ children }: { children: ReactNode }) {
       raf = 0;
       const way = el.offsetHeight - innerHeight;
       // no room to scroll through (reduced motion, very short screens): show it full
-      const still = way < 100;
+      const pin = el.firstElementChild;
+      const still = way < 100 || (!!pin && getComputedStyle(pin).position === "static");
       const p = still ? 1 : clamp(-el.getBoundingClientRect().top / (way * 0.88));
       if (p !== crowd.current.p) move(p, still);
       setStep(Math.min(2, Math.floor(p * 3)));

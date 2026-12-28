@@ -17,14 +17,14 @@ export default function Ads() {
       <div className="wrap">
         <AdCrowd>
           <h2 id="ads-title" className={s.title}>
-            الإعلانات الممولة. <span>مش بس رسايل، دي ناس مهتمة فعلًا ومن حواليك.</span>
+            الإعلانات الممولة. <span>أكتر من رسايل. ناس قريبة منك ومهتمة بأكلك.</span>
           </h2>
         </AdCrowd>
 
         <div className={s.proof}>
           <div className={s.words}>
-            <h3>والدليل من مدير الإعلانات نفسه.</h3>
-            <p>تكلفة الرسالة الواحدة في إعلانات عملناها.</p>
+            <h3>إعلانات عملناها، ونتايجها قدامك.</h3>
+            <p>كل صورة فيها تكلفة الرسالة الواحدة.</p>
           </div>
           <div className={s.deck}>
             <PriceDeck items={[...messageCosts].reverse().map((c) => ({ src: `/ads/${Math.round(c * 100)}.webp`, price: pounds(c) }))} />

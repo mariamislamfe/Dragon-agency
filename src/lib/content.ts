@@ -41,7 +41,7 @@ export async function readContent(): Promise<Content> {
   };
 }
 
-const cached = unstable_cache(readContent, ["content-v1", process.env.VERCEL_DEPLOYMENT_ID ?? "local"], { tags: [TAG], revalidate: 3600 });
+const cached = unstable_cache(readContent, ["content-v1", process.env.VERCEL_DEPLOYMENT_ID ?? "local"], { tags: [TAG], revalidate: 86400 });
 
 /** For the public pages: kept until the dashboard changes something. */
 export const getContent = cache(async (): Promise<Content> => {
