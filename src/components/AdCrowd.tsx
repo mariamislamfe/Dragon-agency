@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { messagesFor } from "@/lib/ads";
 import { whatsappLink } from "@/lib/site";
 import { WhatsApp } from "./Icons";
@@ -9,13 +9,10 @@ import TrackedLink from "./TrackedLink";
 import s from "./AdCrowd.module.css";
 
 const MIN = 100;
-const MAX = 5000;
-const START = 1000;
-const QUICK = [500, 1000, 3000, 5000];
+const MAX = 2000;
 const num = (n: number) => new Intl.NumberFormat("ar-EG").format(n);
 
-/** How many bubbles each step of the crowd has room for; past it they get smaller */
-const TIERS = [60, 160, 420, 1100, messagesFor(MAX)];
+const ROOM = messagesFor(MAX);
 const POP = 260; // ms for one bubble to appear
 // a speech bubble in a 20x20 box
 const BUBBLE = "M4 1.5h12a3 3 0 0 1 3 3v7.5a3 3 0 0 1-3 3h-6.5l-4.5 4v-4H4a3 3 0 0 1-3-3V4.5a3 3 0 0 1 3-3Z";
@@ -38,7 +35,7 @@ function stamps(px: number) {
 
 type Spot = { x: number; y: number; tone: number };
 
-/** Places for one step, nearest the phone first, none under it */
+/** Places for the whole crowd, nearest the phone first, none under it */
 function spots(w: number, h: number, hole: { x: number; y: number; w: number; h: number }, room: number) {
   let c = Math.sqrt((w * h - hole.w * hole.h) / room);
   for (;;) {
@@ -64,17 +61,16 @@ function spots(w: number, h: number, hole: { x: number; y: number; w: number; h:
 }
 
 /**
- * Drag the budget and the customers it buys crowd around the ad: every bubble
- * is one message. Drawn only while something is changing.
+ * Scrolling puts support behind the ad, and the messages it buys crowd around
+ * it: every bubble is one message. Drawn only while something is changing.
  */
-export default function AdCrowd() {
+export default function AdCrowd({ children }: { children: ReactNode }) {
   const [budget, setBudget] = useState(MIN);
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const phone = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const mine = useRef(false); // the visitor took over
-  const crowd = useRef({ n: 0, tier: -1, c: 0, list: [] as Spot[], born: [] as number[], art: [] as HTMLCanvasElement[], known: new Map<number, { c: number; list: Spot[] }>(), raf: 0, w: 0, h: 0 });
+  const crowd = useRef({ n: 0, want: 0, c: 0, list: [] as Spot[], born: [] as number[], art: [] as HTMLCanvasElement[], raf: 0, w: 0, h: 0 });
   const count = messagesFor(budget);
 
   const draw = useCallback(() => {
@@ -105,20 +101,15 @@ export default function AdCrowd() {
       const el = canvas.current;
       const ph = phone.current;
       const q = crowd.current;
+      q.want = n; // asked for before the box has a size: drawn once it has one
       if (!el || !ph || !q.w) return;
-      const tier = TIERS.findIndex((t) => n <= t);
       const now = performance.now();
-      let from = q.n;
-      if (tier !== q.tier) {
-        let set = q.known.get(tier);
-        if (!set) {
-          const a = el.getBoundingClientRect();
-          const b = ph.getBoundingClientRect();
-          set = spots(q.w, q.h, { x: b.left - a.left - 6, y: b.top - a.top - 6, w: b.width + 12, h: b.height + 12 }, TIERS[tier]);
-          q.known.set(tier, set);
-        }
-        Object.assign(q, set, { tier, art: stamps((set.c * 0.8 * el.width) / q.w) });
-        from = 0;
+      const from = q.n;
+      if (!q.list.length) {
+        const a = el.getBoundingClientRect();
+        const b = ph.getBoundingClientRect();
+        Object.assign(q, spots(q.w, q.h, { x: b.left - a.left - 6, y: b.top - a.top - 6, w: b.width + 12, h: b.height + 12 }, ROOM));
+        q.art = stamps((q.c * 0.8 * el.width) / q.w);
       }
       // new ones arrive from the phone outwards
       const wave = Math.min(420, (n - from) * 6);
@@ -141,9 +132,8 @@ export default function AdCrowd() {
       q.h = el.clientHeight;
       el.width = q.w * dpr;
       el.height = q.h * dpr;
-      q.tier = -1;
-      q.known.clear();
-      if (q.n) fill(q.n, true);
+      q.list = [];
+      fill(q.want, true);
     });
     ro.observe(el);
     return () => {
@@ -153,112 +143,98 @@ export default function AdCrowd() {
     };
   }, [fill]);
 
-  // the first time it is seen, the budget climbs by itself to show how it works
+  // the video plays only while it is on screen
+  useEffect(() => {
+    const el = phone.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) video.current?.play().catch(() => {});
+      else video.current?.pause();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // how far the section has been scrolled is how much support the ad gets
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
-    let shown = false;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        const v = video.current;
-        if (v && !still) {
-          if (e.isIntersecting) v.play().catch(() => {});
-          else v.pause();
-        }
-        if (!e.isIntersecting || shown) return;
-        shown = true;
-        if (still) return setBudget(START);
-        const t0 = performance.now();
-        const step = (t: number) => {
-          if (mine.current) return;
-          const k = Math.max(0, Math.min(1, (t - t0) / 1800));
-          setBudget(Math.round((MIN + (START - MIN) * (1 - (1 - k) ** 2)) / 100) * 100);
-          if (k < 1) raf = requestAnimationFrame(step);
-        };
-        raf = requestAnimationFrame(step);
-      },
-      { threshold: 0.35 },
-    );
-    io.observe(el);
+    const read = () => {
+      raf = 0;
+      const way = el.offsetHeight - innerHeight;
+      // no room to scroll through (reduced motion, very short screens): show it full
+      const p = way < 100 ? 1 : Math.max(0, Math.min(1, -el.getBoundingClientRect().top / (way * 0.85)));
+      setBudget(Math.round((MIN + (MAX - MIN) * p) / 50) * 50);
+    };
+    const ask = () => {
+      if (!raf) raf = requestAnimationFrame(read);
+    };
+    ask();
+    addEventListener("scroll", ask, { passive: true });
+    addEventListener("resize", ask);
     return () => {
-      io.disconnect();
+      removeEventListener("scroll", ask);
+      removeEventListener("resize", ask);
       cancelAnimationFrame(raf);
     };
   }, []);
 
   useEffect(() => fill(count, matchMedia("(prefers-reduced-motion: reduce)").matches), [count, fill]);
 
-  const pick = (n: number) => {
-    mine.current = true;
-    setBudget(n);
-  };
-  const wa = whatsappLink(`عايز أعرف أكتر عن الإعلانات الممولة. ميزانية الإعلان: ${budget} جنيه.`);
+  const wa = whatsappLink("عايز خدمة الإعلانات الممولة.");
 
   return (
-    <div className={s.root} ref={root}>
-      <div className={s.side}>
-        <label htmlFor="ad-budget" className={s.ask}>
-          هتحط كام في الإعلان؟
-        </label>
-        <p className={s.budget}>
-          {num(budget)} <small>جنيه</small>
-        </p>
-        <input
-          id="ad-budget"
-          type="range"
-          dir="rtl"
-          min={MIN}
-          max={MAX}
-          step={100}
-          value={budget}
-          aria-valuetext={`${num(budget)} جنيه، أكتر من ${num(count)} رسالة`}
-          onChange={(e) => pick(+e.target.value)}
-          className={s.slider}
-          style={{ "--p": `${((budget - MIN) / (MAX - MIN)) * 100}%` } as CSSProperties}
-        />
-        <div className={s.quick} role="group" aria-label="ميزانيات جاهزة">
-          {QUICK.map((n) => (
-            <button key={n} type="button" aria-pressed={budget === n} onClick={() => pick(n)}>
-              {num(n)}
-            </button>
-          ))}
-        </div>
-
-        <p className={s.result}>
-          <span>بأسعارنا، أكتر من</span>
-          <b>{num(count)}</b>
-          <span>رسالة</span>
-        </p>
-        {wa && (
-          <TrackedLink href={wa} event="whatsapp" className="btn btn-red" external>
-            <WhatsApp />
-            عايز الزحمة دي
-          </TrackedLink>
-        )}
-      </div>
-
-      <div className={s.stage}>
-        <canvas ref={canvas} className={s.crowd} aria-hidden="true" />
-        <figure ref={phone} className={s.phone} aria-label="شكل الإعلان على الموبايل">
-          <div className={s.bar}>
-            <span className={s.avatar} aria-hidden="true" />
-            <span>
-              <b>مطعمك</b>
-              <small>ممول</small>
+    <div className={s.track} ref={root}>
+      <div className={s.pin}>
+        {children}
+        <div className={s.root}>
+          <div className={s.side}>
+            <p className={s.budget}>
+              <span>دعم الإعلان</span>
+              <b>
+                {num(budget)} <small>جنيه</small>
+              </b>
+            </p>
+            <span className={s.meter} aria-hidden="true">
+              <span style={{ transform: `scaleX(${budget / MAX})` }} />
             </span>
+            <p className={s.result}>
+              <span>بأسعارنا، أكتر من</span>
+              <b>
+                {num(count)} <small>رسالة</small>
+              </b>
+            </p>
+            {wa && (
+              <TrackedLink href={wa} event="whatsapp" className="btn btn-red" external>
+                <WhatsApp />
+                عايز الخدمة دي
+              </TrackedLink>
+            )}
           </div>
-          <div className={s.shot}>
-            <Image src="/reels/1658059045380111.webp" alt="" fill sizes="220px" />
-            <video ref={video} src="/reels/1658059045380111.mp4#t=6" muted loop playsInline preload="none" aria-hidden="true" />
-            <span className={s.tag}>فيديو متصور عشانك</span>
+
+          <div className={s.stage}>
+            <canvas ref={canvas} className={s.crowd} aria-hidden="true" />
+            <figure ref={phone} className={s.phone} aria-label="شكل الإعلان على الموبايل">
+              <div className={s.bar}>
+                <span className={s.avatar} aria-hidden="true" />
+                <span>
+                  <b>مطعمك</b>
+                  <small>ممول</small>
+                </span>
+              </div>
+              <div className={s.shot}>
+                <Image src="/reels/1658059045380111.webp" alt="" fill sizes="220px" />
+                <video ref={video} src="/reels/1658059045380111.mp4#t=6" muted loop playsInline preload="none" aria-hidden="true" />
+                <span className={s.tag}>فيديو متصور عشانك</span>
+              </div>
+              <div className={s.cta}>
+                <span>كابشن يشد زبونك</span>
+                <span className={s.send}>ابعت رسالة</span>
+              </div>
+            </figure>
           </div>
-          <div className={s.cta}>
-            <span>كابشن يشد زبونك</span>
-            <span className={s.send}>ابعت رسالة</span>
-          </div>
-        </figure>
+        </div>
       </div>
     </div>
   );

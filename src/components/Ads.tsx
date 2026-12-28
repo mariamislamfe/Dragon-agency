@@ -8,19 +8,18 @@ const pounds = (n: number) =>
   new Intl.NumberFormat("ar-EG", { maximumFractionDigits: 2, minimumFractionDigits: 2 }).format(n);
 
 /**
- * Media buying. The visitor sets a budget and watches the customers it brings
- * crowd around their ad, one bubble a message, at the prices Dragon really
- * paid; under it, the Ads Manager screenshots those prices come from.
+ * Media buying. Scrolling adds support to the ad and the customers it brings
+ * crowd around it, one bubble a message, at the prices Dragon really paid; under it, the Ads Manager screenshots those prices come from.
  */
 export default function Ads() {
   return (
     <section id="ads" className={s.ads} aria-labelledby="ads-title">
       <div className="wrap">
-        <h2 id="ads-title" className={s.title}>
-          الإعلانات الممولة. <span>زبون يكلّمك بأقل من {ar(under)} جنيه.</span>
-        </h2>
-
-        <AdCrowd />
+        <AdCrowd>
+          <h2 id="ads-title" className={s.title}>
+            الإعلانات الممولة. <span>زبون يكلّمك بأقل من {ar(under)} جنيه.</span>
+          </h2>
+        </AdCrowd>
 
         <div className={s.proof}>
           <dl className={s.range}>

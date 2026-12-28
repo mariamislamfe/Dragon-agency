@@ -1,5 +1,5 @@
 /* Media buying: the crowd (AdCrowd), then the screenshots it is counted from */
-.ads { position: relative; overflow: hidden; padding-block: clamp(56px, 8svh, 104px); background: var(--bg); }
+.ads { position: relative; padding-block: 0 clamp(56px, 8svh, 104px); background: var(--bg); }
 .title { font-size: clamp(32px, min(4.2vw, 8svh), 68px); line-height: 1.3; }
 .title span { font-weight: 300; }
 
@@ -8,7 +8,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
   gap: clamp(28px, 5vw, 80px);
   align-items: center;
-  margin-top: clamp(40px, 8svh, 80px);
+  margin-top: clamp(24px, 4svh, 40px);
   padding-top: clamp(28px, 5svh, 48px);
   border-top: 1px solid var(--line);
 }
@@ -19,6 +19,7 @@
 .range small { font-size: 0.34em; font-weight: 700; color: var(--mute); }
 
 @media (max-width: 860px) {
+  .title { font-size: 27px; }
   .proof { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .range { justify-content: space-between; gap: 12px; }
   .range dt { font-size: 14px; }
