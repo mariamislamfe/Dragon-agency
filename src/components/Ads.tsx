@@ -1,5 +1,5 @@
 import { messageCosts } from "@/lib/ads";
-import AdCrowd from "./AdCrowd";
+import AdDuel from "./AdDuel";
 import PriceDeck from "./PriceDeck";
 import s from "./Ads.module.css";
 
@@ -7,19 +7,18 @@ const pounds = (n: number) =>
   new Intl.NumberFormat("ar-EG", { maximumFractionDigits: 2, minimumFractionDigits: 2 }).format(n);
 
 /**
- * Media buying. Scrolling adds support to the ad: people nearby see it, the
- * interested ones light up and start talking (AdCrowd). No amounts and no
- * promised counts there; the real prices are in the screenshots under it.
+ * Media buying: the same video with and without a promoted ad (AdDuel), then
+ * the real prices in the screenshots under it.
  */
 export default function Ads() {
   return (
     <section id="ads" className={s.ads} aria-labelledby="ads-title">
       <div className="wrap">
-        <AdCrowd>
+        <AdDuel>
           <h2 id="ads-title" className={s.title}>
-            الإعلانات الممولة. <span>أكتر من رسايل. ناس قريبة منك ومهتمة بأكلك.</span>
+            الإعلانات الممولة. <span>نفس الفيديو، بس وصل للناس الصح.</span>
           </h2>
-        </AdCrowd>
+        </AdDuel>
 
         <div className={s.proof}>
           <div className={s.words}>

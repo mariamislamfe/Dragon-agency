@@ -1,7 +1,7 @@
-/* Media buying: the crowd (AdCrowd), then the screenshots it is counted from */
+/* Media buying: the two phones (AdDuel), then the screenshots */
 .ads { position: relative; padding-block: 0 clamp(56px, 8svh, 104px); background: var(--bg); }
 .title { font-size: clamp(30px, min(3.1vw, 6.4svh), 54px); line-height: 1.35; }
-.title span { font-weight: 300; }
+.title span { display: block; font-weight: 300; }
 
 .proof {
   display: grid;
