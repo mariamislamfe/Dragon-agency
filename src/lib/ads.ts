@@ -8,7 +8,7 @@ export const messageCosts = [1.4, 1.41, 1.48, 1.61, 1.75, 1.8, 1.87, 1.93];
 
 export const lowest = Math.min(...messageCosts);
 export const highest = Math.max(...messageCosts);
-/** Messages 100 pounds bought, even at the dearest result (floored to the ten) */
-export const per100 = Math.floor(100 / highest / 10) * 10;
 /** The round figure every one of them stays under */
 export const under = Math.ceil(highest);
+/** Messages a budget buys at the dearest of them, floored to the ten */
+export const messagesFor = (pounds: number) => Math.floor(pounds / highest / 10) * 10;

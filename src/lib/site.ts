@@ -31,10 +31,10 @@ export const nav = [
   { href: "/#contact", label: "كلّمنا" },
 ];
 
-export function whatsappLink(): string | null {
+export function whatsappLink(message: string = site.whatsappMessage): string | null {
   const n = site.contact.whatsapp.replace(/\D/g, "");
   if (!n) return null;
-  return `https://wa.me/${n}?text=${encodeURIComponent(site.whatsappMessage)}`;
+  return `https://wa.me/${n}?text=${encodeURIComponent(message)}`;
 }
 
 export function hasAnyContact(): boolean {
