@@ -1,5 +1,5 @@
 /* The section holds still while the scroll puts support behind the ad */
-.track { height: 260svh; }
+.track { height: 300svh; }
 .pin { position: sticky; top: 0; display: flex; flex-direction: column; height: 100svh; padding-block: calc(var(--header) + clamp(16px, 4svh, 40px)) clamp(16px, 4svh, 40px); }
 .root {
   flex: 1;
@@ -11,17 +11,17 @@
   margin-top: clamp(16px, 3svh, 32px);
 }
 
-.budget, .result { display: flex; flex-direction: column; font-size: 18px; font-weight: 600; }
-.budget b, .result b { font-family: var(--f-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.budget b { font-weight: 800; font-size: clamp(34px, 3.2vw, 48px); line-height: 1.3; }
-.budget small { font-size: 0.5em; font-weight: 700; color: var(--mute); }
-.result { margin-block: clamp(16px, 3.4svh, 32px) clamp(14px, 2.6svh, 24px); }
-.result b { font-weight: 900; font-size: clamp(76px, min(8vw, 17svh), 128px); line-height: 1.15; color: var(--red); }
-.result small { font-size: 18px; font-weight: 600; color: var(--ink); }
+.support { display: flex; align-items: center; gap: 18px; font-size: 18px; font-weight: 600; }
+.support b { font-family: var(--f-display); font-weight: 900; font-size: clamp(72px, min(7.6vw, 15svh), 120px); line-height: 1.1; color: var(--red); animation: up 0.45s var(--ease); }
+@keyframes up { from { transform: scale(0.6); } }
 
-/* the support filling up */
-.meter { display: block; height: 8px; margin-top: 10px; border-radius: 4px; background: rgb(255 255 255 / 0.18); overflow: hidden; }
-.meter span { display: block; height: 100%; background: var(--red); transform-origin: right; }
+/* what that support brings: the line being shown is lit, the ones before stay readable */
+.steps { list-style: none; margin: clamp(12px, 2.6svh, 24px) 0 clamp(18px, 3.4svh, 32px); padding: 0; display: grid; gap: clamp(10px, 2svh, 18px); }
+.steps li { display: flex; flex-direction: column; color: rgb(255 255 255 / 0.5); transition: color 0.35s; }
+.steps b { font-size: clamp(22px, 2vw, 30px); font-weight: 800; line-height: 1.4; }
+.steps span { font-size: 16px; line-height: 1.6; }
+.steps .done { color: rgb(255 255 255 / 0.75); }
+.steps .now { color: #fff; }
 
 /* The crowd, and the ad in the middle of it */
 .stage { position: relative; display: grid; place-items: center; height: 100%; min-height: 0; }
@@ -39,16 +39,18 @@
 .send { padding: 8px 10px; border-radius: 8px; background: #fff; color: #070707; font-weight: 700; white-space: nowrap; }
 
 @media (max-width: 860px) {
-  .root { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 0 12px; }
+  .root { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 0 24px; }
   .side { display: contents; }
-  /* the support and what it brings side by side, the crowd under them */
-  .budget { grid-area: 1 / 1; font-size: 14px; }
-  .result { grid-area: 1 / 2; margin: 0; font-size: 14px; }
-  .budget b, .result b { font-size: 34px; line-height: 1.3; }
-  .result small { font-size: 14px; color: var(--mute); }
-  .meter { grid-area: 2 / 1 / 3 / 3; margin-top: 6px; }
-  .stage { grid-area: 3 / 1 / 4 / 3; align-self: stretch; height: auto; margin: 16px calc(var(--gutter) * -0.6); }
-  .side > a { grid-area: 4 / 1 / 5 / 3; justify-self: start; }
+  /* the support beside the line it brings, the crowd under them */
+  .support { grid-area: 1 / 1; flex-direction: column; align-items: flex-start; gap: 0; font-size: 14px; white-space: nowrap; }
+  .support b { font-size: 60px; line-height: 1.15; }
+  .steps { grid-area: 1 / 2; margin: 0; height: 104px; display: block; }
+  .steps li { display: none; }
+  .steps .now { display: flex; }
+  .steps b { font-size: 20px; }
+  .steps span { font-size: 14px; }
+  .stage { grid-area: 2 / 1 / 3 / 3; align-self: stretch; height: auto; margin: 16px calc(var(--gutter) * -0.6); }
+  .side > a { grid-area: 3 / 1 / 4 / 3; justify-self: start; }
   .phone { width: 146px; border-radius: 22px; padding: 6px; }
   .bar { padding: 4px 4px 6px; }
   .avatar { width: 24px; height: 24px; }
@@ -58,8 +60,17 @@
   .tag { font-size: 11px; padding: 3px 7px; }
 }
 
+/* shorter phones: a smaller ad, so it never reaches the button */
+@media (max-width: 860px) and (max-height: 720px) {
+  .steps { height: 88px; }
+  .shot { aspect-ratio: 4 / 3; }
+  .cta > span:first-child { display: none; }
+  .stage { margin-block: 8px 12px; }
+}
+
 /* nothing to scroll through: it is shown full, at its own height */
-@media (prefers-reduced-motion: reduce), (max-height: 540px) {
+@media (prefers-reduced-motion: reduce), (max-height: 540px), (max-width: 860px) and (max-height: 620px) {
+  .support b { animation: none; }
   .track { height: auto; }
   .pin { position: static; height: auto; padding-top: clamp(56px, 8svh, 104px); }
   .stage { min-height: 440px; }
