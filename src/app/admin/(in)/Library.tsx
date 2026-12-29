@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useOptimistic, useRef, useState, useTransition } from "react";
 import { ar, arCount } from "@/lib/ar";
-import { forPage, inRow, rowOrder, type HomeTab, type Photo, type Reel, type Row } from "@/lib/reels";
+import { forPage, inRow, mostWatched, rowOrder, type HomeTab, type Photo, type Reel, type Row } from "@/lib/reels";
 import { addLink, addUploaded, arrange, deletePhoto, deleteVideo, editPhoto, editVideo, type VideoPatch } from "../actions";
 import s from "../admin.module.css";
 
@@ -120,7 +120,7 @@ function Picker({ place, label, vids, brands, name, saveV }: { place: Place; lab
   const flip = (r: Reel) => saveV(r.id, place === "hero" ? { hero: !r.hero } : place === "back" ? { back: !on(r) } : { home: on(r) ? r.home.filter((x) => x !== place) : [...r.home, place] });
   const list = vids.filter((r) => !only || r.brand === only);
   const views = (a: Reel, b: Reel) => (b.views ?? 0) - (a.views ?? 0);
-  const chosen = list.filter(on).sort((a, b) => (place === "hero" ? 0 : place === "back" ? a.back! - b.back! : a.order - b.order) || views(a, b));
+  const chosen = place === "top" ? mostWatched(list.filter(on)) : list.filter(on).sort((a, b) => (place === "hero" ? 0 : place === "back" ? a.back! - b.back! : a.order - b.order) || views(a, b));
   const rest = list.filter((r) => !on(r)).sort(views);
   const tile = (r: Reel) => (
     <li key={r.id} data-on={on(r) ? "" : undefined}>
@@ -137,7 +137,7 @@ function Picker({ place, label, vids, brands, name, saveV }: { place: Place; lab
           <input key={r.backFrom ?? 0} type="number" inputMode="numeric" min={0} max={Math.floor(r.dur ?? 600)} defaultValue={r.backFrom ?? 0} onBlur={(e) => +e.target.value !== (r.backFrom ?? 0) && saveV(r.id, { backFrom: Math.max(0, Math.floor(+e.target.value || 0)) })} />
         </label>
       )}
-      {place !== "hero" && on(r) && <button type="button" className={s.quiet} onClick={() => saveV(r.id, place === "back" ? { back: "first" } : { first: true })}>خليه الأول</button>}
+      {place !== "hero" && place !== "top" && on(r) && <button type="button" className={s.quiet} onClick={() => saveV(r.id, place === "back" ? { back: "first" } : { first: true })}>خليه الأول</button>}
     </li>
   );
   return (
@@ -152,6 +152,7 @@ function Picker({ place, label, vids, brands, name, saveV }: { place: Place; lab
         </select>
       </label>
       {place === "back" && <p className={s.hint}>أول ٤ فيديوهات بيتحركوا ورا البراند على الكمبيوتر، والأول بس على الموبايل. من كل فيديو بيتعرض ٤ ثواني، فاكتب الثانية اللي الأكل باين فيها.</p>}
+      {place === "top" && <p className={s.hint}>بيترتبوا لوحدهم من الأعلى للأقل. لو فيديو من غير مشاهدات، اكتبها من «تعديل» في صفحة المطعم.</p>}
       <section>
         <h2>ظاهر في {label} <small>{ar(chosen.length)}</small></h2>
         {chosen.length ? <ul className={s.tiles}>{chosen.map(tile)}</ul> : <p className={s.hint}>لسه مفيش حاجة. دوس على فيديو من تحت.</p>}
@@ -218,7 +219,7 @@ function BrandPage({ slug, name, vids, pics, local, saveV, removeV, saveP, remov
         <img src={r.thumb} alt="" width={180} height={320} loading="lazy" />
         <b>{r.title}</b>
         <small>{r.views ? `${arCount(r.views)} مشاهدة` : "من غير مشاهدات"}</small>
-        {row && <Moves what={r.title} i={i} n={list.length} go={(to) => sortV(row, moved(list.map((x) => x.id), i, to))} />}
+        {row && (row === "best" || !r.views) && <Moves what={r.title} i={i} n={list.length} go={(to) => sortV(row, moved(list.map((x) => x.id), i, to))} />}
         {!inRow(r, "best") && <button type="button" className={s.quiet} onClick={() => saveV(r.id, { page: inRow(r, "top") ? "both" : "best" })}>{row ? "حطه في الأحلى كمان" : "حطه في الأحلى"}</button>}
         {!inRow(r, "top") && <button type="button" className={s.quiet} onClick={() => saveV(r.id, { page: inRow(r, "best") ? "both" : "top" })}>{row ? "حطه في الأعلى كمان" : "حطه في الأعلى مشاهدة"}</button>}
         {row && <button type="button" className={s.quiet} onClick={() => saveV(r.id, { page: r.page === "both" ? (row === "best" ? "top" : "best") : "" })}>شيله من هنا</button>}
@@ -259,6 +260,7 @@ function BrandPage({ slug, name, vids, pics, local, saveV, removeV, saveP, remov
       </section>
       <section>
         <h2>الأعلى مشاهدة <small>{ar(rows.top.length)}</small></h2>
+        {rows.top.length > 1 && <p className={s.hint}>بيترتبوا لوحدهم من الأعلى للأقل. لو فيديو من غير مشاهدات، دوس «تعديل» واكتبها وهو هيروح مكانه.</p>}
         {rows.top.length ? <ol className={s.cards}>{rows.top.map((r, i) => card(r, rows.top, i, "top"))}</ol> : <p className={s.hint}>فاضي، فمش ظاهر على الموقع.</p>}
       </section>
       <section>

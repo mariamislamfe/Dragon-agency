@@ -91,7 +91,7 @@ export default function ReelCard({ r, brand, logo, auto, plain = false, under = 
     } else el.pause();
   };
 
-  const likeWord = r.platform === "TikTok" ? "لايك" : "تفاعل";
+  const likeWord = r.platform === "Facebook" ? "تفاعل" : "لايك";
 
   return (
     <article className={s.card} onPointerEnter={() => hover(true)} onPointerLeave={() => hover(false)}>

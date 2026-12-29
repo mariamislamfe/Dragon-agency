@@ -164,6 +164,7 @@ export const brands: Brand[] = [
     audience: { n: 33364, platform: "Facebook", asOf: "2026-12" },
     color: { bg: "#b89f81", fg: "#2a1214", accent: "#6e2f33" },
     thenLogo: { src: "/clients/then/ben-istanbul-2024.webp", date: "2023-06" },
+    views: { total: 40_500_000, span: "على مدار ٣ سنين" },
     reelStats: { n: 30, views: 6_000_000, over100k: 21, over1m: 1, top: 1_000_000 },
     ar: "بن اسطنبول",
     en: "Istanbul Coffee",
