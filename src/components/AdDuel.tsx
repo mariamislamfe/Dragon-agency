@@ -1,13 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode, type Ref } from "react";
+import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode, type Ref, type SyntheticEvent } from "react";
 import { whatsappLink } from "@/lib/site";
 import { Bubble, Heart, Share, WhatsApp } from "./Icons";
 import TrackedLink from "./TrackedLink";
 import s from "./AdDuel.module.css";
 
-const REEL = "/reels/1658059045380111";
+const REEL = "/reels/1401851897809474";
+/** The food starts here; before it is the shop front, so the loop comes back to this second */
+const FROM = 7.6;
 
 /** The same restaurant on both phones: where the counts start and where the scroll takes them */
 const START = { likes: 0, comments: 0, followers: 1500 };
@@ -271,6 +273,11 @@ export default function AdDuel({ children }: { children: ReactNode }) {
     };
   }, [beat, write]);
 
+  const replay = (e: SyntheticEvent<HTMLVideoElement>) => {
+    e.currentTarget.currentTime = FROM;
+    e.currentTarget.play().catch(() => {});
+  };
+
   // tapping the phone likes it, as on TikTok
   const tap = (e: PointerEvent) => {
     const a = sky.current?.getBoundingClientRect();
@@ -309,7 +316,7 @@ export default function AdDuel({ children }: { children: ReactNode }) {
           <figure className={s.fast}>
             <figcaption>مع إعلان من دراجون</figcaption>
             <div aria-hidden="true" onPointerDown={tap}>
-              <Screen fast root={fast} media={<video ref={video} src={`${REEL}.mp4#t=6`} muted loop playsInline preload="none" />}>
+              <Screen fast root={fast} media={<video ref={video} src={`${REEL}.mp4#t=${FROM}`} onEnded={replay} muted playsInline preload="none" />}>
                 {shown.map((x) => (
                   <p key={x}>{x}</p>
                 ))}
