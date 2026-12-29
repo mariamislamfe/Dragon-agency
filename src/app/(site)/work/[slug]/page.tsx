@@ -12,7 +12,7 @@ import PhotoGrid from "@/components/PhotoGrid";
 import { getContent } from "@/lib/content";
 import { forPage } from "@/lib/reels";
 import rs from "@/components/Reels.module.css";
-import { ArrowForward, ArrowOut } from "@/components/Icons";
+import { ArrowForward } from "@/components/Icons";
 import s from "./case.module.css";
 
 export const dynamicParams = false;
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const b = getBrand(slug);
   if (!b) return {};
-  const description = b.intro ?? `${b.what}. مع Dragon من ${arMonth(b.since)}: أعلى فيديوهاتهم وأرقام صفحتهم.`;
+  const description = `${b.what}. مع Dragon من ${arMonth(b.since)}: أعلى فيديوهاتهم وأرقام صفحتهم.`;
   return {
     title: `${b.ar}: ${b.what}`,
     description,
@@ -86,18 +86,9 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
         </section>
       )}
 
-      {(b.motto || b.intro) && (
-        <section className={`wrap ${s.story} ${b.motto ? "" : s.solo}`}>
-          {b.motto && <p className={s.motto}>«{b.motto}»</p>}
-          <div>
-            <p className={s.intro}>{b.intro}</p>
-            {b.url && (
-              <a href={b.url} target="_blank" rel="noopener noreferrer" className={s.ext}>
-                صفحتهم على {b.platform === "TikTok" ? "تيك توك" : "فيسبوك"}
-                <ArrowOut />
-              </a>
-            )}
-          </div>
+      {b.motto && (
+        <section className={`wrap ${s.story}`}>
+          <p className={s.motto}>«{b.motto}»</p>
         </section>
       )}
 

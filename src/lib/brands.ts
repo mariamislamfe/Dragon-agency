@@ -45,8 +45,6 @@ export type Brand = {
   featured?: boolean;
   /** Food & drink, or another category */
   food: boolean;
-  /** Short intro for case-study pages, from the brand's own public page */
-  intro?: string;
   /** Their own line, quoted from their page */
   motto?: string;
   /** What Dragon did for them — fill from Dragon, shown only when present */
@@ -102,8 +100,6 @@ export const brands: Brand[] = [
     url: "https://www.facebook.com/share/1KDHKaZVJY/",
     featured: true,
     food: true,
-    intro:
-      "حلواني من سنة ١٩٤٥، شرقي وغربي. خمس فروع في المحلة: شكري القوتلي، والسبع بنات، والشعبية، والدائري، وسعد محمد سعد، وفرع في المنصورة قدام نادي جزيرة الورد. أول براند اشتغل مع Dragon، من صيف ٢٠٢٢.",
     motto: "خبرة في صناعة أجود الحلويات الشرقية والغربية منذ ١٩٤٥",
   },
   {
@@ -174,8 +170,6 @@ export const brands: Brand[] = [
     url: "https://www.facebook.com/share/1FcxgepeXh/",
     featured: true,
     food: true,
-    intro:
-      "محمصة بن وكافيه، بدأنا معاهم بفرعين. النهارده ٥ فروع: اتنين في طنطا وتلاتة في المحلة، آخرهم في شارع البحر اتفتح في نوفمبر ٢٠٢٦. شعارهم «قهوة لا تُنسى». مع Dragon من مارس ٢٠٢٤.",
     motto: "قهوة لا تُنسى",
   },
   {
@@ -195,8 +189,6 @@ export const brands: Brand[] = [
     url: "https://www.tiktok.com/@tomaegypt",
     featured: true,
     food: true,
-    intro:
-      "سلسلة مطاعم بتقدّم الكشري المصري بشكل كلاس وجودة عالية. نجوميتهم على تيك توك، ومع Dragon من يونيو ٢٠٢٤.",
     motto: "الكشري المصري بشكل كلاس",
   },
   {
