@@ -139,8 +139,6 @@ export const brands: Brand[] = [
     url: "https://www.facebook.com/share/1DzfmyayRc/",
     featured: true,
     food: true,
-    intro:
-      "كريب ووافل بفروع في طنطا (ش الجيش وش سعيد وش النادي)، والزقازيق، والمحلة، والتجمع الخامس، ومدينة نصر، والشيخ زايد (The Isle Mall). صفحتهم موثّقة على فيسبوك، ومع Dragon من يونيو ٢٠٢٣.",
   },
   {
     slug: "pochinki",
