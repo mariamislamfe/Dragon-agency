@@ -59,7 +59,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
           </div>
           {best.length > 0 && (
             <>
-              <h3 className={`wrap ${s.rowTitle}`}>أحلى الفيديوهات</h3>
+              <h3 className={`wrap ${s.rowTitle}`}>{b.bestTitle ?? "أحلى الفيديوهات"}</h3>
               <div className={`wrap ${rs.row}`}>
                 {best.map((r) => (
                   <ReelCard key={r.id} r={r} brand={b.ar} logo={b.logo} auto plain />

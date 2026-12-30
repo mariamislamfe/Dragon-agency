@@ -47,6 +47,8 @@ export type Brand = {
   food: boolean;
   /** Their own line, quoted from their page */
   motto?: string;
+  /** What the first row of videos on its page is called, when it is not "the best videos" */
+  bestTitle?: string;
   /** What Dragon did for them — fill from Dragon, shown only when present */
   services?: string[];
   media?: Media[];
@@ -118,6 +120,7 @@ export const brands: Brand[] = [
   },
   {
     slug: "crepe-and-waffle",
+    bestTitle: "فيديوهات المشاهير والبلوجرز",
     journey: { then: { label: "عملناله", value: "ريبراندنج" }, now: { label: "النهارده", value: "٨ فروع في ٦ مدن" } },
     logo: "/clients/crepe-and-waffle.webp",
     audience: { n: 265787, platform: "Facebook", asOf: "2026-12" },
