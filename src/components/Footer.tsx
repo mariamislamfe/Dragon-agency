@@ -10,7 +10,7 @@ export default function Footer() {
       <div className={`wrap ${s.top}`}>
         <div className={s.brand}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/dragon-emblem-3d.svg" alt="" width={56} height={63} loading="lazy" />
+          <img src="/brand/dragon-emblem-3d-2.svg" alt="" width={56} height={63} loading="lazy" />
           <p dir="ltr" lang="en">{site.description}</p>
         </div>
         <nav aria-label="روابط الفوتر" className={s.nav}>

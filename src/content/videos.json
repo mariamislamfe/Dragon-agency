@@ -993,7 +993,7 @@
   "title": "كريب يخطف القلب",
   "caption": "Crepes made to steal your heart💚🤎",
   "hero": true,
-  "page": "best",
+  "page": "",
   "home": [],
   "order": 0
  },
@@ -1010,7 +1010,7 @@
   "title": "وصلنا مدينة نصر",
   "caption": "STOP SCROLLING, NASR CITY! Something delicious just arrived✨♥️",
   "hero": true,
-  "page": "best",
+  "page": "",
   "home": [],
   "order": 0
  },
@@ -1028,7 +1028,7 @@
   "title": "فرع الشيخ زايد",
   "caption": "One visit won't be enough. See you in Sheikh Zayed♥️",
   "hero": true,
-  "page": "best",
+  "page": "",
   "home": [],
   "order": 0
  },
@@ -1046,7 +1046,7 @@
   "title": "الكومبو",
   "caption": "THIS COMBO KNOWS HOW TO TREAT YOU RIGHT😋",
   "hero": true,
-  "page": "best",
+  "page": "",
   "home": [],
   "order": 0
  },
@@ -1064,7 +1064,7 @@
   "title": "كريب من جوه",
   "caption": "The perfect treat for your not-so-ordinary day✨♥️",
   "hero": true,
-  "page": "best",
+  "page": "",
   "home": [],
   "order": 0
  },
@@ -1082,7 +1082,7 @@
   "title": "بطّل سكرول",
   "caption": "This Is Your Sign. No More Scrolling 💚😋",
   "hero": true,
-  "page": "best",
+  "page": "",
   "home": [],
   "order": 0
  },
@@ -1272,9 +1272,10 @@
   "title": "تجربة مي جميل",
   "caption": "چوسي لوسي😋♥️♥️",
   "hero": false,
-  "page": "top",
+  "page": "both",
   "home": [],
-  "order": 0
+  "order": 0,
+  "pageOrder": 4
  },
  {
   "id": "1101593454496444",
@@ -1310,9 +1311,10 @@
   "title": "رأي البلوجر محمد حازم",
   "caption": "تعالو نشوف رأي البلوجر محمد حازم في كريباتنا💚……اطلب دلوقتي على 16226📞……. #كريب_اند_وافل_في_القاهرة #viralreelsシ #foodie #foryouシ #viralvideoシ #مميز_ولذيذ #reelsfypシ #foodlover #fypviralシ #fypシ #fypシ゚viralシ #كريب_اند_وافل_قرب_المسافات #fypシviralシ2024 #توقع_و_اكسب #سيلفي_كريب_اند_وافل #مميز_لذيذ",
   "hero": false,
-  "page": "top",
+  "page": "both",
   "home": [],
-  "order": 0
+  "order": 0,
+  "pageOrder": 0
  },
  {
   "id": "525063769880777",
@@ -1328,9 +1330,10 @@
   "title": "رأي البلوجر عبد الرحمن شكري",
   "caption": "يلا نشوف رأي البلوجر عبد الرحمن شكري لما جرب كريباتنا😉❤",
   "hero": false,
-  "page": "top",
+  "page": "both",
   "home": [],
-  "order": 0
+  "order": 0,
+  "pageOrder": 3
  },
  {
   "id": "459762433765950",
@@ -1367,7 +1370,7 @@
   "page": "both",
   "home": [],
   "order": 0,
-  "pageOrder": 1
+  "pageOrder": 2
  },
  {
   "id": "1137365941440714",
@@ -1456,9 +1459,10 @@
   "title": "أحلى كريب في مصر",
   "caption": "Let's try the best crepes in Egypt 💚😋",
   "hero": false,
-  "page": "top",
+  "page": "both",
   "home": [],
-  "order": 0
+  "order": 0,
+  "pageOrder": 1
  },
  {
   "id": "7387829557870546192",

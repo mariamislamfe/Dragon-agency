@@ -23,7 +23,7 @@ export default function Intro() {
           </svg>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="intro-word" src="/brand/dragon-name.svg" alt="" width={1259} height={340} />
+        <img className="intro-word" src="/brand/dragon-name-2.svg" alt="" width={1259} height={340} />
       </div>
     </>
   );

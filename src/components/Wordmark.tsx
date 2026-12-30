@@ -6,7 +6,7 @@ export default function Wordmark({ className, title = "Dragon", eager = false, f
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={full ? "/brand/dragon-name.svg" : "/brand/dragon-wordmark.svg"}
+      src={full ? "/brand/dragon-name-2.svg" : "/brand/dragon-wordmark-2.svg"}
       alt={title}
       width={1259}
       height={full ? 340 : 174}

@@ -16,12 +16,8 @@ const nextConfig: NextConfig = {
       },
       {
         // Kept on the visitor's device for a month: a second visit downloads nothing again
-        source: "/:dir(reels|photos|clients|ads)/:file*",
+        source: "/:dir(reels|photos|clients|ads|brand)/:file*",
         headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }],
-      },
-      {
-        source: "/brand/:file*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
     ];
   },

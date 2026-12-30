@@ -44,7 +44,7 @@ const orgJsonLd = {
   name: site.fullName,
   alternateName: "Dragon",
   url: site.url,
-  logo: `${site.url}/brand/dragon-logo.svg`,
+  logo: `${site.url}/brand/dragon-logo-2.svg`,
   description: site.description,
   areaServed: "EG",
   knowsAbout: ["تسويق المطاعم", "الإعلانات الممولة", "تصوير الأكل", "إدارة صفحات السوشيال ميديا"],

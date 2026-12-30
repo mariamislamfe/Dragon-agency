@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { brands, stats } from "@/lib/brands";
-import { getContent } from "@/lib/content";
 import { ar } from "@/lib/ar";
 import VideoWall from "./VideoWall";
 import s from "./Hero.module.css";
@@ -10,9 +9,7 @@ import s from "./Hero.module.css";
  * A screening room. Behind the promise, a slow wall of every video Dragon
  * made for its clients; the proof is the background itself.
  */
-export default async function Hero() {
-  const reels = (await getContent()).reels.filter((r) => r.hero);
-  const views = reels.reduce((t, r) => t + (r.views ?? 0), 0);
+export default function Hero() {
   const logos = brands.filter((b) => b.logo).slice(0, 10);
   return (
     <section className={s.hero} aria-labelledby="hero-title">
@@ -26,10 +23,7 @@ export default async function Hero() {
           <span className={s.l2}>من {ar(2022)} ومكمّلة.</span>
         </h1>
         <p className={s.lead}>
-          كل الفيديوهات اللي ورا الكلام ده عملناها لبراندات بتشتغل معانا.{" "}
-          <b>
-            {ar(reels.length)} فيديو، اتشافوا أكتر من {ar(Math.floor(views / 1_000_000))} مليون مرة.
-          </b>
+          <b>اشتغلنا مع أكتر من {ar(30)} مطعم.</b>
         </p>
         <div className={s.actions}>
           <Link href="/#contact" className="btn btn-red">

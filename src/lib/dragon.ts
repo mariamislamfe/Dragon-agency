@@ -1,5 +1,5 @@
 /**
- * Dragon's own emblem (public/brand/dragon-emblem-3d.svg) cut into the parts
+ * Dragon's own emblem (public/brand/dragon-emblem-3d-2.svg) cut into the parts
  * the intro moves: the body, and each panel of the two wings. Same shapes,
  * whole-number coordinates.
  */
