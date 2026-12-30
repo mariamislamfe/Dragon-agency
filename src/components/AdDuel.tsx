@@ -14,6 +14,9 @@ const START = { likes: 0, comments: 0, followers: 1500 };
 const SLOW = { likes: 63, comments: 4, followers: 1512 };
 const FAST = { likes: 9840, comments: 412, followers: 6200 };
 
+/** For every like past the figures above */
+const MORE = { likes: 1, comments: 0.05, followers: 0.4 };
+
 const COMMENTS = ["شكله تحفة", "فرعكم فين؟", "لازم نجربه", "بكام؟", "جعت بسببكم", "رايحين النهارده", "أحلى من الصورة", "بيوصل لحد البيت؟", "طلبته وجاي"];
 const MESSAGES = ["عايز أعمل أوردر", "ممكن المنيو؟", "فيه توصيل؟", "أقرب فرع فين؟"];
 
@@ -21,6 +24,8 @@ const HEART = "M10 17.600C4.500 13.300 1.500 10.400 1.500 6.900A4.400 4.400 0 0 
 const TONES = ["#fe2c55", "#ff5a7a", "#d31821"];
 const LIFE = 1300; // ms a heart lives
 const MOST = 60;
+const TICK = 300; // ms between two rounds of likes
+const FULL = 14000; // ms until the counts reach the figures above; the promoted phone keeps going after
 
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
 const digits = new Intl.NumberFormat("ar-EG", { maximumFractionDigits: 0 });
@@ -61,7 +66,7 @@ function Screen({ fast, root, children, media }: { fast?: boolean; root: Ref<HTM
 }
 
 /**
- * One video on two phones. The scroll likes the promoted one over and over, the
+ * One video on two phones. While it is on screen, people like the promoted one over and over, the
  * way people tap on TikTok, and its followers, comments and messages climb; the
  * other one crawls. The second screen is painted from the first one's video, so
  * the file is downloaded and decoded once.
@@ -70,22 +75,20 @@ export default function AdDuel({ children }: { children: ReactNode }) {
   const [said, setSaid] = useState(0);
   const [slowSaid, setSlowSaid] = useState(false);
   const [asked, setAsked] = useState(0);
-  const root = useRef<HTMLDivElement>(null);
-  const pin = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const sky = useRef<HTMLCanvasElement>(null);
   const fast = useRef<HTMLDivElement>(null);
   const slow = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const copy = useRef<HTMLCanvasElement>(null);
-  const q = useRef({ p: 0, extra: 0, raf: 0, hearts: [] as Beat[], art: [] as HTMLCanvasElement[], box: { x: 0, y: 0, w: 0, h: 0 }, calm: true, size: 30 });
+  const q = useRef({ p: 0, time: 0, extra: 0, raf: 0, hearts: [] as Beat[], art: [] as HTMLCanvasElement[], box: { x: 0, y: 0, w: 0, h: 0 }, calm: true, size: 30 });
 
   const write = useCallback(() => {
     const put = (el: HTMLElement | null, to: Counts, p: number, extra: number) => {
       if (!el) return;
       for (const key of ["likes", "comments", "followers"] as const) {
         const node = el.querySelector(`[data-n="${key}"]`);
-        const v = START[key] + (to[key] - START[key]) * p + (key === "likes" ? extra : 0);
+        const v = START[key] + (to[key] - START[key]) * p + extra * MORE[key];
         if (node) node.textContent = digits.format(Math.floor(v));
       }
     };
@@ -175,51 +178,26 @@ export default function AdDuel({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // the scroll is the support: hearts for every bit of it, and the counts follow
-  useEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    const c = q.current;
-    let raf = 0;
-    let owed = 0;
-    const read = () => {
-      raf = 0;
-      const still = !!pin.current && getComputedStyle(pin.current).position === "static";
-      const way = Math.max(1, el.offsetHeight - innerHeight);
-      const p = still ? 1 : clamp(-el.getBoundingClientRect().top / (way * 0.9));
-      if (p === c.p) return;
-      if (p > c.p && !still) {
-        owed += (p - c.p) * (40 + 90 * p);
-        const n = Math.floor(owed);
-        owed -= n;
-        if (n) beat(Math.min(n, 5));
-      }
-      c.p = p;
-      write();
-      setSaid(Math.round(p * COMMENTS.length));
-      setSlowSaid(p > 0.7);
-      setAsked(p < 0.3 ? 0 : Math.min(MESSAGES.length, 1 + Math.floor((p - 0.3) / 0.17)));
-    };
-    const ask = () => {
-      if (!raf) raf = requestAnimationFrame(read);
-    };
-    ask();
-    addEventListener("scroll", ask, { passive: true });
-    addEventListener("resize", ask);
-    return () => {
-      removeEventListener("scroll", ask);
-      removeEventListener("resize", ask);
-      cancelAnimationFrame(raf);
-    };
-  }, [beat, write]);
-
   // while it is on screen: the video plays, its copy is painted, and likes keep landing
   useEffect(() => {
     const el = stage.current;
     const c = q.current;
     const v = video.current;
     const to = copy.current;
-    if (!el || !v || !to || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || !v || !to) return;
+    const show = () => {
+      write();
+      // the comments go round for as long as it is watched
+      setSaid(Math.floor(c.time / 1500));
+      setSlowSaid(c.p > 0.7);
+      setAsked(c.p < 0.2 ? 0 : Math.min(MESSAGES.length, 1 + Math.floor((c.p - 0.2) / 0.2)));
+    };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      c.time = FULL;
+      c.p = 1;
+      show();
+      return;
+    }
     c.calm = false;
     let on = false;
     let frame = 0;
@@ -254,13 +232,15 @@ export default function AdDuel({ children }: { children: ReactNode }) {
         v.play().catch(() => {});
         if (!frame) frame = requestAnimationFrame(paint);
         likes = setInterval(() => {
-          if (c.p < 0.15 || document.hidden) return;
-          beat(c.p > 0.6 ? 2 : 1);
-          c.extra += c.p > 0.6 ? 3 : 1;
-          write();
-        }, 420);
+          if (document.hidden) return;
+          c.time += TICK;
+          c.p = clamp(c.time / FULL);
+          beat(c.p > 0.5 ? 3 : c.p > 0.15 ? 2 : 1);
+          if (c.p === 1) c.extra += 7;
+          show();
+        }, TICK);
       },
-      { threshold: 0.15 },
+      { threshold: 0.3 },
     );
     io.observe(el);
     return () => {
@@ -281,11 +261,11 @@ export default function AdDuel({ children }: { children: ReactNode }) {
   };
 
   const wa = whatsappLink("عايز خدمة الإعلانات الممولة.");
-  const shown = COMMENTS.slice(0, said).slice(-3);
+  const shown = [said - 3, said - 2, said - 1].filter((k) => k >= 0);
 
   return (
-    <div className={s.track} ref={root}>
-      <div className={s.pin} ref={pin}>
+    <div>
+      <div className={s.pin}>
         <div className={s.side}>
           {children}
           {wa && (
@@ -310,8 +290,8 @@ export default function AdDuel({ children }: { children: ReactNode }) {
             <figcaption>مع إعلان من دراجون</figcaption>
             <div aria-hidden="true" onPointerDown={tap}>
               <Screen fast root={fast} media={<video ref={video} src={`${REEL}-full.mp4`} loop muted playsInline preload="none" />}>
-                {shown.map((x) => (
-                  <p key={x}>{x}</p>
+                {shown.map((k) => (
+                  <p key={k}>{COMMENTS[k % COMMENTS.length]}</p>
                 ))}
               </Screen>
               <ul className={s.inbox}>
