@@ -27,6 +27,7 @@ export const site = {
 export const nav = [
   { href: "/#work", label: "الشغل" },
   { href: "/#ads", label: "الإعلانات" },
+  { href: "/#web", label: "الويبسايتس" },
   { href: "/#map", label: "فين" },
   { href: "/#contact", label: "كلّمنا" },
 ];
