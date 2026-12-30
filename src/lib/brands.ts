@@ -207,6 +207,7 @@ export const brands: Brand[] = [
   },
   {
     slug: "broast-el-molouk",
+    views: { total: 16_000_000, span: "على مدار سنتين" },
     reelStats: { n: 30, views: 500_000, over100k: 1, top: 126_000 },
     logo: "/clients/broast-el-molouk.webp",
     audience: { n: 38150, platform: "Facebook", asOf: "2026-12" },
