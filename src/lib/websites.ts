@@ -1,11 +1,13 @@
 /**
  * Websites made for restaurants. The screens are photographs of the live site,
  * one per section, in /public/web/<slug>/ as d-<name>.webp (1440 wide) and
- * m-<name>.webp (560 wide). `step` is the line lit while that section shows.
+ * m-<name>.webp (560 wide), with their heights here as d and m. `step` is the
+ * line lit while that section shows. With two or more, arrows appear.
  */
 export type Shot = { name: string; d: number; m: number; step: number };
+export type Website = { slug: string; brand: string; url: string; shots: Shot[]; steps: string[] };
 
-export const benIstanbul = {
+const benIstanbul: Website = {
   slug: "ben-istanbul",
   brand: "بن اسطنبول",
   url: "https://ben-istanbul.vercel.app",
@@ -16,7 +18,7 @@ export const benIstanbul = {
     { name: "store", d: 900, m: 1241, step: 2 },
     { name: "togo", d: 900, m: 1222, step: 2 },
     { name: "branches", d: 900, m: 1378, step: 3 },
-  ] satisfies Shot[],
+  ],
   steps: [
     "شكله من شكل البراند بتاعك",
     "الزبون يختار طلبه على مزاجه",
@@ -24,3 +26,5 @@ export const benIstanbul = {
     "والطلب يوصلك على طول",
   ],
 };
+
+export const websites: Website[] = [benIstanbul];

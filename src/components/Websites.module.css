@@ -32,15 +32,29 @@
 .phone { --w: 21cqw; position: absolute; inset-inline-start: 0; bottom: calc(var(--w) * -0.12); }
 .phone .screen { width: var(--w); aspect-ratio: 9 / 18.5; border-radius: calc(var(--w) * 0.13); box-shadow: 0 0 0 5px #0a0a0a, 0 0 0 6px rgb(255 255 255 / 0.34), 0 18px 50px rgb(0 0 0 / 0.55); }
 
+/* whose website it is, and the arrows to the next one */
+.pick { position: absolute; top: calc(100% + 14px); inset-inline-end: 0; width: 85cqw; display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 44px; font-weight: 700; font-size: 17px; line-height: 1.4; text-align: center; }
+.pick button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.pick button:hover { border-color: var(--red); background: rgb(211 24 33 / 0.14); }
+.pick svg { width: 18px; height: 18px; }
+.back { transform: scaleX(-1); }
+.stage[data-way] :is(.laptop, .phone) { animation: arrive 0.45s var(--ease); }
+.stage[data-way="1"] { --from: -60px; }
+.stage[data-way="-1"] { --from: 60px; }
+@keyframes arrive { from { transform: translateX(var(--from)); opacity: 0; } }
+
 @media (max-width: 860px) {
   .track { height: 330svh; }
   .in { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 14px; padding-block: calc(var(--header) + 12px) 18px; }
   .side { display: contents; }
   .side h2 { font-size: 27px; }
-  .stage { order: 2; align-self: center; justify-items: center; width: 100%; }
-  .laptop { display: none; }
-  .phone { --w: min(56vw, 25svh); position: static; opacity: 1; }
-  /* one line at a time, under the phone */
+  /* the laptop across, the phone hanging from its corner, the name beside the phone */
+  .stage { order: 2; align-self: center; justify-self: center; justify-items: start; width: min(100%, calc(92svh - 300px)); touch-action: pan-y; }
+  .laptop { --w: 94cqw; margin-inline: 3cqw; }
+  .phone { --w: 37cqw; position: relative; inset: auto; margin-top: -31cqw; }
+  .pick { top: auto; bottom: 2cqw; width: 57cqw; flex-wrap: wrap; gap: 6px 14px; }
+  .pick span { flex: 1 0 100%; order: -1; }
+  /* one line at a time, under them */
   .steps { order: 3; margin: 0; font-size: 18px; text-align: center; }
   .steps li { grid-area: 1 / 1; opacity: 0; transition: opacity 0.25s; }
   .steps li[data-on] { opacity: 1; }
@@ -52,6 +66,7 @@
 @media (prefers-reduced-motion: reduce), (max-height: 540px) {
   .track { height: auto; }
   .pin { position: static; height: auto; }
-  .in { height: auto; padding-block: 64px; }
+  .in { height: auto; padding-block: 64px 84px; }
+  .stage[data-way] :is(.laptop, .phone) { animation: none; }
   .steps li { grid-area: auto; opacity: 1; }
 }

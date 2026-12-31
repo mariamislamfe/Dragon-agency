@@ -3,8 +3,8 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { whatsappLink } from "@/lib/site";
-import { benIstanbul as web } from "@/lib/websites";
-import { WhatsApp } from "./Icons";
+import { websites, type Website } from "@/lib/websites";
+import { ArrowForward, WhatsApp } from "./Icons";
 import TrackedLink from "./TrackedLink";
 import s from "./Websites.module.css";
 
@@ -13,7 +13,7 @@ const END = 0.95;
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
 const smooth = (n: number) => n * n * (3 - 2 * n);
 
-function Strip({ kind, near }: { kind: "d" | "m"; near: boolean }) {
+function Strip({ web, kind, near }: { web: Website; kind: "d" | "m"; near: boolean }) {
   return (
     <div className={s.strip} data-strip>
       {web.shots.map((x) => (
@@ -34,6 +34,20 @@ export default function Websites() {
   const pin = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
   const [step, setStep] = useState(0);
+  const [site, setSite] = useState(0);
+  const [way, setWay] = useState(0); // which side the next website comes in from
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const web = websites[site];
+  const many = websites.length > 1;
+
+  // the next website opens from its top
+  const turn = (d: number) => {
+    if (!many) return;
+    setWay(d);
+    setSite((v) => (v + d + websites.length) % websites.length);
+    const top = root.current?.getBoundingClientRect().top ?? 0;
+    if (top < 0) scrollBy({ top, behavior: "instant" });
+  };
 
   useEffect(() => {
     const el = root.current;
@@ -92,7 +106,7 @@ export default function Websites() {
       removeEventListener("scroll", ask);
       cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [web]);
 
   const wa = whatsappLink("عايز ويبسايت لمطعمي.");
 
@@ -124,19 +138,45 @@ export default function Websites() {
             </div>
           </div>
 
-          <div className={s.stage} aria-hidden="true">
-            <div className={s.laptop}>
+          <div
+            className={s.stage}
+            data-way={way || undefined}
+            onTouchStart={(e) => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
+            onTouchEnd={(e) => {
+              const from = touch.current;
+              touch.current = null;
+              if (!from) return;
+              const x = e.changedTouches[0].clientX - from.x;
+              const y = e.changedTouches[0].clientY - from.y;
+              // right to left reading: pulling to the right brings the next one
+              if (Math.abs(x) > 44 && Math.abs(x) > Math.abs(y) * 1.4) turn(x > 0 ? 1 : -1);
+            }}
+          >
+            <div className={s.laptop} key={`${web.slug}-d`} aria-hidden="true">
               <div className={s.lid}>
                 <div className={s.screen}>
-                  <Strip kind="d" near={near} />
+                  <Strip web={web} kind="d" near={near} />
                 </div>
               </div>
               <div className={s.base} />
             </div>
-            <div className={s.phone}>
+            <div className={s.phone} key={`${web.slug}-m`} aria-hidden="true">
               <div className={s.screen}>
-                <Strip kind="m" near={near} />
+                <Strip web={web} kind="m" near={near} />
               </div>
+            </div>
+            <div className={s.pick}>
+              {many && (
+                <button type="button" onClick={() => turn(-1)} aria-label="الويبسايت اللي قبله">
+                  <ArrowForward className={s.back} />
+                </button>
+              )}
+              <span aria-live={way ? "polite" : "off"}>{web.brand}</span>
+              {many && (
+                <button type="button" onClick={() => turn(1)} aria-label="الويبسايت اللي بعده">
+                  <ArrowForward />
+                </button>
+              )}
             </div>
           </div>
         </div>
