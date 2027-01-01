@@ -23,7 +23,7 @@ export default function Hero() {
           <span className={s.l2}>من {ar(2022)} ومكمّلة.</span>
         </h1>
         <p className={s.lead}>
-          <b>اشتغلنا مع أكتر من {ar(30)} براند مصري.</b>
+          <b><span>اشتغلنا مع أكتر من {ar(30)} براند مصري،</span> <span>وحققنا معاهم {ar(900)} مليون مشاهدة.</span></b>
         </p>
         <div className={s.actions}>
           <Link href="/#contact" className="btn btn-red">
