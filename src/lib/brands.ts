@@ -141,7 +141,8 @@ export const brands: Brand[] = [
   },
   {
     slug: "pochinki",
-    reelStats: { n: 30, views: 3_000_000, over100k: 10, top: 531_000 },
+    views: { total: 85_000_000, span: "على مدار ٤ سنين" },
+    reelStats: { n: 30, views: 3_000_000, over100k: 10, top: 1_400_000 },
     logo: "/clients/pochinki.webp",
     audience: { n: 100989, platform: "Facebook", asOf: "2026-12" },
     ar: "بوشنكي",
